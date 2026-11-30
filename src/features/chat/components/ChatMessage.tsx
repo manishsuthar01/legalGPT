@@ -147,10 +147,19 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ role, content, timesta
             <p className="whitespace-pre-wrap">{content}</p>
           )}
 
-          {formattedTime && (
-            <div className={`mt-1.5 text-[9px] font-mono ${isAssistant ? 'text-[#64748B]' : 'text-slate-300 text-right'}`}>
-              {formattedTime}
+          {isAssistant ? (
+            <div className="mt-2.5 pt-2 border-t border-[#1E2532]/70 flex items-center justify-between gap-2 text-[9.5px] text-[#64748B]">
+              <span>LegalGPT uses third-party AI APIs and can make mistakes. Verify important information.</span>
+              {formattedTime && (
+                <span className="font-mono shrink-0">{formattedTime}</span>
+              )}
             </div>
+          ) : (
+            formattedTime && (
+              <div className="mt-1.5 text-[9px] font-mono text-slate-300 text-right">
+                {formattedTime}
+              </div>
+            )
           )}
         </div>
       </div>
