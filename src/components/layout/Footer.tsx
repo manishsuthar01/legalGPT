@@ -38,7 +38,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-[#4B5565] text-xs sm:text-sm leading-relaxed mb-6">
-              Autonomous AI contract audit &amp; redlining engine. In-memory processing, zero data retention, and statutory research verification.
+              AI-assisted contract review &amp; educational legal resource. Uses third-party AI APIs for clause analysis—informational only and not legal advice.
             </p>
             {/* System Status Indicator */}
             <div
@@ -59,7 +59,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {[
                 { name: "Platform Features", href: "/#features" },
-                { name: "Zero-Data Security", href: "/security" },
+                { name: "Security & Data Handling", href: "/security" },
                 { name: "Free Tools Suite", href: "/tools" },
                 { name: "Document Workspace", href: "/app/contracts/new" },
                 { name: "Architecture & Pipeline", href: "/#how-it-works" },
@@ -130,17 +130,22 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[#F0F2F5] pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
-          <p>
-            © {new Date().getFullYear()} LegalGPT. All rights reserved. Not an attorney-client relationship.
+        <div className="border-t border-[#F0F2F5] pt-8 space-y-4">
+          <p className="text-[11px] text-[#6B7280] leading-relaxed">
+            <strong>Disclaimer:</strong> All guides, tools, and AI analyses on LegalGPT are provided for general informational understanding only and do not constitute legal advice. AI outputs use third-party APIs and can make mistakes. Always refer to official government statutes and consult a licensed attorney in your jurisdiction.
           </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#0A0D14] transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-[#0A0D14] transition-colors">Terms</Link>
-            <Link href="/disclaimer" className="hover:text-[#0A0D14] transition-colors">Disclaimer</Link>
-            <span className="font-mono text-[11px] text-[#9CA3AF] hidden sm:inline">
-              IN-MEMORY ANALYSIS • ZERO RETENTION
-            </span>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
+            <p>
+              © {new Date().getFullYear()} LegalGPT. All rights reserved. Not an attorney-client relationship.
+            </p>
+            <div className="flex items-center gap-6">
+              <Link href="/privacy" className="hover:text-[#0A0D14] transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-[#0A0D14] transition-colors">Terms</Link>
+              <Link href="/disclaimer" className="hover:text-[#0A0D14] transition-colors">Disclaimer</Link>
+              <span className="font-mono text-[11px] text-[#9CA3AF] hidden sm:inline">
+                AI CAN MAKE MISTAKES • NOT LEGAL ADVICE
+              </span>
+            </div>
           </div>
         </div>
       </div>

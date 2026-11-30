@@ -39,7 +39,7 @@ export const Hero = () => {
           transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="text-base sm:text-lg text-[#4B5565] max-w-2xl mx-auto mb-8 sm:mb-9 leading-relaxed font-normal"
         >
-          Uncover hidden liabilities, one-sided indemnity terms, and missing protections before you sign. Free, attorney-grade redlines in seconds.
+          Spot potential liabilities, one-sided indemnity terms, and missing protections before you sign. Free, AI-assisted contract analysis and redline ideas in seconds.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -62,6 +62,10 @@ export const Hero = () => {
             <span>Explore Interactive Demo</span>
           </Link>
         </motion.div>
+
+        <p className="mt-4 text-[11px] text-[#6B7280] max-w-md mx-auto">
+          For informational understanding only &bull; Uses third-party AI APIs &amp; can make mistakes &bull; Not legal advice
+        </p>
 
       </div>
     </section>
