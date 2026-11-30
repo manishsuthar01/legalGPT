@@ -4,18 +4,19 @@ import { FileText, ArrowRight, ShieldAlert, Sparkles } from "lucide-react";
 import { contractsData } from "@/data/seo/contracts";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
+import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "Contract Risk Guides & Negotiation Intelligence — LegalGPT",
   description:
-    "Explore in-depth contract analysis guides. Discover hidden risks, aggressive clauses, and negotiation strategies for NDAs, SaaS agreements, employment contracts, and more.",
+"Explore in-depth contract analysis guides. Discover hidden risks, aggressive clauses, and negotiation strategies for NDAs, SaaS agreements, employment contracts, and more.",
   path: "/contracts",
   keywords: [
-    "contract guides",
-    "NDA review guide",
-    "SaaS agreement review",
-    "employment contract risks",
-    "contract negotiation tips",
+"contract guides",
+"NDA review guide",
+"SaaS agreement review",
+"employment contract risks",
+"contract negotiation tips",
   ],
 });
 
@@ -33,17 +34,17 @@ export default function ContractsHubPage() {
         <div className="max-w-[var(--width-container)] mx-auto px-6">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/80 border border-edge text-silver mb-6 text-xs font-mono tracking-widest uppercase">
-              <FileText className="w-3.5 h-3.5 text-accent" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F9FAFB] border border-[#DCE1E8] text-[#4A5568] mb-6 text-xs font-mono tracking-widest uppercase">
+              <FileText className="w-3.5 h-3.5 text-[#1E429F]" />
               <span>Contract Knowledge Hub</span>
             </div>
-            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#0E141D] mb-6">
               Never Sign a Contract <br />
-              <span className="text-accent drop-shadow-[0_0_35px_rgba(124,92,252,0.35)]">
+              <span className="text-[#583AFE] ">
                 You Don&apos;t Understand.
               </span>
             </h1>
-            <p className="text-silver text-base sm:text-lg leading-relaxed">
+            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed">
               Explore our comprehensive legal teardowns for the most common commercial agreements. Spot predatory clauses before they become financial liabilities.
             </p>
           </div>
@@ -54,23 +55,23 @@ export default function ContractsHubPage() {
               <Link
                 key={contract.slug}
                 href={`/contracts/${contract.slug}`}
-                className="group rounded-2xl bg-surface/60 border border-edge p-8 hover:border-accent/50 hover:bg-surface/90 transition-all flex flex-col justify-between"
+                className="group rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-8 hover:border-[#2B5EA7] hover:bg-white transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center">
-                      <FileText className="w-5 h-5 text-accent" />
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center">
+                      <FileText className="w-5 h-5 text-[#1E429F]" />
                     </div>
-                    <span className="text-xs font-mono text-[#777] uppercase">
+                    <span className="text-xs font-mono text-[#6B7280] uppercase">
                       {contract.targetAudience[0]}
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-[#0E141D] mb-3 group-hover:text-[#583AFE] transition-colors flex items-center gap-2">
                     <span>{contract.title}</span>
                   </h2>
 
-                  <p className="text-silver text-sm leading-relaxed mb-6">
+                  <p className="text-[#4A5568] text-sm leading-relaxed mb-6">
                     {contract.shortDescription}
                   </p>
 
@@ -78,7 +79,7 @@ export default function ContractsHubPage() {
                     {contract.commonRisks.slice(0, 2).map((risk) => (
                       <span
                         key={risk.title}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#181418] border border-risk-high/30 text-risk-high"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-md bg-red-50 border border-red-200 text-red-600"
                       >
                         <ShieldAlert className="w-3 h-3" />
                         <span>{risk.title}</span>
@@ -87,7 +88,7 @@ export default function ContractsHubPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 text-accent text-xs font-semibold group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center gap-2 text-[#583AFE] text-xs font-semibold group-hover:translate-x-1 transition-transform">
                   <span>Read Full Contract Breakdown</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
@@ -96,22 +97,24 @@ export default function ContractsHubPage() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="rounded-2xl bg-gradient-to-r from-surface to-[#161224] border border-edge p-10 text-center">
-            <Sparkles className="w-8 h-8 text-accent mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-3">
+          <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCE1E8] p-10 text-center">
+            <Sparkles className="w-8 h-8 text-[#583AFE] mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-[#0E141D] mb-3">
               Have a contract right now that needs review?
             </h2>
-            <p className="text-silver text-sm max-w-xl mx-auto mb-6">
+            <p className="text-[#4A5568] text-sm max-w-xl mx-auto mb-6">
               Drop your PDF into LegalGPT and receive an autonomous 9-node risk report in seconds.
             </p>
             <Link
               href="/app/contracts/mock-id"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+              className="inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan Contract for Free</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+
+          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>
