@@ -261,9 +261,9 @@ export const RiskDashboard = () => {
                 </div>
 
                 {/* Bottom Action */}
-                <div className="pt-3.5 mt-3 border-t border-[#E5E7EB] flex items-center justify-between">
-                  <div className="text-xs text-[#6B7280]">
-                    <span className="text-[#0A0D14] font-medium">Have an agreement?</span> Review in workspace.
+                <div className="pt-3.5 mt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[11px] text-[#6B7280]">
+                    <span className="text-[#0A0D14] font-medium">Illustrative AI demo</span> &bull; Uses third-party AI APIs &amp; can make mistakes.
                   </div>
                   <Link
                     href="/app/contracts/new"

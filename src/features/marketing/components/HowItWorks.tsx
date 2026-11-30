@@ -11,21 +11,21 @@ const steps = [
     icon: <Upload className="w-4 h-4 text-[#583AFE]" />,
     title: "Upload Agreement",
     description:
-      "Drop your contract in PDF or DOCX format. The document is parsed securely in memory with zero permanent retention.",
+      "Drop your contract in PDF, DOCX, or TXT format. Your file is saved to your private workspace and sent to third-party AI APIs for parsing and analysis.",
   },
   {
     number: "02",
     icon: <Cpu className="w-4 h-4 text-[#583AFE]" />,
     title: "Automated Risk Review",
     description:
-      "Specialized AI agents analyze clauses against statutory benchmarks to identify indemnities, traps, and missing protections.",
+      "Specialized AI agents analyze clauses against general statutory patterns to help flag indemnities, traps, and missing protections.",
   },
   {
     number: "03",
     icon: <MessageSquareText className="w-4 h-4 text-[#16A34A]" />,
-    title: "Review & Apply Redlines",
+    title: "Review & Explore Redlines",
     description:
-      "Review clear explanations of legal risks and apply attorney-grade balanced redlines in one click.",
+      "Review plain-English risk explanations and AI-suggested balanced redlines for informational preparation before consulting counsel.",
   },
 ];
 

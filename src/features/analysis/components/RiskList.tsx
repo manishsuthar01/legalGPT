@@ -25,10 +25,10 @@ export const RiskList: React.FC<RiskListProps> = ({ risks }) => {
           <ShieldCheck size={20} className="text-emerald-400" />
         </div>
         <p className="text-[#F1F5F9] text-xs font-medium mb-1">
-          No Significant Risks Found
+          No Major Risks Flagged
         </p>
         <p className="text-[#94A3B8] text-xs max-w-sm">
-          All audited clauses align with standard commercial guidelines.
+          Automated AI review did not flag significant risks. Always verify key terms with counsel.
         </p>
       </div>
     );

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
 import { UploadDropzone } from '@/features/contracts/components/UploadDropzone';
@@ -11,7 +12,7 @@ import { RiskList } from '@/features/analysis/components/RiskList';
 import { ClauseViewer } from '@/features/contracts/components/ClauseViewer';
 import { ChatPanel } from '@/features/chat/components/ChatPanel';
 import useContractAnalysis from '@/features/contracts/hooks/useContractAnalysis';
-import { FileText, MessageSquare, Loader2, Scale } from 'lucide-react';
+import { FileText, MessageSquare, Loader2, Info } from 'lucide-react';
 import { AnalysisResult } from '@/ai/types/analysis';
 
 type UIState = 'empty' | 'analyzing' | 'complete';
@@ -553,6 +554,21 @@ export default function ContractWorkspacePage() {
                     />
                   </>
                 ) : null}
+
+                {/* AI Third-Party API & Accuracy Disclaimer */}
+                <div className="mt-5 pt-4 border-t border-[#1E2532]/70 flex items-start gap-2 text-[11px] text-[#64748B] leading-relaxed">
+                  <Info size={13} className="text-[#64748B] shrink-0 mt-0.5" aria-hidden="true" />
+                  <p>
+                    LegalGPT uses third-party AI APIs for contract and clause analysis, and can make mistakes. Results are for general informational understanding only—please verify against official government statutes and consult a licensed attorney.{' '}
+                    <Link href="/disclaimer" className="text-[#818CF8] hover:underline">
+                      Disclaimer
+                    </Link>
+                    {' · '}
+                    <Link href="/privacy" className="text-[#818CF8] hover:underline">
+                      Privacy
+                    </Link>
+                  </p>
+                </div>
               </div>
             </div>
 

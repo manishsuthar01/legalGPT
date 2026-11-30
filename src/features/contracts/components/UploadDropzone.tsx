@@ -1,5 +1,6 @@
 import React, { useState, useRef, DragEvent } from 'react';
-import { Loader2, UploadCloud, FileText, Lock } from 'lucide-react';
+import Link from 'next/link';
+import { Loader2, UploadCloud, FileText, Info } from 'lucide-react';
 import { uploadContract } from '@/utils/supabase/storage';
 import { useAuthStore } from '@/features/auth/store/useAuthstore';
 import { createClient } from '@/lib/supabase/client';
@@ -175,10 +176,19 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
         aria-label="Upload document file"
       />
 
-      {/* Security notice */}
-      <div className="mt-4 flex items-center gap-1.5 text-xs text-[#64748B]">
-        <Lock size={12} className="text-[#64748B]" />
-        <span>End-to-end encrypted document handling</span>
+      {/* Third-party AI & accuracy disclosure */}
+      <div className="mt-4 flex items-start justify-center gap-1.5 text-[11px] text-[#64748B] text-center max-w-md leading-relaxed">
+        <Info size={13} className="text-[#64748B] shrink-0 mt-0.5" aria-hidden="true" />
+        <span>
+          LegalGPT uses third-party AI APIs for clause analysis and can make mistakes. Uploaded files are stored in your workspace—always verify important terms with official laws or a licensed attorney.{' '}
+          <Link href="/privacy" className="text-[#818CF8] hover:underline">
+            Privacy
+          </Link>
+          {' · '}
+          <Link href="/disclaimer" className="text-[#818CF8] hover:underline">
+            Disclaimer
+          </Link>
+        </span>
       </div>
     </div>
   );

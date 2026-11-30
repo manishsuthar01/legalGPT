@@ -15,6 +15,7 @@ import {
   Info,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
+import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 import { JsonLd, getBreadcrumbSchema, getFaqSchema } from "@/lib/seo/json-ld";
 
 const sampleAggressiveNda = `1. Confidentiality Obligations: Recipient shall hold all Information disclosed by Discloser in strictest confidence in perpetuity, without limitation in time.
@@ -53,17 +54,17 @@ export default function NdaCheckerPage() {
     {
       question: "How does this free NDA checker analyze contract risk?",
       answer:
-        "The tool inspects your text for known predatory clauses including perpetual terms, overbroad confidentiality definitions, hidden non-compete restrictions, and IP transfer traps.",
+"The tool inspects your text for known predatory clauses including perpetual terms, overbroad confidentiality definitions, hidden non-compete restrictions, and IP transfer traps.",
     },
     {
-      question: "Is my pasted NDA uploaded or stored on any server?",
+      question: "How does LegalGPT handle uploaded files and privacy?",
       answer:
-        "No. This free scanner runs entirely client-side in your web browser. Your text never leaves your device.",
+"This quick NDA pattern preview runs basic keyword checks in your browser for illustration. When you upload full documents into the LegalGPT workspace, files are saved to your workspace and processed via third-party AI APIs (Google Gemini, Groq, and Tavily).",
     },
     {
       question: "Can this replace a licensed attorney?",
       answer:
-        "No. This tool provides automated preliminary risk flagging. For high-stakes acquisitions or patent disclosures, always consult a qualified lawyer.",
+"No. This tool provides illustrative pattern flagging for general understanding only and can miss legal risks. Always refer to official laws and consult a qualified attorney before signing.",
     },
   ];
 
@@ -82,11 +83,11 @@ export default function NdaCheckerPage() {
         title: "Perpetual Confidentiality Term Detected",
         severity: "critical",
         explanation:
-          "The NDA requires you to keep information confidential forever. Standard commercial discussions should expire in 1–3 years.",
+"The NDA requires you to keep information confidential forever. Standard commercial discussions should expire in 1–3 years.",
         recommendation:
-          "Strike 'in perpetuity' and limit the obligation to 2 or 3 years from the disclosure date.",
+"Strike 'in perpetuity' and limit the obligation to 2 or 3 years from the disclosure date.",
         saferLanguage:
-          "The confidentiality obligations herein shall survive for a period of three (3) years from the effective date of disclosure.",
+"The confidentiality obligations herein shall survive for a period of three (3) years from the effective date of disclosure.",
       });
     } else if (text.includes("years") || text.includes("year") || text.includes("months")) {
       results.push({
@@ -107,11 +108,11 @@ export default function NdaCheckerPage() {
         title: "Hidden Non-Compete Clause Detected",
         severity: "critical",
         explanation:
-          "This document sneakily restricts your right to work, build products, or consult in your industry under the guise of an NDA.",
+"This document sneakily restricts your right to work, build products, or consult in your industry under the guise of an NDA.",
         recommendation:
-          "Completely strike all non-compete provisions from preliminary NDAs. Non-competes belong only in formal employment or definitive acquisition agreements.",
+"Completely strike all non-compete provisions from preliminary NDAs. Non-competes belong only in formal employment or definitive acquisition agreements.",
         saferLanguage:
-          "Recipient's receipt of Confidential Information shall not preclude Recipient from developing competing products independently without use of Discloser's Confidential Information.",
+"Recipient's receipt of Confidential Information shall not preclude Recipient from developing competing products independently without use of Discloser's Confidential Information.",
       });
     }
 
@@ -130,11 +131,11 @@ export default function NdaCheckerPage() {
         title: "Missing Standard Confidentiality Carve-Outs",
         severity: "critical",
         explanation:
-          "The NDA fails to exempt information that is already public, independently created, or legally compelled by court subpoena.",
+"The NDA fails to exempt information that is already public, independently created, or legally compelled by court subpoena.",
         recommendation:
-          "Insist on standard four-part carve-outs (public knowledge, prior possession, independent development, compelled disclosure).",
+"Insist on standard four-part carve-outs (public knowledge, prior possession, independent development, compelled disclosure).",
         saferLanguage:
-          "Confidential Information shall exclude information that: (a) is or becomes publicly known without breach; (b) was already in Recipient's rightful possession; (c) is independently developed without reference to Discloser's materials; or (d) is required to be disclosed by court order.",
+"Confidential Information shall exclude information that: (a) is or becomes publicly known without breach; (b) was already in Recipient's rightful possession; (c) is independently developed without reference to Discloser's materials; or (d) is required to be disclosed by court order.",
       });
     } else {
       results.push({
@@ -155,11 +156,11 @@ export default function NdaCheckerPage() {
         title: "IP Assignment / Feedback Forfeiture Trap",
         severity: "critical",
         explanation:
-          "The discloser is attempting to seize ownership of ideas, feedback, or code you suggest during preliminary conversations.",
+"The discloser is attempting to seize ownership of ideas, feedback, or code you suggest during preliminary conversations.",
         recommendation:
-          "Clarify that no intellectual property licenses or transfers are granted under an exploratory NDA.",
+"Clarify that no intellectual property licenses or transfers are granted under an exploratory NDA.",
         saferLanguage:
-          "Nothing in this Agreement grants either party any right, title, or interest in or to the other party's intellectual property or background technology.",
+"Nothing in this Agreement grants either party any right, title, or interest in or to the other party's intellectual property or background technology.",
       });
     }
 
@@ -180,9 +181,9 @@ export default function NdaCheckerPage() {
         title: "One-Way (Unilateral) NDA",
         severity: "warning",
         explanation:
-          "Only you are bound by confidentiality. The other party is free to share your pitch, deck, or code with competitors.",
+"Only you are bound by confidentiality. The other party is free to share your pitch, deck, or code with competitors.",
         recommendation:
-          "Convert the agreement into a Mutual NDA if both parties will be sharing sensitive business details.",
+"Convert the agreement into a Mutual NDA if both parties will be sharing sensitive business details.",
       });
     }
 
@@ -217,36 +218,36 @@ export default function NdaCheckerPage() {
 
           {/* Header */}
           <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent mb-6 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#583AFE] mb-6 text-xs font-mono">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Free Product-Led Tool • Client-Side Private</span>
+              <span>Free Interactive Preview Tool • Informational Only</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0E141D] mb-4 leading-tight">
               Free NDA Risk Checker
             </h1>
-            <p className="text-silver text-base sm:text-lg leading-relaxed">
+            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed">
               Paste your Non-Disclosure Agreement below to instantly identify predatory terms, perpetual liability periods, hidden non-competes, and IP forfeiture traps.
             </p>
           </div>
 
           {/* Preset Buttons */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="text-xs font-mono text-silver">Try a Sample:</span>
+            <span className="text-xs font-mono text-[#4A5568]">Try a Sample:</span>
             <button
               onClick={() => setContractText(sampleAggressiveNda)}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-red-950/40 border border-red-500/30 text-red-300 hover:bg-red-900/40 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 transition-colors"
             >
               Aggressive One-Way NDA (High Risk)
             </button>
             <button
               onClick={() => setContractText(sampleBalancedNda)}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-900/40 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition-colors"
             >
               Balanced Mutual NDA (Low Risk)
             </button>
             <button
               onClick={() => setContractText("")}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-surface border border-edge text-silver hover:text-white transition-colors flex items-center gap-1.5 ml-auto"
+              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#F9FAFB] border border-[#DCE1E8] text-[#4A5568] hover:text-[#0E141D] transition-colors flex items-center gap-1.5 ml-auto"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Clear Text</span>
@@ -257,21 +258,21 @@ export default function NdaCheckerPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* Input Column (7 cols) */}
             <div className="lg:col-span-7 flex flex-col">
-              <div className="rounded-2xl bg-surface/60 border border-edge p-5 flex flex-col flex-1">
-                <label className="text-xs font-mono text-silver uppercase mb-3 flex items-center justify-between">
+              <div className="rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-5 flex flex-col flex-1">
+                <label className="text-xs font-mono text-[#4A5568] uppercase mb-3 flex items-center justify-between">
                   <span>Paste NDA Text or Clauses Below:</span>
-                  <span className="text-[#666]">{contractText.length} characters</span>
+                  <span className="text-[#6B7280]">{contractText.length} characters</span>
                 </label>
                 <textarea
                   value={contractText}
                   onChange={(e) => setContractText(e.target.value)}
                   placeholder="Paste non-disclosure agreement clauses here..."
-                  className="w-full flex-1 min-h-[380px] p-4 rounded-xl bg-[#09090b] border border-edge/60 text-white font-mono text-xs leading-relaxed focus:border-accent outline-none resize-y transition-all"
+                  className="w-full flex-1 min-h-[380px] p-4 rounded-xl bg-[#F5F6F8] border border-[#DCE1E8] text-[#0E141D] font-mono text-xs leading-relaxed focus:border-[#2B5EA7] outline-none resize-y transition-all"
                 />
-                <div className="mt-4 flex items-center justify-between text-xs text-silver">
-                  <span className="flex items-center gap-1.5 text-[11px] text-emerald-400">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    Processed 100% in your browser. Zero server transmission.
+                <div className="mt-4 flex items-center justify-between text-xs text-[#4A5568]">
+                  <span className="flex items-center gap-1.5 text-[11px] text-[#4A5568]">
+                    <ShieldCheck className="w-4 h-4 text-[#1E429F]" />
+                    Illustrative keyword preview • Full workspace uses third-party AI APIs
                   </span>
                 </div>
               </div>
@@ -280,18 +281,18 @@ export default function NdaCheckerPage() {
             {/* Results Column (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               {/* Score Card */}
-              <div className="rounded-2xl bg-surface/80 border border-edge p-6">
+              <div className="rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8] p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xs font-mono uppercase tracking-wider text-silver">
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-[#4A5568]">
                     Overall Risk Rating
                   </h3>
                   <span
                     className={`text-xs font-mono uppercase px-3 py-1 rounded-full border ${
                       riskScore >= 60
-                        ? "bg-red-950/60 text-red-400 border-red-500/40"
+                        ? "bg-red-50 text-red-700 border-red-200"
                         : riskScore >= 35
-                        ? "bg-amber-950/60 text-amber-400 border-amber-500/40"
-                        : "bg-emerald-950/60 text-emerald-400 border-emerald-500/40"
+                        ? "bg-amber-50 text-amber-800 border-amber-200"
+                        : "bg-emerald-50 text-emerald-800 border-emerald-200"
                     }`}
                   >
                     {riskScore >= 60 ? "Critical Exposure" : riskScore >= 35 ? "Moderate Exposure" : "Low Risk Profile"}
@@ -299,12 +300,12 @@ export default function NdaCheckerPage() {
                 </div>
 
                 <div className="flex items-baseline gap-3 mb-4">
-                  <span className="text-5xl font-extrabold text-white">{riskScore}</span>
-                  <span className="text-xs font-mono text-silver">/ 100 Risk Score</span>
+                  <span className="text-5xl font-extrabold text-[#0E141D]">{riskScore}</span>
+                  <span className="text-xs font-mono text-[#4A5568]">/ 100 Risk Score</span>
                 </div>
 
                 {/* Progress bar */}
-                <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden mb-6">
+                <div className="w-full h-2 rounded-full bg-[#F0F2F5] overflow-hidden mb-6">
                   <div
                     className={`h-full transition-all duration-500 ${
                       riskScore >= 60
@@ -317,17 +318,17 @@ export default function NdaCheckerPage() {
                   />
                 </div>
 
-                <div className="text-xs text-silver leading-relaxed border-t border-edge/60 pt-4">
+                <div className="text-xs text-[#4A5568] leading-relaxed border-t border-[#DCE1E8] pt-4">
                   {riskScore >= 60 ? (
-                    <p className="text-red-300 font-medium">
+                    <p className="text-red-700 font-medium">
                       ⚠️ Caution: This document contains predatory terms that could restrict your future employment or bind you to indefinite liabilities. Do not sign as-is.
                     </p>
                   ) : riskScore >= 35 ? (
-                    <p className="text-amber-300 font-medium">
+                    <p className="text-amber-800 font-medium">
                       ⚖️ Notice: Contains moderate imbalance or missing standard exclusions. Negotiation recommended before executing.
                     </p>
                   ) : (
-                    <p className="text-emerald-300 font-medium">
+                    <p className="text-emerald-800 font-medium">
                       ✅ Well-balanced: Contains standard bilateral protections and definite time boundaries.
                     </p>
                   )}
@@ -335,22 +336,22 @@ export default function NdaCheckerPage() {
               </div>
 
               {/* Full Scan CTA */}
-              <div className="rounded-2xl bg-gradient-to-r from-accent/15 via-surface to-accent/5 border border-accent/30 p-6 flex flex-col justify-between">
+              <div className="rounded-2xl bg-[#F5F6FA] border border-[#C7D2FE] p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-accent text-xs font-mono mb-2">
+                  <div className="flex items-center gap-2 text-[#583AFE] text-xs font-mono mb-2">
                     <Sparkles className="w-4 h-4" />
                     <span>Need Full Contract Multi-Agent Analysis?</span>
                   </div>
-                  <h4 className="text-base font-bold text-white mb-2">
+                  <h4 className="text-base font-bold text-[#0E141D] mb-2">
                     Upload Full Document to LegalGPT
                   </h4>
-                  <p className="text-silver text-xs leading-relaxed mb-4">
+                  <p className="text-[#4A5568] text-xs leading-relaxed mb-4">
                     Our full multi-agent workflow cross-checks local state statutes, flags 50+ clause categories, and powers interactive conversational contract drafting.
                   </p>
                 </div>
                 <Link
                   href="/app/contracts/new"
-                  className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white px-5 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+                  className="inline-flex items-center justify-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-5 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
                 >
                   <span>Launch Deep AI Workspace</span>
                   <ArrowRight className="w-4 h-4" />
@@ -361,11 +362,11 @@ export default function NdaCheckerPage() {
 
           {/* Detailed Findings Section */}
           <div className="mb-20">
-            <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2.5">
-              <ShieldAlert className="w-6 h-6 text-accent" />
+            <h2 className="text-2xl font-bold text-[#0E141D] mb-2 flex items-center gap-2.5">
+              <ShieldAlert className="w-6 h-6 text-[#1E429F]" />
               <span>Automated Clause Breakdown ({findings.length} findings)</span>
             </h2>
-            <p className="text-silver text-sm mb-8">
+            <p className="text-[#4A5568] text-sm mb-8">
               Review specific terms detected in your document with line-by-line attorney guidance.
             </p>
 
@@ -382,48 +383,48 @@ export default function NdaCheckerPage() {
                         ? "bg-red-950/20 border-red-500/30"
                         : isWarning
                         ? "bg-amber-950/20 border-amber-500/30"
-                        : "bg-surface/40 border-edge"
+                        : "bg-[#F9FAFB] border-[#DCE1E8]"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                       <div className="flex items-center gap-2">
                         {isCritical ? (
-                          <AlertTriangle className="w-5 h-5 text-red-400 shrink-0" />
+                          <AlertTriangle className="w-5 h-5 text-red-700 shrink-0" />
                         ) : isWarning ? (
-                          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
+                          <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0" />
                         ) : (
-                          <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+                          <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
                         )}
-                        <h3 className="text-base font-bold text-white">{item.title}</h3>
+                        <h3 className="text-base font-bold text-[#0E141D]">{item.title}</h3>
                       </div>
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-silver">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#F0F2F5] border border-[#DCE1E8] text-[#4A5568]">
                         {item.category}
                       </span>
                     </div>
 
-                    <p className="text-silver text-xs sm:text-sm leading-relaxed mb-4">
+                    <p className="text-[#4A5568] text-xs sm:text-sm leading-relaxed mb-4">
                       {item.explanation}
                     </p>
 
-                    <div className="p-4 rounded-xl bg-black/40 border border-white/5 text-xs text-silver mb-4">
-                      <strong className="text-white block mb-1">Negotiation Recommendation:</strong>
+                    <div className="p-4 rounded-xl bg-[#F0F2F5] border border-[#ECEEF2] text-xs text-[#4A5568] mb-4">
+                      <strong className="text-[#0E141D] block mb-1">Negotiation Recommendation:</strong>
                       {item.recommendation}
                     </div>
 
                     {item.saferLanguage && (
-                      <div className="rounded-xl bg-[#09090b] border border-accent/20 p-4">
+                      <div className="rounded-xl bg-[#F5F6F8] border border-[#C7D2FE] p-4">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-mono text-accent uppercase font-semibold">
+                          <span className="text-[11px] font-mono text-[#583AFE] uppercase font-semibold">
                             Recommended Safer Replacement Language:
                           </span>
                           <button
                             onClick={() => handleCopy(item.id, item.saferLanguage!)}
-                            className="flex items-center gap-1.5 text-xs text-silver hover:text-white transition-colors"
+                            className="flex items-center gap-1.5 text-xs text-[#4A5568] hover:text-[#0E141D] transition-colors"
                           >
                             {copiedId === item.id ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                <span className="text-emerald-400">Copied!</span>
+                                <Check className="w-3.5 h-3.5 text-emerald-700" />
+                                <span className="text-emerald-700">Copied!</span>
                               </>
                             ) : (
                               <>
@@ -433,7 +434,7 @@ export default function NdaCheckerPage() {
                             )}
                           </button>
                         </div>
-                        <p className="font-mono text-xs text-silver/90 leading-relaxed">
+                        <p className="font-mono text-xs text-[#374151] leading-relaxed">
                           &ldquo;{item.saferLanguage}&rdquo;
                         </p>
                       </div>
@@ -445,17 +446,19 @@ export default function NdaCheckerPage() {
           </div>
 
           {/* FAQs */}
-          <section className="mb-20 border-t border-edge pt-14">
-            <h2 className="text-2xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+          <section className="mb-14 border-t border-[#DCE1E8] pt-14">
+            <h2 className="text-2xl font-bold text-[#0E141D] mb-6">Frequently Asked Questions</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {faqs.map((faq) => (
-                <div key={faq.question} className="p-6 rounded-2xl bg-surface/40 border border-edge">
-                  <h3 className="text-white text-sm font-semibold mb-2">{faq.question}</h3>
-                  <p className="text-silver text-xs leading-relaxed">{faq.answer}</p>
+                <div key={faq.question} className="p-6 rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8]">
+                  <h3 className="text-[#0E141D] text-sm font-semibold mb-2">{faq.question}</h3>
+                  <p className="text-[#4A5568] text-xs leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>
           </section>
+
+          <LegalInfoDisclaimer />
         </div>
       </div>
     </>
