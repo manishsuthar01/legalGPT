@@ -26,23 +26,23 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex items-center space-x-2 text-xs font-mono text-silver mb-8 overflow-x-auto whitespace-nowrap pb-1"
+      className="flex items-center space-x-2 text-xs font-mono text-[#4A5568] mb-8 overflow-x-auto whitespace-nowrap pb-1"
     >
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
         return (
           <React.Fragment key={item.href}>
             {index > 0 && (
-              <ChevronRight className="w-3.5 h-3.5 text-[#555] shrink-0" aria-hidden="true" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" aria-hidden="true" />
             )}
             {isLast ? (
-              <span className="text-white font-medium truncate" aria-current="page">
+              <span className="text-[#0E141D] font-medium truncate" aria-current="page">
                 {item.label}
               </span>
             ) : (
               <Link
                 href={item.href}
-                className="hover:text-accent transition-colors duration-200"
+                className="hover:text-[#1E429F] transition-colors duration-200"
               >
                 {item.label}
               </Link>
@@ -75,13 +75,13 @@ export const RelatedClausesSection: React.FC<RelatedClausesProps> = ({
   if (clauses.length === 0) return null;
 
   return (
-    <section className="mt-16 pt-12 border-t border-edge">
+    <section className="mt-16 pt-12 border-t border-[#DCE1E8]">
       <div className="flex items-center gap-2.5 mb-3">
-        <ShieldAlert className="w-5 h-5 text-accent" />
-        <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>
+        <ShieldAlert className="w-5 h-5 text-[#1E429F]" />
+        <h2 className="text-2xl font-bold text-[#0E141D] tracking-tight">{title}</h2>
       </div>
       {description && (
-        <p className="text-silver text-sm max-w-2xl mb-8 leading-relaxed">
+        <p className="text-[#4A5568] text-sm max-w-2xl mb-8 leading-relaxed">
           {description}
         </p>
       )}
@@ -95,35 +95,35 @@ export const RelatedClausesSection: React.FC<RelatedClausesProps> = ({
             <Link
               key={clause.slug}
               href={`/clauses/${clause.slug}`}
-              className="group rounded-2xl bg-surface/40 hover:bg-surface/80 border border-edge hover:border-accent/40 p-6 transition-all duration-300 flex flex-col justify-between"
+              className="group rounded-2xl bg-[#F9FAFB] hover:bg-white border border-[#DCE1E8] hover:border-[#2B5EA7] hover:shadow-xs p-6 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-silver">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#F0F2F5] border border-[#DCE1E8] text-[#4A5568]">
                     {clause.category}
                   </span>
                   <span
                     className={`text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full border ${
                       isHighRisk
-                        ? "bg-red-950/40 text-red-400 border-red-500/30"
-                        : "bg-amber-950/40 text-amber-400 border-amber-500/30"
+                        ? "bg-red-50 text-red-700 border-red-200"
+                        : "bg-amber-50 text-amber-800 border-amber-200"
                     }`}
                   >
                     {clause.riskLevel} Risk
                   </span>
                 </div>
 
-                <h3 className="text-white font-bold text-lg mb-2 group-hover:text-accent transition-colors flex items-center justify-between">
+                <h3 className="text-[#0E141D] font-bold text-lg mb-2 group-hover:text-[#1E429F] transition-colors flex items-center justify-between">
                   <span>{clause.name}</span>
-                  <ArrowRight className="w-4 h-4 text-silver group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#4A5568] group-hover:text-[#1E429F] group-hover:translate-x-1 transition-all shrink-0" />
                 </h3>
 
-                <p className="text-silver text-xs line-clamp-2 leading-relaxed">
+                <p className="text-[#4A5568] text-xs line-clamp-2 leading-relaxed">
                   {clause.definition}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] font-mono text-accent">
+              <div className="mt-4 pt-3 border-t border-[#ECEEF2] flex items-center gap-2 text-[11px] font-mono text-[#1E429F]">
                 <span>View Red Flags & Safer Language</span>
               </div>
             </Link>
@@ -155,13 +155,13 @@ export const RelatedContractsSection: React.FC<RelatedContractsProps> = ({
   if (contracts.length === 0) return null;
 
   return (
-    <section className="mt-16 pt-12 border-t border-edge">
+    <section className="mt-16 pt-12 border-t border-[#DCE1E8]">
       <div className="flex items-center gap-2.5 mb-3">
-        <FileText className="w-5 h-5 text-accent" />
-        <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>
+        <FileText className="w-5 h-5 text-[#1E429F]" />
+        <h2 className="text-2xl font-bold text-[#0E141D] tracking-tight">{title}</h2>
       </div>
       {description && (
-        <p className="text-silver text-sm max-w-2xl mb-8 leading-relaxed">
+        <p className="text-[#4A5568] text-sm max-w-2xl mb-8 leading-relaxed">
           {description}
         </p>
       )}
@@ -174,31 +174,31 @@ export const RelatedContractsSection: React.FC<RelatedContractsProps> = ({
             <Link
               key={contract.slug}
               href={`/contracts/${contract.slug}`}
-              className="group rounded-2xl bg-surface/40 hover:bg-surface/80 border border-edge hover:border-accent/40 p-5 transition-all duration-300 flex flex-col justify-between"
+              className="group rounded-2xl bg-[#F9FAFB] hover:bg-white border border-[#DCE1E8] hover:border-[#2B5EA7] hover:shadow-xs p-5 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {contract.targetAudience.slice(0, 2).map((aud) => (
                     <span
                       key={aud}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-silver truncate max-w-[140px]"
+                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F0F2F5] border border-[#DCE1E8] text-[#4A5568] truncate max-w-[140px]"
                     >
                       {aud}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="text-white font-bold text-base mb-2 group-hover:text-accent transition-colors flex items-center justify-between">
+                <h3 className="text-[#0E141D] font-bold text-base mb-2 group-hover:text-[#1E429F] transition-colors flex items-center justify-between">
                   <span className="truncate">{contract.title}</span>
-                  <ArrowRight className="w-4 h-4 text-silver group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#4A5568] group-hover:text-[#1E429F] group-hover:translate-x-1 transition-all shrink-0" />
                 </h3>
 
-                <p className="text-silver text-xs line-clamp-2 leading-relaxed">
+                <p className="text-[#4A5568] text-xs line-clamp-2 leading-relaxed">
                   {contract.shortDescription}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] font-mono text-accent">
+              <div className="mt-4 pt-3 border-t border-[#ECEEF2] flex items-center gap-2 text-[11px] font-mono text-[#1E429F]">
                 <span>Negotiation Guide & Risks</span>
               </div>
             </Link>
@@ -228,10 +228,10 @@ export const RelatedGlossarySection: React.FC<RelatedGlossaryProps> = ({
   if (terms.length === 0) return null;
 
   return (
-    <div className="mt-10 p-5 rounded-2xl bg-surface/30 border border-edge">
+    <div className="mt-10 p-5 rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8]">
       <div className="flex items-center gap-2 mb-3">
-        <BookOpen className="w-4 h-4 text-accent" />
-        <h4 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
+        <BookOpen className="w-4 h-4 text-[#1E429F]" />
+        <h4 className="text-sm font-bold text-[#0E141D] uppercase tracking-wider font-mono">
           {title}
         </h4>
       </div>
@@ -242,10 +242,10 @@ export const RelatedGlossarySection: React.FC<RelatedGlossaryProps> = ({
             <Link
               key={term.slug}
               href={`/glossary/${term.slug}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface/90 border border-edge hover:border-accent/40 text-xs text-silver hover:text-white transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F0F2F5] border border-[#DCE1E8] hover:border-[#2B5EA7] text-xs text-[#4A5568] hover:text-[#0E141D] transition-all duration-200"
             >
-              <span className="font-semibold text-white">{term.term}</span>
-              <span className="text-[10px] text-accent font-mono">
+              <span className="font-semibold text-[#0E141D]">{term.term}</span>
+              <span className="text-[10px] text-[#1E429F] font-mono">
                 &ldquo;{term.simpleExplanation.slice(0, 30)}...&rdquo;
               </span>
             </Link>
@@ -277,13 +277,13 @@ export const RelatedJurisdictionsSection: React.FC<RelatedJurisdictionsProps> = 
   if (jurisdictions.length === 0) return null;
 
   return (
-    <section className="mt-16 pt-12 border-t border-edge">
+    <section className="mt-16 pt-12 border-t border-[#DCE1E8]">
       <div className="flex items-center gap-2.5 mb-3">
-        <Globe className="w-5 h-5 text-accent" />
-        <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>
+        <Globe className="w-5 h-5 text-[#1E429F]" />
+        <h2 className="text-2xl font-bold text-[#0E141D] tracking-tight">{title}</h2>
       </div>
       {description && (
-        <p className="text-silver text-sm max-w-2xl mb-8 leading-relaxed">
+        <p className="text-[#4A5568] text-sm max-w-2xl mb-8 leading-relaxed">
           {description}
         </p>
       )}
@@ -296,29 +296,29 @@ export const RelatedJurisdictionsSection: React.FC<RelatedJurisdictionsProps> = 
             <Link
               key={jurisdiction.slug}
               href={`/jurisdictions/${jurisdiction.slug}`}
-              className="group rounded-2xl bg-surface/40 hover:bg-surface/80 border border-edge hover:border-accent/40 p-5 transition-all duration-300 flex flex-col justify-between"
+              className="group rounded-2xl bg-[#F9FAFB] hover:bg-white border border-[#DCE1E8] hover:border-[#2B5EA7] hover:shadow-xs p-5 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-xl" role="img" aria-label={jurisdiction.name}>
                     {jurisdiction.flag}
                   </span>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/5 border border-white/10 text-silver">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F0F2F5] border border-[#DCE1E8] text-[#4A5568]">
                     {jurisdiction.legalSystem}
                   </span>
                 </div>
 
-                <h3 className="text-white font-bold text-base mb-1.5 group-hover:text-accent transition-colors flex items-center justify-between">
+                <h3 className="text-[#0E141D] font-bold text-base mb-1.5 group-hover:text-[#1E429F] transition-colors flex items-center justify-between">
                   <span>{jurisdiction.name}</span>
-                  <ArrowRight className="w-4 h-4 text-silver group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#4A5568] group-hover:text-[#1E429F] group-hover:translate-x-1 transition-all shrink-0" />
                 </h3>
 
-                <p className="text-silver text-xs line-clamp-2 leading-relaxed">
+                <p className="text-[#4A5568] text-xs line-clamp-2 leading-relaxed">
                   {jurisdiction.shortDescription}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 text-[11px] font-mono text-accent">
+              <div className="mt-4 pt-3 border-t border-[#ECEEF2] flex items-center gap-2 text-[11px] font-mono text-[#1E429F]">
                 <span>View Statutes &amp; Red Flags</span>
               </div>
             </Link>
