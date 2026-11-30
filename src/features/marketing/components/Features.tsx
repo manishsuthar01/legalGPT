@@ -17,14 +17,14 @@ const features = [
     title: "One-Click Smart Redlines",
     tagline: "Actionable clause fixes",
     description:
-      "Receive attorney-grade replacement language for high-risk terms. Compare side-by-side and accept balanced revisions in seconds.",
+      "Receive AI-drafted replacement suggestions for high-risk terms. Compare side-by-side and review balanced revisions in seconds.",
   },
   {
     icon: <Lock className="w-5 h-5 text-[#16A34A]" />,
-    title: "Strict Confidentiality",
-    tagline: "Zero retention guarantee",
+    title: "Private Workspace Controls",
+    tagline: "User-controlled data",
     description:
-      "Contracts are analyzed ephemerally in memory during your active session. Your sensitive legal data is never stored or used for model training.",
+      "Contracts are stored privately in your account workspace and processed via third-party AI APIs solely to deliver analysis and Q&A. Delete your files anytime.",
   },
 ];
 

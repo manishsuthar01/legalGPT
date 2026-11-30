@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
-import { Eye, EyeOff, ArrowRight, Loader2, AlertCircle, CheckCircle2, Mail, Lock, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, Loader2, AlertCircle, CheckCircle2, Mail, Lock } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuthStore } from '@/features/auth/store/useAuthstore';
 import { getAuthErrorMessage } from '@/features/auth/lib/errors';
@@ -183,10 +183,10 @@ export default function SignupPage() {
           {/* Header */}
           <div className="text-center mb-6">
             <h1 className="text-xl font-semibold text-[#F1F4F8] tracking-tight mb-1">
-              Create Counsel Account
+              Create Workspace Account
             </h1>
             <p className="text-[#636F83] text-xs">
-              Start auditing agreements with statutory intelligence
+              Start reviewing contracts with AI-assisted tools
             </p>
           </div>
 
@@ -315,18 +315,12 @@ export default function SignupPage() {
                 </>
               ) : (
                 <>
-                  <span>Create Counsel Account</span>
+                  <span>Create Workspace Account</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </>
               )}
             </button>
           </form>
-
-          {/* Trust indicator */}
-          <div className="flex items-center justify-center gap-1.5 mt-5 text-[11px] text-[#636F83]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-            <span>Encrypted with TLS 1.3 • Attorney-Client Enclave</span>
-          </div>
         </div>
 
         {/* Footer link */}
