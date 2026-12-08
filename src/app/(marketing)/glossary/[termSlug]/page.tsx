@@ -13,6 +13,7 @@ import { getContractBySlug } from "@/data/seo/contracts";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
+import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 interface PageProps {
   params: Promise<{ termSlug: string }>;
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `${term.term} meaning in contract`,
       `${term.term} definition`,
       `${term.term} legal explanation`,
-      "contract terminology",
+"contract terminology",
     ],
   });
 }
@@ -76,37 +77,37 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
 
           {/* Header */}
           <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent mb-6 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#583AFE] mb-6 text-xs font-mono">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Legal Concept Explained</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0E141D] mb-4">
               {term.term}
             </h1>
-            <p className="text-accent text-base sm:text-xl font-medium mb-6 leading-relaxed">
+            <p className="text-[#583AFE] text-base sm:text-xl font-medium mb-6 leading-relaxed">
               &ldquo;{term.simpleExplanation}&rdquo;
             </p>
           </div>
 
           {/* Formal Legal Definition */}
-          <div className="rounded-2xl bg-surface/60 border border-edge p-8 mb-12 max-w-3xl">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#888] mb-3">
+          <div className="rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-8 mb-12 max-w-3xl">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-[#6B7280] mb-3">
               Formal Legal Definition
             </h2>
-            <p className="text-silver text-sm sm:text-base leading-relaxed">
+            <p className="text-[#4A5568] text-sm sm:text-base leading-relaxed">
               {term.definition}
             </p>
           </div>
 
           {/* Contract Example */}
-          <div className="rounded-2xl bg-surface/40 border border-edge p-8 mb-16 max-w-3xl">
-            <div className="flex items-center gap-2 text-accent mb-4">
+          <div className="rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8] p-8 mb-16 max-w-3xl">
+            <div className="flex items-center gap-2 text-[#583AFE] mb-4">
               <Quote className="w-5 h-5" />
-              <h2 className="text-sm font-mono uppercase tracking-wider text-white">
+              <h2 className="text-sm font-mono uppercase tracking-wider text-[#0E141D]">
                 How It Appears in Actual Contracts
               </h2>
             </div>
-            <div className="rounded-xl bg-[#0b0b0e] border border-edge/60 p-5 font-mono text-xs text-[#ccc] leading-relaxed select-all">
+            <div className="rounded-xl bg-[#F0F2F5] border border-[#DCE1E8] p-5 font-mono text-xs text-[#374151] leading-relaxed select-all">
               {term.exampleInContract}
             </div>
           </div>
@@ -115,8 +116,8 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-3xl">
             {/* Related Clauses */}
             {term.relatedClauseSlugs.length > 0 && (
-              <div className="rounded-xl bg-surface/50 border border-edge p-6">
-                <h3 className="text-sm font-bold text-white mb-3">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#DCE1E8] p-6">
+                <h3 className="text-sm font-bold text-[#0E141D] mb-3">
                   Deep-Dive Clause Guides
                 </h3>
                 <div className="space-y-2">
@@ -127,10 +128,10 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
                       <Link
                         key={slug}
                         href={`/clauses/${slug}`}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-[#0e0e11] hover:bg-[#131317] border border-edge/40 text-silver hover:text-white text-xs transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-lg bg-[#F0F2F5] hover:bg-[#E5E7EB] border border-[#ECEEF2] text-[#4A5568] hover:text-[#0E141D] text-xs transition-colors"
                       >
                         <span>{clause.name}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-accent" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1E429F]" />
                       </Link>
                     );
                   })}
@@ -140,8 +141,8 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
 
             {/* Related Contracts */}
             {term.relatedContractSlugs.length > 0 && (
-              <div className="rounded-xl bg-surface/50 border border-edge p-6">
-                <h3 className="text-sm font-bold text-white mb-3">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#DCE1E8] p-6">
+                <h3 className="text-sm font-bold text-[#0E141D] mb-3">
                   Contracts Using This Concept
                 </h3>
                 <div className="space-y-2">
@@ -152,10 +153,10 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
                       <Link
                         key={slug}
                         href={`/contracts/${slug}`}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-[#0e0e11] hover:bg-[#131317] border border-edge/40 text-silver hover:text-white text-xs transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-lg bg-[#F0F2F5] hover:bg-[#E5E7EB] border border-[#ECEEF2] text-[#4A5568] hover:text-[#0E141D] text-xs transition-colors"
                       >
                         <span>{contract.title}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-accent" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1E429F]" />
                       </Link>
                     );
                   })}
@@ -165,22 +166,24 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
           </div>
 
           {/* CTA */}
-          <div className="rounded-2xl bg-gradient-to-r from-surface to-[#161224] border border-edge p-8 max-w-3xl text-center">
-            <Sparkles className="w-6 h-6 text-accent mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-white mb-2">
+          <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCE1E8] p-8 max-w-3xl text-center">
+            <Sparkles className="w-6 h-6 text-[#583AFE] mx-auto mb-3" />
+            <h2 className="text-xl font-bold text-[#0E141D] mb-2">
               Reviewing an agreement with complex terms?
             </h2>
-            <p className="text-silver text-xs mb-6">
+            <p className="text-[#4A5568] text-xs mb-6">
               LegalGPT translates every clause into simple English and alerts you to unfair liabilities instantly.
             </p>
             <Link
               href="/app/contracts/mock-id"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+              className="inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan Contract Now</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+
+          <LegalInfoDisclaimer className="mt-12 max-w-3xl" />
         </div>
       </div>
     </>

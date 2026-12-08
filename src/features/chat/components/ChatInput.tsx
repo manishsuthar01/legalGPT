@@ -1,5 +1,5 @@
 import React, { useState, KeyboardEvent } from 'react';
-import { SendHorizontal, ShieldAlert } from 'lucide-react';
+import { SendHorizontal } from 'lucide-react';
 
 interface ChatInputProps {
   onSubmit: (message: string) => void;
@@ -44,6 +44,9 @@ export const ChatInput = ({ onSubmit, isLoading }: ChatInputProps) => {
           <SendHorizontal size={14} aria-hidden="true" />
         </button>
       </div>
+      <p className="mt-1.5 px-1 text-[10px] text-[#64748B] text-center leading-tight">
+        LegalGPT uses third-party AI APIs for clause analysis and can make mistakes. Not legal advice.
+      </p>
     </div>
   );
 };
