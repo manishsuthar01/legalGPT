@@ -16,18 +16,9 @@ export function Footer() {
                 legal<span className="text-iris">gpt</span>
               </span>
             </Link>
-            <p className="text-body text-xs sm:text-sm leading-relaxed mb-6">
+            <p className="text-body text-xs sm:text-sm leading-relaxed">
               AI-assisted contract review &amp; educational legal resource. Uses third-party AI APIs for clause analysis—informational only and not legal advice.
             </p>
-            {/* System Status Indicator */}
-            <div
-              role="status"
-              aria-label="System operational status"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-wash border border-rule text-xs"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#16A34A] " />
-              <span className="text-body font-mono text-[11px] font-medium">System Operational</span>
-            </div>
           </div>
 
           {/* Column 2: Product & Platform */}
