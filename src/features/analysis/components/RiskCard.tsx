@@ -33,21 +33,21 @@ export const RiskCard: React.FC<RiskCardProps> = ({
 
   const getIconColor = () => {
     switch (severity) {
-      case 'critical': return 'text-red-400';
-      case 'high': return 'text-rose-400';
-      case 'medium': return 'text-amber-400';
-      case 'low': return 'text-emerald-400';
-      default: return 'text-slate-400';
+      case 'critical': return 'text-red-800';
+      case 'high': return 'text-rose-800';
+      case 'medium': return 'text-amber-800';
+      case 'low': return 'text-emerald-800';
+      default: return 'text-fg-muted';
     }
   };
 
   return (
-    <div className="bg-[#0F1319] border border-[#1E2532] rounded-xl p-4 sm:p-5 transition-shadow hover:shadow-xs">
+    <div className="bg-surface-base border border-border-default rounded-xl p-4 sm:p-5 transition-shadow hover:shadow-xs">
       {/* Header Row */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-start gap-2.5 flex-1 min-w-0">
           <AlertCircle size={16} className={`${getIconColor()} shrink-0 mt-0.5`} />
-          <h4 className="text-[#F1F5F9] font-semibold text-xs sm:text-sm leading-snug">
+          <h4 className="text-fg-primary font-semibold text-xs sm:text-sm leading-snug">
             {clauseTitle}
           </h4>
         </div>
@@ -56,21 +56,21 @@ export const RiskCard: React.FC<RiskCardProps> = ({
       </div>
 
       {/* Explanation */}
-      <p className="text-[#CBD5E1] text-xs leading-relaxed mb-3">
+      <p className="text-fg-secondary text-xs leading-relaxed mb-3">
         {explanation}
       </p>
 
       {/* Why It Matters Callout */}
       {whyItMatters && (
-        <p className="text-xs text-[#94A3B8] italic mb-3">
+        <p className="text-xs text-fg-secondary italic mb-3">
           {whyItMatters}
         </p>
       )}
       
       {/* Suggested Fix */}
-      <div className="bg-[#141A24] border border-[#1E2532] rounded-lg p-3">
-        <p className="text-xs text-[#E2E8F0] leading-relaxed">
-          <strong className="text-[#818CF8] font-semibold mr-1">Recommended Fix:</strong> 
+      <div className="bg-surface-elevated border border-border-default rounded-lg p-3">
+        <p className="text-xs text-fg-primary leading-relaxed">
+          <strong className="text-brand-accent font-semibold mr-1">Recommended Fix:</strong>
           {suggestedFix}
         </p>
       </div>
@@ -79,7 +79,7 @@ export const RiskCard: React.FC<RiskCardProps> = ({
       {onViewClause && (
         <button 
           onClick={onViewClause}
-          className="inline-flex items-center gap-1.5 text-xs text-[#818CF8] hover:underline font-medium mt-3 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs text-brand-accent hover:underline font-medium mt-3 cursor-pointer"
         >
           <span>View in Agreement</span>
           <ArrowRight size={12} />

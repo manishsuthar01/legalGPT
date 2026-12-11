@@ -32,14 +32,14 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#0D1117] lg:border-l border-[#1E2532] min-h-0 relative select-text">
+    <div className="flex flex-col h-full bg-surface-inset lg:border-l border-border-default min-h-0 relative select-text">
       {/* Contract Chat Header */}
-      <div className="px-4 py-3 border-b border-[#1E2532] flex items-center justify-between bg-[#0D1117] shrink-0 select-none">
+      <div className="px-4 py-3 border-b border-border-default flex items-center justify-between bg-surface-inset shrink-0 select-none">
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex flex-col min-w-0">
-            <h3 className="text-[#F1F5F9] font-semibold text-xs sm:text-sm">Contract Assistant</h3>
+            <h3 className="text-fg-primary font-semibold text-xs sm:text-sm">Contract Assistant</h3>
             {documentName && (
-              <span className="text-[11px] text-[#94A3B8] truncate">
+              <span className="text-[11px] text-fg-secondary truncate">
                 {documentName}
               </span>
             )}
@@ -53,7 +53,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
               onClick={onClose}
               title="Close panel"
               aria-label="Close assistant panel"
-              className="p-1.5 text-[#64748B] hover:text-[#F1F5F9] hover:bg-[#1E2532] rounded-md transition-colors cursor-pointer"
+              className="p-1.5 text-fg-muted hover:text-fg-primary hover:bg-border-default rounded-md transition-colors cursor-pointer"
             >
               <PanelRightClose size={16} />
             </button>
@@ -62,7 +62,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
       </div>
 
       {/* Chat Messages Body */}
-      <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3 bg-[#0A0D12]">
+      <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 flex flex-col gap-3 bg-canvas">
         {messages.map((msg) => (
           <ChatMessage
             key={msg.id}
@@ -76,8 +76,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
         {messages.length === 0 && (
           <div className="my-auto flex flex-col gap-2.5 py-4">
             <div className="flex items-center gap-1.5 px-1">
-              <MessageSquare size={14} className="text-[#64748B]" />
-              <span className="text-xs font-semibold text-[#F1F5F9]">
+              <MessageSquare size={14} className="text-fg-muted" />
+              <span className="text-xs font-semibold text-fg-primary">
                 Suggested Questions
               </span>
             </div>
@@ -95,15 +95,15 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
 
         {/* Loading Indicator */}
         {loading && (
-          <div className="flex items-center gap-2 text-xs text-[#CBD5E1] bg-[#141A24] border border-[#1E2532] rounded-lg p-3 my-1 shadow-xs">
-            <Loader2 size={14} className="text-[#818CF8] animate-spin shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-fg-secondary bg-surface-elevated border border-border-default rounded-lg p-3 my-1 shadow-xs">
+            <Loader2 size={14} className="text-brand-accent animate-spin shrink-0" />
             <span>Analyzing contract context...</span>
           </div>
         )}
 
         {/* Error message */}
         {error && (
-          <div className="text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg p-2.5 my-1">
+          <div className="text-xs text-rose-800 bg-rose-500/15 border border-rose-500/30 rounded-lg p-2.5 my-1">
             {error}
           </div>
         )}

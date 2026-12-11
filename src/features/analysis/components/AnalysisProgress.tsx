@@ -41,35 +41,35 @@ export const AnalysisProgress: React.FC<AnalysisProgressProps> = ({
   return (
     <div className="flex flex-col items-center justify-center w-full max-w-md mx-auto px-4 py-8">
       <div 
-        className="w-full bg-[#0F1319] border border-[#1E2532] rounded-2xl p-5 sm:p-7 shadow-sm"
+        className="w-full bg-surface-base border border-border-default rounded-2xl p-5 sm:p-7 shadow-sm"
         role="status"
         aria-live="polite"
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#1E2532] mb-5">
+        <div className="flex items-center justify-between pb-4 border-b border-border-default mb-5">
           <div>
-            <h2 className="text-[#F1F5F9] text-sm font-semibold">
+            <h2 className="text-fg-primary text-sm font-semibold">
               Analyzing Contract
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-0.5">Evaluating clauses and liability risks</p>
+            <p className="text-xs text-fg-secondary mt-0.5">Evaluating clauses and liability risks</p>
           </div>
-          <span className="text-xs font-mono font-semibold text-[#818CF8] bg-[#141A24] px-2.5 py-1 rounded-lg border border-[#1E2532]">
+          <span className="text-xs font-sans font-semibold text-brand-accent bg-surface-elevated px-2.5 py-1 rounded-lg border border-border-default">
             {progressPercent}%
           </span>
         </div>
 
         {/* Document Name Tag */}
         {documentName && (
-          <div className="flex items-center gap-2 bg-[#141A24] border border-[#1E2532] px-3 py-2 rounded-lg mb-5">
-            <FileText size={14} className="text-[#818CF8] shrink-0" />
-            <span className="text-xs text-[#E2E8F0] font-mono truncate">{documentName}</span>
+          <div className="flex items-center gap-2 bg-surface-elevated border border-border-default px-3 py-2 rounded-lg mb-5">
+            <FileText size={14} className="text-brand-accent shrink-0" />
+            <span className="text-xs text-fg-primary font-sans truncate">{documentName}</span>
           </div>
         )}
 
         {/* Progress Bar */}
-        <div className="w-full h-1.5 bg-[#1E2532] rounded-full overflow-hidden mb-6">
+        <div className="w-full h-1.5 bg-border-default rounded-full overflow-hidden mb-6">
           <div 
-            className="h-full bg-[#583AFE] transition-all duration-300 rounded-full"
+            className="h-full bg-brand-primary transition-all duration-300 rounded-full"
             style={{ width: `${Math.max(5, progressPercent)}%` }}
           />
         </div>
@@ -85,25 +85,25 @@ export const AnalysisProgress: React.FC<AnalysisProgressProps> = ({
             >
               <div className="mt-0.5 shrink-0">
                 {step.status === 'complete' && (
-                  <CheckCircle2 size={16} className="text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 size={16} className="text-emerald-800" aria-hidden="true" />
                 )}
                 {step.status === 'current' && (
-                  <Loader2 size={16} className="text-[#818CF8] animate-spin" aria-hidden="true" />
+                  <Loader2 size={16} className="text-brand-accent animate-spin" aria-hidden="true" />
                 )}
                 {step.status === 'pending' && (
-                  <Circle size={16} className="text-[#475569]" aria-hidden="true" />
+                  <Circle size={16} className="text-fg-muted" aria-hidden="true" />
                 )}
               </div>
 
               <div className="flex-1 min-w-0">
                 <span className={`text-xs ${
-                  step.status === 'complete' ? 'text-[#94A3B8]' : 
-                  step.status === 'current' ? 'text-[#F1F5F9] font-medium' : 
-                  'text-[#64748B]'
+                  step.status === 'complete' ? 'text-fg-secondary' :
+                  step.status === 'current' ? 'text-fg-primary font-medium' :
+                  'text-fg-muted'
                 }`}>
                   {step.label}
                 </span>
-                <p className="text-[11px] text-[#64748B] mt-0.5 leading-snug">
+                <p className="text-[11px] text-fg-muted mt-0.5 leading-snug">
                   {step.desc}
                 </p>
               </div>

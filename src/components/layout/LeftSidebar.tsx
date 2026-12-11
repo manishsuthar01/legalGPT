@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import { LogoIcon } from "@/components/ui/Logo";
 import { 
   Plus, 
   FileText, 
@@ -71,46 +71,33 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   return (
     <aside 
       className={`
-        h-full flex flex-col bg-[#0D1117] border-r border-[#1E2532] transition-all duration-200 select-none
+        h-full flex flex-col bg-surface-inset border-r border-border-default transition-all duration-200 select-none
         ${isCollapsed ? 'w-[64px]' : 'w-full'}
       `}
       aria-label="Workspace Sidebar"
     >
       {/* Header / Logo Area */}
       <div 
-        className={`h-[58px] flex items-center border-b border-[#1E2532] shrink-0 ${
+        className={`h-[58px] flex items-center border-b border-border-default shrink-0 ${
           isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
         }`}
       >
-        <div
+        <button
+          type="button"
           onClick={() => handleNavigate('/')}
-          className="flex items-center gap-2.5 cursor-pointer group"
-          title="LegalGPT Home"
+          className="brand-block cursor-pointer"
+          aria-label="LegalGPT Home"
         >
-          <div className="relative w-7 h-7 rounded-lg bg-[#583AFE]/15 border border-[#583AFE]/30 flex items-center justify-center p-1 transition-colors">
-            <Image
-              src="/logo/legalGPT_logo.png"
-              alt="LegalGPT Logo"
-              width={20}
-              height={20}
-              className="object-contain"
-            />
-          </div>
-          {!isCollapsed && (
-            <div className="flex flex-col">
-              <span className="text-[#F1F5F9] font-bold text-sm tracking-tight">
-                legal<span className="text-[#583AFE]">gpt</span>
-              </span>
-            </div>
-          )}
-        </div>
+          <LogoIcon size={24} className="text-fg-primary" />
+          {!isCollapsed && <span>legalgpt</span>}
+        </button>
 
         {/* Mobile Close Button */}
         {onCloseMobile && (
           <button
             onClick={onCloseMobile}
             aria-label="Close navigation menu"
-            className="md:hidden p-1.5 text-[#94A3B8] hover:text-white hover:bg-[#1E2532] rounded-md transition-colors"
+            className="md:hidden p-1.5 text-fg-secondary hover:text-fg-primary hover:bg-border-default rounded-md transition-colors"
           >
             <X size={18} />
           </button>
@@ -122,7 +109,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             onClick={onToggleCollapse}
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
-            className="hidden md:flex p-1.5 text-[#64748B] hover:text-[#F1F5F9] hover:bg-[#1E2532] rounded-md transition-colors cursor-pointer"
+            className="hidden md:flex p-1.5 text-fg-muted hover:text-fg-primary hover:bg-border-default rounded-md transition-colors cursor-pointer"
           >
             <PanelLeftClose size={16} />
           </button>
@@ -142,14 +129,14 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             onClick={() => handleNavigate('/app/contracts/new', 'new')}
             title="New Contract"
             aria-label="New Contract"
-            className="w-10 h-10 flex items-center justify-center bg-[#583AFE] hover:bg-[#4E32E8] text-white rounded-lg shadow-sm transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg shadow-sm transition-colors cursor-pointer"
           >
             <Plus size={18} aria-hidden="true" />
           </button>
         ) : (
           <button
             onClick={() => handleNavigate('/app/contracts/new', 'new')}
-            className="w-full flex items-center justify-center gap-2 bg-[#583AFE] hover:bg-[#4E32E8] text-white font-medium py-2 px-3 rounded-lg shadow-sm transition-all cursor-pointer text-xs"
+            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-2 px-3 rounded-lg shadow-sm transition-all cursor-pointer text-xs"
           >
             <Plus size={15} aria-hidden="true" />
             <span>New Contract</span>
@@ -159,14 +146,14 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
         {/* Filter / Search input on desktop expanded */}
         {!isCollapsed && contracts.length > 2 && (
           <div className="relative w-full">
-            <Search size={13} className="absolute left-2.5 top-2.5 text-[#64748B]" />
+            <Search size={13} className="absolute left-2.5 top-2.5 text-fg-muted" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search contracts..."
               aria-label="Search contracts"
-              className="w-full bg-[#141A24] border border-[#222B3B] focus:border-[#4B5E80] text-[#F1F5F9] placeholder-[#64748B] text-xs rounded-lg pl-8 pr-2.5 py-1.5 outline-none transition-colors"
+              className="w-full bg-surface-elevated border border-border-default focus:border-brand-accent text-fg-primary placeholder-fg-muted text-xs rounded-lg pl-8 pr-2.5 py-1.5 outline-none transition-colors"
             />
           </div>
         )}
@@ -177,18 +164,18 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             <div className="flex items-center justify-between px-2 py-1">
               <button
                 aria-expanded={analysisExpanded}
-                className="flex items-center gap-1.5 text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer text-xs font-semibold rounded transition-colors"
+                className="flex items-center gap-1.5 text-fg-secondary hover:text-fg-primary cursor-pointer text-xs font-semibold rounded transition-colors"
                 onClick={() => setAnalysisExpanded(!analysisExpanded)}
               >
                 {analysisExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                 <span>Contracts</span>
               </button>
-              <span className="text-[11px] font-mono text-[#64748B] bg-[#141A24] px-1.5 py-0.2 rounded-full border border-[#222B3B]">
+              <span className="text-[11px] font-sans text-fg-muted bg-surface-elevated px-1.5 py-0.2 rounded-full border border-border-default">
                 {contracts.length}
               </span>
             </div>
           ) : (
-            <div className="w-6 h-px bg-[#1E2532] my-1" />
+            <div className="w-6 h-px bg-border-default my-1" />
           )}
 
           {(!isCollapsed ? analysisExpanded : true) && (
@@ -199,7 +186,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                   {[1, 2, 3].map((n) => (
                     <div 
                       key={n} 
-                      className={`h-8 bg-[#141A24] animate-pulse rounded-md ${isCollapsed ? 'w-10' : 'w-full'}`} 
+                      className={`h-8 bg-surface-elevated animate-pulse rounded-md ${isCollapsed ? 'w-10' : 'w-full'}`}
                     />
                   ))}
                 </div>
@@ -207,13 +194,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                 // Empty state
                 !isCollapsed && (
                   <div className="px-2 py-3 text-center">
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-fg-muted">
                       {searchQuery ? 'No matching contracts.' : 'No contracts uploaded.'}
                     </p>
                     {!searchQuery && (
                       <button
                         onClick={() => handleNavigate('/app/contracts/new', 'new')}
-                        className="mt-1 text-xs text-[#818CF8] hover:underline cursor-pointer font-medium"
+                        className="mt-1 text-xs text-brand-accent hover:underline cursor-pointer font-medium"
                       >
                         Upload your first contract
                       </button>
@@ -235,40 +222,40 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                         group relative w-full flex items-center gap-2 text-xs rounded-lg cursor-pointer transition-colors
                         ${isCollapsed ? 'justify-center p-2' : 'px-2.5 py-2'}
                         ${isActive 
-                          ? 'bg-[#182232] text-white font-medium border border-[#2A3B54]' 
-                          : 'text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#141A24] border border-transparent'
+                          ? 'bg-surface-overlay text-fg-primary font-medium border border-border-default'
+                          : 'text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated border border-transparent'
                         }
                       `}
                     >
                       <FileText 
                         size={15} 
                         className={`shrink-0 transition-colors ${
-                          isActive ? 'text-[#818CF8]' : 'text-[#64748B] group-hover:text-[#94A3B8]'
+                          isActive ? 'text-brand-accent' : 'text-fg-muted group-hover:text-fg-secondary'
                         }`} 
                         aria-hidden="true" 
                       />
 
                       {!isCollapsed && (
                         <div className="flex-1 min-w-0 flex flex-col">
-                          <span className="truncate text-xs text-[#E2E8F0]">
+                          <span className="truncate text-xs text-fg-primary">
                             {doc.file_name}
                           </span>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             {doc.status === 'processing' && (
-                              <span className="text-[10px] text-amber-400 flex items-center gap-1">
+                              <span className="text-[10px] text-amber-800 flex items-center gap-1">
                                 <Loader2 size={9} className="animate-spin" /> analyzing
                               </span>
                             )}
                             {doc.status === 'failed' && (
-                              <span className="text-[10px] text-rose-400">
+                              <span className="text-[10px] text-rose-800">
                                 failed
                               </span>
                             )}
                             {doc.status === 'completed' && doc.overall_risk && (
                               <span className={`text-[10px] uppercase px-1.5 py-0.2 rounded font-medium ${
-                                doc.overall_risk === 'HIGH' ? 'bg-rose-500/15 text-rose-300' :
-                                doc.overall_risk === 'MEDIUM' ? 'bg-amber-500/15 text-amber-300' :
-                                'bg-emerald-500/15 text-emerald-300'
+                                doc.overall_risk === 'HIGH' ? 'bg-rose-500/15 text-rose-800' :
+                                doc.overall_risk === 'MEDIUM' ? 'bg-amber-500/15 text-amber-800' :
+                                'bg-emerald-500/15 text-emerald-800'
                               }`}>
                                 {doc.overall_risk} Risk
                               </span>
@@ -285,7 +272,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                           disabled={isDeleting}
                           title="Delete contract"
                           aria-label={`Delete ${doc.file_name}`}
-                          className="opacity-0 group-hover:opacity-100 p-1 hover:text-rose-400 text-[#64748B] rounded transition-opacity outline-none"
+                          className="opacity-0 group-hover:opacity-100 p-1 hover:text-rose-800 text-fg-muted rounded transition-opacity outline-none"
                         >
                           {isDeleting ? (
                             <Loader2 size={12} className="animate-spin" />
@@ -304,13 +291,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       </nav>
 
       {/* Bottom Area: Settings & Back to Marketing */}
-      <div className={`border-t border-[#1E2532] bg-[#0A0D12] ${isCollapsed ? 'p-2 flex flex-col items-center' : 'p-3'}`}>
+      <div className={`border-t border-border-default bg-canvas ${isCollapsed ? 'p-2 flex flex-col items-center' : 'p-3'}`}>
         <div className="flex flex-col gap-0.5 w-full">
           <button 
             onClick={() => handleNavigate('/')}
             title="Overview & Home"
             className={`
-              w-full flex items-center gap-2 text-xs text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#141A24] rounded-md cursor-pointer transition-colors
+              w-full flex items-center gap-2 text-xs text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated rounded-md cursor-pointer transition-colors
               ${isCollapsed ? 'justify-center p-2' : 'px-2.5 py-1.5'}
             `}
           >

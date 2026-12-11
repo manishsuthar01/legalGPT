@@ -26,10 +26,10 @@ export default function DisclaimerPage() {
             <span>Not an Attorney-Client Relationship</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0E141D] mb-6">Legal Disclaimer</h1>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink mb-6">Legal Disclaimer</h1>
 
-          <div className="rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-8 mb-10 text-[#4A5568] text-sm space-y-4 leading-relaxed">
-            <p className="text-[#0E141D] font-medium">
+          <div className="rounded-2xl bg-sheet shadow-2xs border border-rule p-8 mb-10 text-body text-sm space-y-4 leading-relaxed">
+            <p className="text-ink font-medium">
               LegalGPT is an artificial intelligence-assisted informational software tool. All contract scores, summaries, redlines, chat responses, tools, and educational guides published on this website are intended solely for general understanding and informational purposes.
             </p>
             <p>
@@ -43,8 +43,8 @@ export default function DisclaimerPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-[#4A5568] text-xs">
-            <Scale className="w-4 h-4 text-[#1E429F]" />
+          <div className="flex items-center gap-3 text-body text-xs">
+            <Scale className="w-4 h-4 text-iris" />
             <span>Questions regarding this policy can be directed to legal@legalgpt.ai</span>
           </div>
         </div>

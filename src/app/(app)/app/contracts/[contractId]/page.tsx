@@ -433,10 +433,10 @@ export default function ContractWorkspacePage() {
     >
       {/* State 1: Empty Intake */}
       {uiState === 'empty' && (
-        <div className="h-full w-full flex items-center justify-center relative overflow-y-auto p-4 sm:p-6 bg-[#0A0D12]">
+        <div className="h-full w-full flex flex-col relative overflow-y-auto p-4 sm:p-6 bg-canvas">
           <UploadDropzone onUpload={handleUpload} />
           {(error || loadError) && (
-            <div className="absolute bottom-6 sm:bottom-10 bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center">
+            <div className="absolute bottom-6 sm:bottom-10 bg-rose-50 border border-rose-500/30 text-rose-800 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center">
               {error || loadError}
             </div>
           )}
@@ -445,15 +445,15 @@ export default function ContractWorkspacePage() {
 
       {/* State 2: Analyzing or Loading Existing */}
       {uiState === 'analyzing' && (
-        <div className="h-full w-full flex items-center justify-center bg-[#0A0D12] p-4 sm:p-6 overflow-y-auto">
+        <div className="h-full w-full flex items-center justify-center bg-canvas p-4 sm:p-6 overflow-y-auto">
           {isLoadingExisting ? (
             <div className="flex flex-col items-center justify-center gap-3 text-center">
-              <div className="w-12 h-12 rounded-xl bg-[#141A24] border border-[#1E2532] flex items-center justify-center shadow-xs">
-                <Loader2 className="w-6 h-6 text-[#818CF8] animate-spin" />
+              <div className="w-12 h-12 rounded-xl bg-surface-elevated border border-border-default flex items-center justify-center shadow-xs">
+                <Loader2 className="w-6 h-6 text-brand-accent animate-spin" />
               </div>
               <div className="flex flex-col items-center gap-1">
-                <h2 className="text-[#F1F5F9] font-medium text-sm sm:text-base">Loading Contract</h2>
-                <p className="text-[#94A3B8] text-xs max-w-sm px-4">
+                <h2 className="text-fg-primary font-medium text-sm sm:text-base">Loading Contract</h2>
+                <p className="text-fg-secondary text-xs max-w-sm px-4">
                   Fetching clauses and previous analysis report...
                 </p>
               </div>
@@ -470,18 +470,18 @@ export default function ContractWorkspacePage() {
 
       {/* State 3: Analysis Complete */}
       {uiState === 'complete' && analysisResult && (
-        <div className="h-full flex flex-col overflow-hidden relative bg-[#0A0D12]">
+        <div className="h-full flex flex-col overflow-hidden relative bg-canvas">
           
           {/* Mobile & Tablet Segmented View Switcher */}
-          <div className="lg:hidden flex items-center justify-between px-3 py-2 bg-[#0D1117] border-b border-[#1E2532] shrink-0 z-20">
-            <div className="grid grid-cols-2 gap-1 w-full bg-[#141A24] p-1 rounded-xl border border-[#1E2532]">
+          <div className="lg:hidden flex items-center justify-between px-3 py-2 bg-surface-inset border-b border-border-default shrink-0 z-20">
+            <div className="grid grid-cols-2 gap-1 w-full bg-surface-elevated p-1 rounded-xl border border-border-default">
               <button
                 type="button"
                 onClick={() => setMobileActiveTab('analysis')}
                 className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium transition-colors outline-none cursor-pointer ${
                   mobileActiveTab === 'analysis'
-                    ? 'bg-[#1E2533] text-white border border-[#2D3C54] shadow-xs'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-brand-primary text-white border border-border-strong shadow-xs'
+                    : 'text-fg-secondary hover:text-fg-primary'
                 }`}
               >
                 <FileText size={14} />
@@ -493,8 +493,8 @@ export default function ContractWorkspacePage() {
                 onClick={() => setMobileActiveTab('chat')}
                 className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium transition-colors outline-none cursor-pointer ${
                   mobileActiveTab === 'chat'
-                    ? 'bg-[#1E2533] text-white border border-[#2D3C54] shadow-xs'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-brand-primary text-white border border-border-strong shadow-xs'
+                    : 'text-fg-secondary hover:text-fg-primary'
                 }`}
               >
                 <MessageSquare size={14} />
@@ -538,10 +538,10 @@ export default function ContractWorkspacePage() {
                   <>
                     <div className="mb-5">
                       <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-[#F1F5F9] font-semibold text-xs sm:text-sm">
+                        <h3 className="text-fg-primary font-semibold text-xs sm:text-sm">
                           Identified Risk Areas
                         </h3>
-                        <span className="text-xs text-[#94A3B8]">
+                        <span className="text-xs text-fg-secondary">
                           {analysisResult.riskCards?.length || 0} flagged
                         </span>
                       </div>
@@ -556,15 +556,15 @@ export default function ContractWorkspacePage() {
                 ) : null}
 
                 {/* AI Third-Party API & Accuracy Disclaimer */}
-                <div className="mt-5 pt-4 border-t border-[#1E2532]/70 flex items-start gap-2 text-[11px] text-[#64748B] leading-relaxed">
-                  <Info size={13} className="text-[#64748B] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="mt-5 pt-4 border-t border-border-default/70 flex items-start gap-2 text-[11px] text-fg-muted leading-relaxed">
+                  <Info size={13} className="text-fg-muted shrink-0 mt-0.5" aria-hidden="true" />
                   <p>
                     LegalGPT uses third-party AI APIs for contract and clause analysis, and can make mistakes. Results are for general informational understanding only—please verify against official government statutes and consult a licensed attorney.{' '}
-                    <Link href="/disclaimer" className="text-[#818CF8] hover:underline">
+                    <Link href="/disclaimer" className="text-brand-accent hover:underline">
                       Disclaimer
                     </Link>
                     {' · '}
-                    <Link href="/privacy" className="text-[#818CF8] hover:underline">
+                    <Link href="/privacy" className="text-brand-accent hover:underline">
                       Privacy
                     </Link>
                   </p>
@@ -581,11 +581,11 @@ export default function ContractWorkspacePage() {
                 }}
                 onDoubleClick={() => handleSetChatWidth(440)}
                 title="Drag to resize assistant • Double-click to reset"
-                className={`hidden lg:flex w-1.5 hover:w-2 hover:bg-[#583AFE] cursor-col-resize relative group transition-all duration-150 z-20 items-center justify-center shrink-0 border-l border-r border-[#1E2532] ${
-                  isDragging ? 'bg-[#583AFE] w-2' : 'bg-[#0D1117] hover:bg-[#583AFE]/50'
+                className={`hidden lg:flex w-1.5 hover:w-2 hover:bg-brand-primary cursor-col-resize relative group transition-all duration-150 z-20 items-center justify-center shrink-0 border-l border-r border-border-default ${
+                  isDragging ? 'bg-brand-primary w-2' : 'bg-surface-inset hover:bg-brand-primary/50'
                 }`}
               >
-                <div className="w-0.5 h-6 rounded-full bg-[#2E3B50] group-hover:bg-white transition-colors" />
+                <div className="w-0.5 h-6 rounded-full bg-fg-muted group-hover:bg-white transition-colors" />
               </div>
             )}
 
@@ -611,11 +611,11 @@ export default function ContractWorkspacePage() {
                 type="button"
                 onClick={toggleChat}
                 title="Open Assistant"
-                className="hidden lg:flex items-center gap-2 absolute top-4 right-5 z-20 bg-[#141A24] border border-[#1E2532] hover:border-[#818CF8] text-[#F1F5F9] px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-colors cursor-pointer group"
+                className="hidden lg:flex items-center gap-2 absolute top-4 right-5 z-20 bg-surface-elevated border border-border-default hover:border-brand-accent text-fg-primary px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-colors cursor-pointer group"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-[#818CF8]" />
+                <MessageSquare className="w-3.5 h-3.5 text-brand-accent" />
                 <span>Ask Assistant</span>
-                <span className="text-[10px] text-[#64748B] font-mono ml-1">Ctrl+K</span>
+                <span className="text-[10px] text-fg-muted font-sans ml-1">Ctrl+K</span>
               </button>
             )}
 
@@ -625,7 +625,7 @@ export default function ContractWorkspacePage() {
                 type="button"
                 onClick={() => setMobileActiveTab('chat')}
                 aria-label="Open Contract Assistant"
-                className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-[#583AFE] hover:bg-[#4E32E8] text-white px-4 py-2.5 rounded-full shadow-lg font-medium text-xs tracking-wide transition-transform active:scale-95"
+                className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white px-4 py-2.5 rounded-full shadow-lg font-medium text-xs tracking-wide transition-transform active:scale-95"
               >
                 <MessageSquare size={15} />
                 <span>Ask AI</span>

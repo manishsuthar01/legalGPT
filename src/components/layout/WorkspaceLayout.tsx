@@ -29,17 +29,18 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
   const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false);
 
   return (
-    <div className="flex h-[100dvh] bg-[#0A0D12] text-[#E2E8F0] overflow-hidden relative selection:bg-[#583AFE]/30 selection:text-white font-sans">
+    <div className="workspace flex h-[100dvh] bg-canvas text-fg-primary overflow-hidden relative font-sans">
       {/* Sidebar - off-canvas on mobile, expandable/collapsible rail on desktop */}
       <div 
         className={`
-          fixed inset-y-0 left-0 z-50 transform transition-all duration-200 ease-in-out
-          ${isMobileMenuOpen ? 'translate-x-0 shadow-2xl shadow-black/80' : '-translate-x-full'} 
-          md:relative md:translate-x-0
+          fixed inset-y-0 left-0 z-50 w-[min(280px,85vw)] transform transition-transform duration-200 ease-out
+          ${isMobileMenuOpen ? 'translate-x-0 shadow-lg' : '-translate-x-full'}
+          md:relative md:translate-x-0 shrink-0
           ${isDesktopCollapsed ? 'md:w-[64px]' : 'md:w-[260px]'}
         `}
       >
         <LeftSidebar
+          onCloseMobile={() => setIsMobileMenuOpen(false)}
           activeContractId={activeContractId}
           onSelectContract={(id) => {
             setIsMobileMenuOpen(false);
@@ -59,7 +60,7 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
       )}
 
       {/* Main content container */}
-      <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-hidden bg-[#0A0D12]">
+      <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-hidden bg-canvas">
         <TopHeader 
           documentName={documentName} 
           status={status} 
@@ -70,7 +71,7 @@ export const WorkspaceLayout: React.FC<WorkspaceLayoutProps> = ({
           isDesktopCollapsed={isDesktopCollapsed}
           onToggleDesktopCollapse={() => setIsDesktopCollapsed(prev => !prev)}
         />
-        <main className="flex-1 overflow-hidden relative h-full min-h-0 bg-[#0A0D12]">
+        <main className="flex-1 overflow-hidden relative h-full min-h-0 bg-canvas">
           {children}
         </main>
       </div>

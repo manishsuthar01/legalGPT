@@ -91,7 +91,7 @@ export default async function ClauseDetailPage({ params }: PageProps) {
           {/* Hero Header */}
           <div className="max-w-3xl mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <span className="text-xs font-mono text-[#583AFE] bg-[#EEF2FF] px-3 py-1 rounded-full border border-[#C7D2FE] uppercase">
+              <span className="text-xs font-mono text-iris bg-lilac px-3 py-1 rounded-full border border-lilac-line uppercase">
                 {clause.category}
               </span>
               <span
@@ -105,20 +105,20 @@ export default async function ClauseDetailPage({ params }: PageProps) {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0E141D] mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink mb-6 leading-tight">
               {clause.name}
             </h1>
-            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed mb-6">
+            <p className="text-body text-base sm:text-lg leading-relaxed mb-6">
               {clause.whyItMatters}
             </p>
           </div>
 
           {/* Definition Box */}
-          <div className="rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-8 mb-16">
-            <h2 className="text-sm font-mono uppercase tracking-wider text-[#583AFE] mb-3">
+          <div className="rounded-2xl bg-sheet shadow-2xs border border-rule p-8 mb-16">
+            <h2 className="text-sm font-mono uppercase tracking-wider text-iris mb-3">
               Plain-English Definition
             </h2>
-            <p className="text-[#0E141D] text-base sm:text-lg leading-relaxed">
+            <p className="text-ink text-base sm:text-lg leading-relaxed">
               {clause.definition}
             </p>
           </div>
@@ -126,50 +126,50 @@ export default async function ClauseDetailPage({ params }: PageProps) {
           {/* Side-by-Side Clause Comparison */}
           <section className="mb-20">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0E141D] mb-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-3">
                 Standard vs. Protective Language
               </h2>
-              <p className="text-[#4A5568] text-xs sm:text-sm">
+              <p className="text-body text-xs sm:text-sm">
                 Compare typical counterparty-favored phrasing against an illustrative balanced alternative for educational reference.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Typical / Aggressive Language */}
-              <div className="rounded-2xl bg-[#FFFFFF] border border-red-200 p-8 relative flex flex-col justify-between">
+              <div className="rounded-2xl bg-sheet border border-red-200 p-8 relative flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono uppercase text-red-600 flex items-center gap-1.5">
                       <AlertTriangle className="w-4 h-4" />
                       <span>Typical Aggressive Language</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#6B7280]">Favor: Counterparty</span>
+                    <span className="text-[10px] font-mono text-subtle">Favor: Counterparty</span>
                   </div>
-                  <div className="rounded-xl bg-[#F0F2F5] border border-[#DCE1E8] p-5 font-mono text-xs text-[#374151] leading-relaxed select-all mb-4">
+                  <div className="rounded-xl bg-wash border border-rule p-5 font-mono text-xs text-[#374151] leading-relaxed select-all mb-4">
                     {clause.standardLanguageExample}
                   </div>
                 </div>
-                <p className="text-xs text-[#4A5568] italic">
+                <p className="text-xs text-body italic">
                   ⚠ Often leaves you exposed to uncapped liabilities or third-party indemnities without defense control.
                 </p>
               </div>
 
               {/* Protective / Safer Alternative */}
-              <div className="rounded-2xl bg-white border-2 border-[#1E429F] p-8 relative flex flex-col justify-between shadow-[0_0_30px_rgba(124,92,252,0.15)]">
+              <div className="rounded-2xl bg-white border-2 border-iris p-8 relative flex flex-col justify-between shadow-[0_0_30px_rgba(124,92,252,0.15)]">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono uppercase text-[#583AFE] flex items-center gap-1.5">
+                    <span className="text-xs font-mono uppercase text-iris flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4" />
                       <span>Illustrative Safer Sample</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#1E429F]">Sample Only</span>
+                    <span className="text-[10px] font-mono text-iris">Sample Only</span>
                   </div>
-                  <div className="rounded-xl bg-[#EEF2FF]/60 border border-[#C7D2FE] p-5 font-mono text-xs text-[#0E141D] leading-relaxed select-all mb-4">
+                  <div className="rounded-xl bg-lilac/60 border border-lilac-line p-5 font-mono text-xs text-ink leading-relaxed select-all mb-4">
                     {clause.saferAlternative}
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs text-[#4A5568]">
-                  <span className="flex items-center gap-1 text-[#1E429F]">
+                <div className="flex items-center justify-between text-xs text-body">
+                  <span className="flex items-center gap-1 text-iris">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Balanced mutual liability &amp; defense control</span>
                   </span>
@@ -179,42 +179,42 @@ export default async function ClauseDetailPage({ params }: PageProps) {
           </section>
 
           {/* Red Flags To Watch For */}
-          <section className="rounded-2xl bg-[#FFFFFF] border border-[#DCE1E8] p-8 mb-20">
+          <section className="rounded-2xl bg-sheet border border-rule p-8 mb-20">
             <div className="flex items-center gap-2.5 mb-6 text-red-600">
               <AlertTriangle className="w-5 h-5" />
-              <h2 className="text-xl font-bold text-[#0E141D]">
+              <h2 className="text-xl font-bold text-ink">
                 Dangerous Red Flags in this Clause
               </h2>
             </div>
-            <p className="text-[#4A5568] text-xs sm:text-sm mb-6 max-w-2xl">
+            <p className="text-body text-xs sm:text-sm mb-6 max-w-2xl">
               If you spot any of these phrases or omissions in your contract, consider reviewing them carefully and consulting a licensed attorney before signing:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {clause.redFlags.map((flag) => (
                 <div
                   key={flag}
-                  className="rounded-xl bg-[#F0F2F5] border border-[#DCE1E8] p-4 flex items-start gap-3"
+                  className="rounded-xl bg-wash border border-rule p-4 flex items-start gap-3"
                 >
                   <span className="w-2 h-2 rounded-full bg-red-600 shrink-0 mt-1.5" />
-                  <span className="text-[#4A5568] text-xs leading-relaxed">{flag}</span>
+                  <span className="text-body text-xs leading-relaxed">{flag}</span>
                 </div>
               ))}
             </div>
           </section>
 
           {/* Mid-page CTA */}
-          <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCE1E8] p-8 sm:p-10 mb-20 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="rounded-2xl bg-wash border border-rule p-8 sm:p-10 mb-20 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <h2 className="text-xl font-bold text-[#0E141D] mb-2">
+              <h2 className="text-xl font-bold text-ink mb-2">
                 Need to redline a {clause.name} right now?
               </h2>
-              <p className="text-[#4A5568] text-xs sm:text-sm max-w-xl">
+              <p className="text-body text-xs sm:text-sm max-w-xl">
                 Upload your contract to LegalGPT. Our autonomous multi-agent pipeline spots aggressive variations of this clause and drafts custom substitute language.
               </p>
             </div>
             <Link
-              href="/app/contracts/mock-id"
-              className="shrink-0 inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+              href="/app/contracts/new"
+              className="shrink-0 inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan Contract Now</span>
               <ArrowRight className="w-4 h-4" />
@@ -224,8 +224,8 @@ export default async function ClauseDetailPage({ params }: PageProps) {
           {/* FAQs */}
           <section className="mb-20">
             <div className="flex items-center gap-2 mb-6">
-              <HelpCircle className="w-5 h-5 text-[#1E429F]" />
-              <h2 className="text-2xl font-bold text-[#0E141D]">
+              <HelpCircle className="w-5 h-5 text-iris" />
+              <h2 className="text-2xl font-bold text-ink">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -233,12 +233,12 @@ export default async function ClauseDetailPage({ params }: PageProps) {
               {clause.faqs.map((faq) => (
                 <div
                   key={faq.question}
-                  className="rounded-xl bg-[#F9FAFB] border border-[#DCE1E8] p-6"
+                  className="rounded-xl bg-paper border border-rule p-6"
                 >
-                  <h3 className="text-[#0E141D] text-base font-semibold mb-2">
+                  <h3 className="text-ink text-base font-semibold mb-2">
                     {faq.question}
                   </h3>
-                  <p className="text-[#4A5568] text-sm leading-relaxed">
+                  <p className="text-body text-sm leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>

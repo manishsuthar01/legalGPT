@@ -1,0 +1,64 @@
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  container-type: inline-size;
+  background: var(--glass-ground);
+}
+
+/* The violet canopy and the illuminated sheet are separate, scalable forms. */
+.glass::before,
+.sheet {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.glass::before {
+  content: "";
+  width: 145%;
+  height: 200%;
+  left: 1%;
+  top: -21%;
+  background: var(--glass-shadow);
+  filter: blur(4cqw);
+  transform: rotate(9deg);
+}
+
+.sheet {
+  width: 128%;
+  height: 170%;
+  left: 3%;
+  top: 12%;
+  background: var(--glass-light);
+  box-shadow: 0 -2cqw 5cqw var(--glass-mid);
+  filter: blur(2.2cqw);
+  transform: skewY(4deg);
+}
+
+.flutes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.flutes span {
+  flex: 1;
+  background:
+    linear-gradient(to bottom, transparent calc(var(--crest) - 12%), #ffffff38 var(--crest), transparent calc(var(--crest) + 16%)),
+    linear-gradient(90deg, #43368112, transparent 19%, #ffffff08 65%, #ffffff32 94%, #ffffff42);
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(185, 175, 230, 0.72), transparent 56%);
+  opacity: .75;
+}
+
+@container (max-width: 700px) {
+  .flutes span:nth-child(even) { display: none; }
+}

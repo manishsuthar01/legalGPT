@@ -55,7 +55,7 @@ export function createMetadata(meta: SeoPageMeta): Metadata {
     creator: siteConfig.author,
     metadataBase: new URL(siteConfig.siteUrl),
     icons: {
-      icon: siteConfig.logoImage,
+      icon: "/logo/legalGPT_logo.svg",
       apple: siteConfig.logoImage,
     },
     alternates: {
