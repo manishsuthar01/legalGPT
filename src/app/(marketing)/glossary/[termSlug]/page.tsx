@@ -175,7 +175,7 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
               LegalGPT translates every clause into simple English and alerts you to unfair liabilities instantly.
             </p>
             <Link
-              href="/app/contracts/mock-id"
+              href="/app/contracts/new"
               className="inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan Contract Now</span>

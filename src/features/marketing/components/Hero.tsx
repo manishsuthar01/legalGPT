@@ -12,13 +12,13 @@ export function Hero() {
         <span className={styles.introSeal}><LogoIcon size={42} /></span>
       </div>
       <div className="hero-copy">
-        <p className="hero-kicker">Free Contract Review</p>
+        <p className="hero-kicker">AI Contract Review</p>
         <h1 id="home-title">
           Spot hidden <em>risks</em> <br />
           before you sign
         </h1>
         <p className="hero-description">
-          Upload any agreement for plain-English risk alerts and balanced edits in seconds.
+          Upload a contract for a plain-English risk summary, suggested edits and answers about its clauses.
         </p>
         <div className="hero-actions">
           <Link className="button-ink group" href="/app/contracts/new">

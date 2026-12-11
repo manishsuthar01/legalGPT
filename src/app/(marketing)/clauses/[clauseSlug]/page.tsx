@@ -213,7 +213,7 @@ export default async function ClauseDetailPage({ params }: PageProps) {
               </p>
             </div>
             <Link
-              href="/app/contracts/mock-id"
+              href="/app/contracts/new"
               className="shrink-0 inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan Contract Now</span>

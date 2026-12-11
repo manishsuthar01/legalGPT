@@ -6,15 +6,14 @@ import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
-  title: "Free Legal AI Tools — Instant Contract & Clause Scanners",
+  title: "Free Contract Review Tools for NDAs and Clauses",
   description:
-"Free AI contract review tools by LegalGPT. Check NDAs for traps, calculate contract risk scores, analyze individual clauses, and generate negotiation checklists.",
+    "Check an NDA, inspect an individual clause or upload a full contract. Compare the free browser tools and the AI contract review workspace.",
   path: "/tools",
   keywords: [
 "free contract scanner",
 "NDA risk checker",
 "clause analyzer free",
-"contract checklist generator",
 "free legal AI tools",
   ],
 });
@@ -68,13 +67,13 @@ export default function ToolsHubPage() {
               <span>Free Product-Led Tools</span>
             </div>
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-ink mb-6">
-              Instant Legal Audits. <br />
+              Free contract <br />
               <span className="text-iris ">
-                Zero Retainers.
+                review tools
               </span>
             </h1>
             <p className="text-body text-base sm:text-lg leading-relaxed">
-              Use our free AI tools to quickly inspect contracts before signing. Pinpoint liabilities, test clause enforceability, and generate negotiation checklists in seconds.
+              Paste NDA text or a single clause for a quick browser check. For a full agreement, upload your document to the AI contract review workspace.
             </p>
           </div>
 
@@ -124,7 +123,7 @@ export default function ToolsHubPage() {
               Access the complete LegalGPT workspace with statutory web search verification and live RAG conversational copilot.
             </p>
             <Link
-              href="/app/contracts/mock-id"
+              href="/app/contracts/new"
               className="inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Open LegalGPT Workspace</span>

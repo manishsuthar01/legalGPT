@@ -30,7 +30,9 @@ export function Footer() {
               {[
                 { name: "Platform Features", href: "/#features" },
                 { name: "Security & Data Handling", href: "/security" },
-                { name: "Free Tools Suite", href: "/tools" },
+                { name: "Free Contract Review Tools", href: "/tools" },
+                { name: "NDA Checker", href: "/tools/nda-checker" },
+                { name: "Contract Clause Analyzer", href: "/tools/clause-analyzer" },
                 { name: "Document Workspace", href: "/app/contracts/new" },
                 { name: "Architecture & Pipeline", href: "/#how-it-works" },
               ].map((item) => (

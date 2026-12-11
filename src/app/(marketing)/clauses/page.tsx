@@ -110,7 +110,7 @@ export default function ClausesHubPage() {
               LegalGPT instantly highlights aggressive phrasing and drafts safer alternative counter-language tailored to your side of the table.
             </p>
             <Link
-              href="/app/contracts/mock-id"
+              href="/tools/clause-analyzer"
               className="inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Analyze Your Clause Free</span>

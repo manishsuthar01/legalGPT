@@ -10,9 +10,9 @@ import {
 } from "@/features/marketing";
 
 export const metadata: Metadata = createMetadata({
-  title: "AI Contract Review, Risk Analysis & Legal Intelligence",
+  title: "AI Contract Review and Clause Risk Analysis",
   description:
-    "Autonomous AI-powered contract analysis, clause risk detection, and legal advisory engine. Scan contracts in seconds for aggressive terms, liability risks, and missing protections.",
+    "Review contracts with AI, find risky clauses and ask questions about your agreement. Try the free NDA checker or clause analyzer before uploading a document.",
   path: "/",
   twitterCard: "summary_large_image",
 });
