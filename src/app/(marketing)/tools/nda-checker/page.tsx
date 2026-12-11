@@ -218,21 +218,21 @@ export default function NdaCheckerPage() {
 
           {/* Header */}
           <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#583AFE] mb-6 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac border border-lilac-line text-iris mb-6 text-xs font-mono">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Free Interactive Preview Tool • Informational Only</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0E141D] mb-4 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink mb-4 leading-tight">
               Free NDA Risk Checker
             </h1>
-            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed">
+            <p className="text-body text-base sm:text-lg leading-relaxed">
               Paste your Non-Disclosure Agreement below to instantly identify predatory terms, perpetual liability periods, hidden non-competes, and IP forfeiture traps.
             </p>
           </div>
 
           {/* Preset Buttons */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="text-xs font-mono text-[#4A5568]">Try a Sample:</span>
+            <span className="text-xs font-mono text-body">Try a Sample:</span>
             <button
               onClick={() => setContractText(sampleAggressiveNda)}
               className="px-3 py-1.5 rounded-lg text-xs font-mono bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 transition-colors"
@@ -247,7 +247,7 @@ export default function NdaCheckerPage() {
             </button>
             <button
               onClick={() => setContractText("")}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#F9FAFB] border border-[#DCE1E8] text-[#4A5568] hover:text-[#0E141D] transition-colors flex items-center gap-1.5 ml-auto"
+              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-paper border border-rule text-body hover:text-ink transition-colors flex items-center gap-1.5 ml-auto"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Clear Text</span>
@@ -258,20 +258,20 @@ export default function NdaCheckerPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* Input Column (7 cols) */}
             <div className="lg:col-span-7 flex flex-col">
-              <div className="rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-5 flex flex-col flex-1">
-                <label className="text-xs font-mono text-[#4A5568] uppercase mb-3 flex items-center justify-between">
+              <div className="rounded-2xl bg-sheet shadow-2xs border border-rule p-5 flex flex-col flex-1">
+                <label className="text-xs font-mono text-body uppercase mb-3 flex items-center justify-between">
                   <span>Paste NDA Text or Clauses Below:</span>
-                  <span className="text-[#6B7280]">{contractText.length} characters</span>
+                  <span className="text-subtle">{contractText.length} characters</span>
                 </label>
                 <textarea
                   value={contractText}
                   onChange={(e) => setContractText(e.target.value)}
                   placeholder="Paste non-disclosure agreement clauses here..."
-                  className="w-full flex-1 min-h-[380px] p-4 rounded-xl bg-[#F5F6F8] border border-[#DCE1E8] text-[#0E141D] font-mono text-xs leading-relaxed focus:border-[#2B5EA7] outline-none resize-y transition-all"
+                  className="w-full flex-1 min-h-[380px] p-4 rounded-xl bg-[#F5F6F8] border border-rule text-ink font-mono text-xs leading-relaxed focus:border-[#2B5EA7] outline-none resize-y transition-all"
                 />
-                <div className="mt-4 flex items-center justify-between text-xs text-[#4A5568]">
-                  <span className="flex items-center gap-1.5 text-[11px] text-[#4A5568]">
-                    <ShieldCheck className="w-4 h-4 text-[#1E429F]" />
+                <div className="mt-4 flex items-center justify-between text-xs text-body">
+                  <span className="flex items-center gap-1.5 text-[11px] text-body">
+                    <ShieldCheck className="w-4 h-4 text-iris" />
                     Illustrative keyword preview • Full workspace uses third-party AI APIs
                   </span>
                 </div>
@@ -281,9 +281,9 @@ export default function NdaCheckerPage() {
             {/* Results Column (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               {/* Score Card */}
-              <div className="rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8] p-6">
+              <div className="rounded-2xl bg-paper border border-rule p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xs font-mono uppercase tracking-wider text-[#4A5568]">
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-body">
                     Overall Risk Rating
                   </h3>
                   <span
@@ -300,12 +300,12 @@ export default function NdaCheckerPage() {
                 </div>
 
                 <div className="flex items-baseline gap-3 mb-4">
-                  <span className="text-5xl font-extrabold text-[#0E141D]">{riskScore}</span>
-                  <span className="text-xs font-mono text-[#4A5568]">/ 100 Risk Score</span>
+                  <span className="text-5xl font-extrabold text-ink">{riskScore}</span>
+                  <span className="text-xs font-mono text-body">/ 100 Risk Score</span>
                 </div>
 
                 {/* Progress bar */}
-                <div className="w-full h-2 rounded-full bg-[#F0F2F5] overflow-hidden mb-6">
+                <div className="w-full h-2 rounded-full bg-wash overflow-hidden mb-6">
                   <div
                     className={`h-full transition-all duration-500 ${
                       riskScore >= 60
@@ -318,7 +318,7 @@ export default function NdaCheckerPage() {
                   />
                 </div>
 
-                <div className="text-xs text-[#4A5568] leading-relaxed border-t border-[#DCE1E8] pt-4">
+                <div className="text-xs text-body leading-relaxed border-t border-rule pt-4">
                   {riskScore >= 60 ? (
                     <p className="text-red-700 font-medium">
                       ⚠️ Caution: This document contains predatory terms that could restrict your future employment or bind you to indefinite liabilities. Do not sign as-is.
@@ -336,22 +336,22 @@ export default function NdaCheckerPage() {
               </div>
 
               {/* Full Scan CTA */}
-              <div className="rounded-2xl bg-[#F5F6FA] border border-[#C7D2FE] p-6 flex flex-col justify-between">
+              <div className="rounded-2xl bg-wash border border-lilac-line p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-[#583AFE] text-xs font-mono mb-2">
+                  <div className="flex items-center gap-2 text-iris text-xs font-mono mb-2">
                     <Sparkles className="w-4 h-4" />
                     <span>Need Full Contract Multi-Agent Analysis?</span>
                   </div>
-                  <h4 className="text-base font-bold text-[#0E141D] mb-2">
+                  <h4 className="text-base font-bold text-ink mb-2">
                     Upload Full Document to LegalGPT
                   </h4>
-                  <p className="text-[#4A5568] text-xs leading-relaxed mb-4">
+                  <p className="text-body text-xs leading-relaxed mb-4">
                     Our full multi-agent workflow cross-checks local state statutes, flags 50+ clause categories, and powers interactive conversational contract drafting.
                   </p>
                 </div>
                 <Link
                   href="/app/contracts/new"
-                  className="inline-flex items-center justify-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-5 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+                  className="inline-flex items-center justify-center gap-2 bg-iris hover:bg-iris-deep !text-white px-5 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
                 >
                   <span>Launch Deep AI Workspace</span>
                   <ArrowRight className="w-4 h-4" />
@@ -362,11 +362,11 @@ export default function NdaCheckerPage() {
 
           {/* Detailed Findings Section */}
           <div className="mb-20">
-            <h2 className="text-2xl font-bold text-[#0E141D] mb-2 flex items-center gap-2.5">
-              <ShieldAlert className="w-6 h-6 text-[#1E429F]" />
+            <h2 className="text-2xl font-bold text-ink mb-2 flex items-center gap-2.5">
+              <ShieldAlert className="w-6 h-6 text-iris" />
               <span>Automated Clause Breakdown ({findings.length} findings)</span>
             </h2>
-            <p className="text-[#4A5568] text-sm mb-8">
+            <p className="text-body text-sm mb-8">
               Review specific terms detected in your document with line-by-line attorney guidance.
             </p>
 
@@ -383,7 +383,7 @@ export default function NdaCheckerPage() {
                         ? "bg-red-950/20 border-red-500/30"
                         : isWarning
                         ? "bg-amber-950/20 border-amber-500/30"
-                        : "bg-[#F9FAFB] border-[#DCE1E8]"
+                        : "bg-paper border-rule"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -395,31 +395,31 @@ export default function NdaCheckerPage() {
                         ) : (
                           <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
                         )}
-                        <h3 className="text-base font-bold text-[#0E141D]">{item.title}</h3>
+                        <h3 className="text-base font-bold text-ink">{item.title}</h3>
                       </div>
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#F0F2F5] border border-[#DCE1E8] text-[#4A5568]">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-wash border border-rule text-body">
                         {item.category}
                       </span>
                     </div>
 
-                    <p className="text-[#4A5568] text-xs sm:text-sm leading-relaxed mb-4">
+                    <p className="text-body text-xs sm:text-sm leading-relaxed mb-4">
                       {item.explanation}
                     </p>
 
-                    <div className="p-4 rounded-xl bg-[#F0F2F5] border border-[#ECEEF2] text-xs text-[#4A5568] mb-4">
-                      <strong className="text-[#0E141D] block mb-1">Negotiation Recommendation:</strong>
+                    <div className="p-4 rounded-xl bg-wash border border-rule text-xs text-body mb-4">
+                      <strong className="text-ink block mb-1">Negotiation Recommendation:</strong>
                       {item.recommendation}
                     </div>
 
                     {item.saferLanguage && (
-                      <div className="rounded-xl bg-[#F5F6F8] border border-[#C7D2FE] p-4">
+                      <div className="rounded-xl bg-[#F5F6F8] border border-lilac-line p-4">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-mono text-[#583AFE] uppercase font-semibold">
+                          <span className="text-[11px] font-mono text-iris uppercase font-semibold">
                             Recommended Safer Replacement Language:
                           </span>
                           <button
                             onClick={() => handleCopy(item.id, item.saferLanguage!)}
-                            className="flex items-center gap-1.5 text-xs text-[#4A5568] hover:text-[#0E141D] transition-colors"
+                            className="flex items-center gap-1.5 text-xs text-body hover:text-ink transition-colors"
                           >
                             {copiedId === item.id ? (
                               <>
@@ -446,13 +446,13 @@ export default function NdaCheckerPage() {
           </div>
 
           {/* FAQs */}
-          <section className="mb-14 border-t border-[#DCE1E8] pt-14">
-            <h2 className="text-2xl font-bold text-[#0E141D] mb-6">Frequently Asked Questions</h2>
+          <section className="mb-14 border-t border-rule pt-14">
+            <h2 className="text-2xl font-bold text-ink mb-6">Frequently Asked Questions</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {faqs.map((faq) => (
-                <div key={faq.question} className="p-6 rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8]">
-                  <h3 className="text-[#0E141D] text-sm font-semibold mb-2">{faq.question}</h3>
-                  <p className="text-[#4A5568] text-xs leading-relaxed">{faq.answer}</p>
+                <div key={faq.question} className="p-6 rounded-2xl bg-paper border border-rule">
+                  <h3 className="text-ink text-sm font-semibold mb-2">{faq.question}</h3>
+                  <p className="text-body text-xs leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>

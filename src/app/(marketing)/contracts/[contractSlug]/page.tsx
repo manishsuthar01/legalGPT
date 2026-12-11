@@ -90,23 +90,23 @@ export default async function ContractDetailPage({ params }: PageProps) {
 
           {/* Hero Section */}
           <div className="max-w-3xl mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#583AFE] mb-6 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac border border-lilac-line text-iris mb-6 text-xs font-mono">
               <FileText className="w-3.5 h-3.5" />
               <span>Contract Teardown Guide</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0E141D] mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink mb-6 leading-tight">
               {contract.title}
             </h1>
-            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed mb-6">
+            <p className="text-body text-base sm:text-lg leading-relaxed mb-6">
               {contract.summary}
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5568]">
-              <span className="font-mono text-[#6B7280]">Target Audience:</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-body">
+              <span className="font-mono text-subtle">Target Audience:</span>
               {contract.targetAudience.map((audience) => (
                 <span
                   key={audience}
-                  className="px-2.5 py-1 rounded-md bg-[#F9FAFB] border border-[#DCE1E8] text-[#4A5568] text-[11px]"
+                  className="px-2.5 py-1 rounded-md bg-paper border border-rule text-body text-[11px]"
                 >
                   {audience}
                 </span>
@@ -115,18 +115,18 @@ export default async function ContractDetailPage({ params }: PageProps) {
           </div>
 
           {/* Quick CTA Card */}
-          <div className="rounded-2xl bg-[#F5F6FA] border border-[#C7D2FE] p-6 sm:p-8 mb-16 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_0_30px_rgba(124,92,252,0.15)]">
+          <div className="rounded-2xl bg-wash border border-lilac-line p-6 sm:p-8 mb-16 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_0_30px_rgba(124,92,252,0.15)]">
             <div>
-              <h2 className="text-lg font-bold text-[#0E141D] mb-1">
+              <h2 className="text-lg font-bold text-ink mb-1">
                 Have a {contract.title} to review right now?
               </h2>
-              <p className="text-[#4A5568] text-xs">
+              <p className="text-body text-xs">
                 Upload your document to LegalGPT for an instant risk audit and redline suggestions.
               </p>
             </div>
             <Link
               href="/app/contracts/mock-id"
-              className="shrink-0 inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+              className="shrink-0 inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan This Contract</span>
               <ArrowRight className="w-4 h-4" />
@@ -136,12 +136,12 @@ export default async function ContractDetailPage({ params }: PageProps) {
           {/* Critical Clauses Section */}
           <section className="mb-20">
             <div className="flex items-center gap-2.5 mb-6">
-              <Layers className="w-5 h-5 text-[#1E429F]" />
-              <h2 className="text-2xl font-bold text-[#0E141D]">
+              <Layers className="w-5 h-5 text-iris" />
+              <h2 className="text-2xl font-bold text-ink">
                 Critical Clauses to Watch In This Contract
               </h2>
             </div>
-            <p className="text-[#4A5568] text-sm mb-6 max-w-2xl">
+            <p className="text-body text-sm mb-6 max-w-2xl">
               These provisions carry the highest financial and operational stakes in a {contract.title}. Click any clause for an in-depth breakdown and safer replacement language.
             </p>
 
@@ -153,11 +153,11 @@ export default async function ContractDetailPage({ params }: PageProps) {
                   <Link
                     key={clause.slug}
                     href={`/clauses/${clause.slug}`}
-                    className="group rounded-xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-6 hover:border-[#2B5EA7] hover:bg-[#F9FAFB] transition-all flex flex-col justify-between"
+                    className="group rounded-xl bg-sheet shadow-2xs border border-rule p-6 hover:border-[#2B5EA7] hover:bg-paper transition-all flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#EEF2FF] text-[#583AFE] border border-[#C7D2FE]">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-lilac text-iris border border-lilac-line">
                           {clause.category}
                         </span>
                         <span
@@ -170,14 +170,14 @@ export default async function ContractDetailPage({ params }: PageProps) {
                           {clause.riskLevel} Risk
                         </span>
                       </div>
-                      <h3 className="text-base font-bold text-[#0E141D] mb-2 group-hover:text-[#583AFE] transition-colors">
+                      <h3 className="text-base font-bold text-ink mb-2 group-hover:text-iris transition-colors">
                         {clause.name}
                       </h3>
-                      <p className="text-[#4A5568] text-xs line-clamp-3 leading-relaxed mb-4">
+                      <p className="text-body text-xs line-clamp-3 leading-relaxed mb-4">
                         {clause.definition}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[#583AFE] text-xs font-semibold group-hover:translate-x-1 transition-transform">
+                    <div className="flex items-center gap-1.5 text-iris text-xs font-semibold group-hover:translate-x-1 transition-transform">
                       <span>View Clause Guide</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -191,7 +191,7 @@ export default async function ContractDetailPage({ params }: PageProps) {
           <section className="mb-20">
             <div className="flex items-center gap-2.5 mb-6">
               <AlertTriangle className="w-5 h-5 text-red-600" />
-              <h2 className="text-2xl font-bold text-[#0E141D]">
+              <h2 className="text-2xl font-bold text-ink">
                 Major Contract Risks &amp; Recommendations
               </h2>
             </div>
@@ -199,10 +199,10 @@ export default async function ContractDetailPage({ params }: PageProps) {
               {contract.commonRisks.map((risk) => (
                 <div
                   key={risk.title}
-                  className="rounded-xl bg-[#FFFFFF] border border-[#DCE1E8] p-6 hover:border-[#BAC3D1] transition-colors"
+                  className="rounded-xl bg-sheet border border-rule p-6 hover:border-[#BAC3D1] transition-colors"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-base font-bold text-[#0E141D]">{risk.title}</h3>
+                    <h3 className="text-base font-bold text-ink">{risk.title}</h3>
                     <span
                       className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full ${
                         risk.severity === "high"
@@ -213,11 +213,11 @@ export default async function ContractDetailPage({ params }: PageProps) {
                       {risk.severity} Severity
                     </span>
                   </div>
-                  <p className="text-[#4A5568] text-sm leading-relaxed mb-4">
+                  <p className="text-body text-sm leading-relaxed mb-4">
                     {risk.description}
                   </p>
-                  <div className="rounded-lg bg-[#F0F2F5] border border-[#DCE1E8] p-4 text-xs text-[#4A5568]">
-                    <strong className="text-[#0E141D] block mb-1">
+                  <div className="rounded-lg bg-wash border border-rule p-4 text-xs text-body">
+                    <strong className="text-ink block mb-1">
                       Common Negotiation Consideration (Informational):
                     </strong>
                     {risk.recommendation}
@@ -230,12 +230,12 @@ export default async function ContractDetailPage({ params }: PageProps) {
           {/* Red Flags & Negotiation Tips Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
             {/* Red Flags */}
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#DCE1E8] p-8">
+            <div className="rounded-2xl bg-sheet border border-rule p-8">
               <div className="flex items-center gap-2 text-red-600 mb-4">
                 <AlertTriangle className="w-5 h-5" />
-                <h2 className="text-xl font-bold text-[#0E141D]">Immediate Red Flags</h2>
+                <h2 className="text-xl font-bold text-ink">Immediate Red Flags</h2>
               </div>
-              <ul className="space-y-3 text-[#4A5568] text-xs leading-relaxed">
+              <ul className="space-y-3 text-body text-xs leading-relaxed">
                 {contract.redFlags.map((flag) => (
                   <li key={flag} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0 mt-1.5" />
@@ -246,12 +246,12 @@ export default async function ContractDetailPage({ params }: PageProps) {
             </div>
 
             {/* Negotiation Tips */}
-            <div className="rounded-2xl bg-[#FFFFFF] border border-[#DCE1E8] p-8">
+            <div className="rounded-2xl bg-sheet border border-rule p-8">
               <div className="flex items-center gap-2 text-emerald-700 mb-4">
                 <CheckCircle2 className="w-5 h-5" />
-                <h2 className="text-xl font-bold text-[#0E141D]">Negotiation Playbook</h2>
+                <h2 className="text-xl font-bold text-ink">Negotiation Playbook</h2>
               </div>
-              <ul className="space-y-3 text-[#4A5568] text-xs leading-relaxed">
+              <ul className="space-y-3 text-body text-xs leading-relaxed">
                 {contract.negotiationTips.map((tip) => (
                   <li key={tip} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0 mt-1.5" />
@@ -263,10 +263,10 @@ export default async function ContractDetailPage({ params }: PageProps) {
           </div>
 
           {/* When to get legal advice */}
-          <div className="rounded-xl bg-[#EEF2FF]/60 border border-[#C7D2FE] p-6 mb-20 flex items-start gap-4">
-            <Shield className="w-5 h-5 text-[#583AFE] shrink-0 mt-0.5" />
-            <div className="text-xs text-[#4A5568] leading-relaxed">
-              <strong className="text-[#0E141D] block mb-1">
+          <div className="rounded-xl bg-lilac/60 border border-lilac-line p-6 mb-20 flex items-start gap-4">
+            <Shield className="w-5 h-5 text-iris shrink-0 mt-0.5" />
+            <div className="text-xs text-body leading-relaxed">
+              <strong className="text-ink block mb-1">
                 When to Seek Licensed Legal Counsel:
               </strong>
               {contract.whenToGetLegalAdvice}
@@ -276,8 +276,8 @@ export default async function ContractDetailPage({ params }: PageProps) {
           {/* FAQs */}
           <section className="mb-20">
             <div className="flex items-center gap-2 mb-6">
-              <HelpCircle className="w-5 h-5 text-[#1E429F]" />
-              <h2 className="text-2xl font-bold text-[#0E141D]">
+              <HelpCircle className="w-5 h-5 text-iris" />
+              <h2 className="text-2xl font-bold text-ink">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -285,12 +285,12 @@ export default async function ContractDetailPage({ params }: PageProps) {
               {contract.faqs.map((faq) => (
                 <div
                   key={faq.question}
-                  className="rounded-xl bg-[#F9FAFB] border border-[#DCE1E8] p-6"
+                  className="rounded-xl bg-paper border border-rule p-6"
                 >
-                  <h3 className="text-[#0E141D] text-base font-semibold mb-2">
+                  <h3 className="text-ink text-base font-semibold mb-2">
                     {faq.question}
                   </h3>
-                  <p className="text-[#4A5568] text-sm leading-relaxed">
+                  <p className="text-body text-sm leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>

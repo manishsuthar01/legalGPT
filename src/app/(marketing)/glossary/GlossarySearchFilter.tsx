@@ -48,19 +48,19 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
       {/* Search Input Bar */}
       <div className="max-w-xl mx-auto mb-8 relative">
         <div className="relative">
-          <Search className="w-4 h-4 text-[#4A5568] absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-body absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search legal terms (e.g. indemnification, liability, force majeure)..."
-            className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8] hover:border-[#333] focus:border-[#2B5EA7] text-[#0E141D] placeholder-[#7E8B9F] text-sm outline-none transition-all"
+            className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-paper border border-rule hover:border-[#333] focus:border-[#2B5EA7] text-ink placeholder-[#7E8B9F] text-sm outline-none transition-all"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
               aria-label="Clear search"
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#4A5568] hover:text-[#0E141D] transition-colors"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-body hover:text-ink transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -74,8 +74,8 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
           onClick={() => setSelectedLetter("ALL")}
           className={`px-3 py-1 rounded-lg text-xs font-mono transition-all ${
             selectedLetter === "ALL"
-              ? "bg-[#583AFE] !text-white font-bold shadow-xs"
-              : "bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] text-[#4A5568] hover:text-[#0E141D] hover:border-[#333]"
+              ? "bg-iris !text-white font-bold shadow-xs"
+              : "bg-sheet shadow-2xs border border-rule text-body hover:text-ink hover:border-[#333]"
           }`}
         >
           All ({terms.length})
@@ -102,8 +102,8 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
               onClick={() => setSelectedLetter(letter)}
               className={`w-7 h-7 rounded-lg text-xs font-mono transition-all flex items-center justify-center ${
                 isSelected
-                  ? "bg-[#583AFE] !text-white font-bold shadow-xs"
-                  : "bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] text-[#4A5568] hover:text-[#0E141D] hover:border-[#333]"
+                  ? "bg-iris !text-white font-bold shadow-xs"
+                  : "bg-sheet shadow-2xs border border-rule text-body hover:text-ink hover:border-[#333]"
               }`}
             >
               {letter}
@@ -113,9 +113,9 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
       </div>
 
       {/* Counter */}
-      <div className="flex items-center justify-between text-xs font-mono text-[#4A5568] mb-6 px-1">
+      <div className="flex items-center justify-between text-xs font-mono text-body mb-6 px-1">
         <span>
-          Showing <strong className="text-[#0E141D]">{filteredTerms.length}</strong> of{" "}
+          Showing <strong className="text-ink">{filteredTerms.length}</strong> of{" "}
           {terms.length} legal terms
         </span>
         {(searchQuery || selectedLetter !== "ALL") && (
@@ -124,7 +124,7 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
               setSearchQuery("");
               setSelectedLetter("ALL");
             }}
-            className="text-[#583AFE] hover:underline"
+            className="text-iris hover:underline"
           >
             Reset filters
           </button>
@@ -138,22 +138,22 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
             <Link
               key={item.slug}
               href={`/glossary/${item.slug}`}
-              className="group rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-6 hover:border-[#2B5EA7] hover:bg-white transition-all flex flex-col justify-between"
+              className="group rounded-2xl bg-sheet shadow-2xs border border-rule p-6 hover:border-[#2B5EA7] hover:bg-white transition-all flex flex-col justify-between"
             >
               <div>
-                <h2 className="text-xl font-bold text-[#0E141D] mb-2 group-hover:text-[#583AFE] transition-colors flex items-center justify-between">
+                <h2 className="text-xl font-bold text-ink mb-2 group-hover:text-iris transition-colors flex items-center justify-between">
                   <span>{item.term}</span>
-                  <ArrowRight className="w-4 h-4 text-[#4A5568] group-hover:text-[#583AFE] group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-body group-hover:text-iris group-hover:translate-x-1 transition-all shrink-0" />
                 </h2>
-                <p className="text-[#583AFE] text-xs font-medium mb-3">
+                <p className="text-iris text-xs font-medium mb-3">
                   &ldquo;{item.simpleExplanation}&rdquo;
                 </p>
-                <p className="text-[#4A5568] text-xs line-clamp-2 leading-relaxed mb-4">
+                <p className="text-body text-xs line-clamp-2 leading-relaxed mb-4">
                   {item.definition}
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 text-[#583AFE] text-xs font-semibold group-hover:translate-x-1 transition-transform">
+              <div className="flex items-center gap-1.5 text-iris text-xs font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Read Full Definition &amp; Contract Example</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
@@ -161,10 +161,10 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
           ))}
         </div>
       ) : (
-        <div className="py-16 text-center rounded-2xl bg-[#F9FAFB]/30 border border-[#DCE1E8] max-w-lg mx-auto mb-20">
-          <BookOpen className="w-10 h-10 text-[#4A5568]/40 mx-auto mb-3" />
-          <h3 className="text-[#0E141D] font-bold text-lg mb-2">No matching legal terms</h3>
-          <p className="text-[#4A5568] text-xs max-w-xs mx-auto mb-6">
+        <div className="py-16 text-center rounded-2xl bg-paper/30 border border-rule max-w-lg mx-auto mb-20">
+          <BookOpen className="w-10 h-10 text-body/40 mx-auto mb-3" />
+          <h3 className="text-ink font-bold text-lg mb-2">No matching legal terms</h3>
+          <p className="text-body text-xs max-w-xs mx-auto mb-6">
             We couldn&apos;t find any terms matching &quot;{searchQuery || selectedLetter}&quot;.
           </p>
           <button
@@ -172,7 +172,7 @@ export const GlossarySearchFilter: React.FC<GlossarySearchFilterProps> = ({ term
               setSearchQuery("");
               setSelectedLetter("ALL");
             }}
-            className="px-4 py-2 rounded-xl bg-[#583AFE] hover:bg-[#4d32e6] !text-white text-xs font-semibold transition-all"
+            className="px-4 py-2 rounded-xl bg-iris hover:bg-iris-deep !text-white text-xs font-semibold transition-all"
           >
             Clear Search &amp; Filters
           </button>

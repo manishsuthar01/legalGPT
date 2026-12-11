@@ -33,45 +33,45 @@ export default function ContractsHubPage() {
       <div className="py-20 md:py-28 relative z-10">
         <div className="max-w-[var(--width-container)] mx-auto px-6">
           {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F9FAFB] border border-[#DCE1E8] text-[#4A5568] mb-6 text-xs font-mono tracking-widest uppercase">
-              <FileText className="w-3.5 h-3.5 text-[#1E429F]" />
+          <div className="directory-intro">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paper border border-rule text-body mb-6 text-xs font-mono tracking-widest uppercase">
+              <FileText className="w-3.5 h-3.5 text-iris" />
               <span>Contract Knowledge Hub</span>
             </div>
-            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#0E141D] mb-6">
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-ink mb-6">
               Never Sign a Contract <br />
-              <span className="text-[#583AFE] ">
+              <span className="text-iris ">
                 You Don&apos;t Understand.
               </span>
             </h1>
-            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed">
+            <p className="text-body text-base sm:text-lg leading-relaxed">
               Explore our comprehensive legal teardowns for the most common commercial agreements. Spot predatory clauses before they become financial liabilities.
             </p>
           </div>
 
           {/* Contracts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+          <div className="directory-list grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
             {contractsData.map((contract) => (
               <Link
                 key={contract.slug}
                 href={`/contracts/${contract.slug}`}
-                className="group rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-8 hover:border-[#2B5EA7] hover:bg-white transition-all flex flex-col justify-between"
+                className="group rounded-2xl bg-sheet shadow-2xs border border-rule p-8 hover:border-[#2B5EA7] hover:bg-white transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE] flex items-center justify-center">
-                      <FileText className="w-5 h-5 text-[#1E429F]" />
+                    <div className="w-10 h-10 rounded-xl bg-lilac border border-lilac-line flex items-center justify-center">
+                      <FileText className="w-5 h-5 text-iris" />
                     </div>
-                    <span className="text-xs font-mono text-[#6B7280] uppercase">
+                    <span className="text-xs font-mono text-subtle uppercase">
                       {contract.targetAudience[0]}
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-bold text-[#0E141D] mb-3 group-hover:text-[#583AFE] transition-colors flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-ink mb-3 group-hover:text-iris transition-colors flex items-center gap-2">
                     <span>{contract.title}</span>
                   </h2>
 
-                  <p className="text-[#4A5568] text-sm leading-relaxed mb-6">
+                  <p className="text-body text-sm leading-relaxed mb-6">
                     {contract.shortDescription}
                   </p>
 
@@ -88,7 +88,7 @@ export default function ContractsHubPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 text-[#583AFE] text-xs font-semibold group-hover:translate-x-1 transition-transform">
+                <div className="flex items-center gap-2 text-iris text-xs font-semibold group-hover:translate-x-1 transition-transform">
                   <span>Read Full Contract Breakdown</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
@@ -97,17 +97,17 @@ export default function ContractsHubPage() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCE1E8] p-10 text-center">
-            <Sparkles className="w-8 h-8 text-[#583AFE] mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-[#0E141D] mb-3">
+          <div className="rounded-2xl bg-wash border border-rule p-10 text-center">
+            <Sparkles className="w-8 h-8 text-iris mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-ink mb-3">
               Have a contract right now that needs review?
             </h2>
-            <p className="text-[#4A5568] text-sm max-w-xl mx-auto mb-6">
+            <p className="text-body text-sm max-w-xl mx-auto mb-6">
               Drop your PDF into LegalGPT and receive an autonomous 9-node risk report in seconds.
             </p>
             <Link
               href="/app/contracts/mock-id"
-              className="inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+              className="inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Scan Contract for Free</span>
               <ArrowRight className="w-4 h-4" />

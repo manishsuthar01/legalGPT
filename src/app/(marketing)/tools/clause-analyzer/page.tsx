@@ -134,21 +134,21 @@ export default function ClauseAnalyzerPage() {
 
           {/* Header */}
           <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#583AFE] mb-6 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac border border-lilac-line text-iris mb-6 text-xs font-mono">
               <Layers className="w-3.5 h-3.5" />
               <span>Interactive Clause Redline Analyzer</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0E141D] mb-4 leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink mb-4 leading-tight">
               Instant Clause Redline Scanner
             </h1>
-            <p className="text-[#4A5568] text-base sm:text-lg leading-relaxed">
+            <p className="text-body text-base sm:text-lg leading-relaxed">
               Paste a single contract clause below for an illustrative keyword risk check and sample replacement language for educational review.
             </p>
           </div>
 
           {/* Preset Buttons */}
           <div className="flex flex-wrap items-center gap-2.5 mb-5">
-            <span className="text-xs font-mono text-[#4A5568]">Sample Presets:</span>
+            <span className="text-xs font-mono text-body">Sample Presets:</span>
             {presets.map((preset, idx) => (
               <button
                 key={preset.name}
@@ -158,8 +158,8 @@ export default function ClauseAnalyzerPage() {
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                   selectedPreset === idx
-                    ? "bg-[#583AFE] !text-white font-bold shadow-xs"
-                    : "bg-[#F9FAFB] border border-[#DCE1E8] text-[#4A5568] hover:text-[#0E141D]"
+                    ? "bg-iris !text-white font-bold shadow-xs"
+                    : "bg-paper border border-rule text-body hover:text-ink"
                 }`}
               >
                 {preset.name}
@@ -171,25 +171,25 @@ export default function ClauseAnalyzerPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             {/* Input Column (6 cols) */}
             <div className="lg:col-span-6 flex flex-col">
-              <div className="rounded-2xl bg-[#FFFFFF] shadow-2xs border border-[#DCE1E8] p-5 flex flex-col flex-1">
-                <label className="text-xs font-mono text-[#4A5568] uppercase mb-3 flex items-center justify-between">
+              <div className="rounded-2xl bg-sheet shadow-2xs border border-rule p-5 flex flex-col flex-1">
+                <label className="text-xs font-mono text-body uppercase mb-3 flex items-center justify-between">
                   <span>Paste Contract Clause:</span>
-                  <span className="text-[#6B7280]">{clauseText.length} chars</span>
+                  <span className="text-subtle">{clauseText.length} chars</span>
                 </label>
                 <textarea
                   value={clauseText}
                   onChange={(e) => setClauseText(e.target.value)}
                   placeholder="Paste clause text here (e.g. indemnity, liability cap, non-compete)..."
-                  className="w-full flex-1 min-h-[340px] p-4 rounded-xl bg-[#F5F6F8] border border-[#DCE1E8] text-[#0E141D] font-mono text-xs leading-relaxed focus:border-[#2B5EA7] outline-none resize-y transition-all"
+                  className="w-full flex-1 min-h-[340px] p-4 rounded-xl bg-[#F5F6F8] border border-rule text-ink font-mono text-xs leading-relaxed focus:border-[#2B5EA7] outline-none resize-y transition-all"
                 />
-                <div className="mt-4 flex items-center justify-between text-xs text-[#4A5568]">
-                  <span className="flex items-center gap-1.5 text-[11px] text-[#4A5568]">
-                    <ShieldCheck className="w-4 h-4 text-[#1E429F]" />
+                <div className="mt-4 flex items-center justify-between text-xs text-body">
+                  <span className="flex items-center gap-1.5 text-[11px] text-body">
+                    <ShieldCheck className="w-4 h-4 text-iris" />
                     Educational preview • Full workspace uses third-party AI APIs
                   </span>
                   <button
                     onClick={() => setClauseText("")}
-                    className="text-[11px] font-mono text-[#4A5568] hover:text-[#0E141D] flex items-center gap-1"
+                    className="text-[11px] font-mono text-body hover:text-ink flex items-center gap-1"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>Clear</span>
@@ -201,9 +201,9 @@ export default function ClauseAnalyzerPage() {
             {/* Analysis Result (6 cols) */}
             <div className="lg:col-span-6 flex flex-col gap-6">
               {/* Risk Score Pill */}
-              <div className="rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8] p-6">
+              <div className="rounded-2xl bg-paper border border-rule p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#4A5568]">
+                  <span className="text-xs font-mono uppercase tracking-wider text-body">
                     Estimated Clause Risk
                   </span>
                   <span
@@ -220,13 +220,13 @@ export default function ClauseAnalyzerPage() {
                 </div>
 
                 <div className="flex items-baseline gap-3 mb-4">
-                  <span className="text-4xl font-extrabold text-[#0E141D]">{analysis.riskScore}</span>
-                  <span className="text-xs font-mono text-[#4A5568]">/ 100 Risk Rating</span>
+                  <span className="text-4xl font-extrabold text-ink">{analysis.riskScore}</span>
+                  <span className="text-xs font-mono text-body">/ 100 Risk Rating</span>
                 </div>
 
                 {/* Flags Detected */}
-                <div className="space-y-2 mb-4 border-t border-[#DCE1E8] pt-4">
-                  <span className="text-xs font-mono uppercase text-[#4A5568] block mb-2">
+                <div className="space-y-2 mb-4 border-t border-rule pt-4">
+                  <span className="text-xs font-mono uppercase text-body block mb-2">
                     Key Flags Detected:
                   </span>
                   {analysis.flags.length > 0 ? (
@@ -247,16 +247,16 @@ export default function ClauseAnalyzerPage() {
 
               {/* Recommended Replacement Language */}
               {matchedClause?.saferAlternative && (
-                <div className="rounded-2xl bg-[#F5F6F8] border border-[#C7D2FE] p-6 flex flex-col justify-between">
+                <div className="rounded-2xl bg-[#F5F6F8] border border-lilac-line p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-mono text-[#583AFE] uppercase font-semibold flex items-center gap-1.5">
+                      <span className="text-xs font-mono text-iris uppercase font-semibold flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         Recommended Replacement Language
                       </span>
                       <button
                         onClick={() => handleCopy(matchedClause.saferAlternative)}
-                        className="flex items-center gap-1.5 text-xs text-[#4A5568] hover:text-[#0E141D] transition-colors bg-[#F0F2F5] px-2.5 py-1 rounded-md border border-[#DCE1E8]"
+                        className="flex items-center gap-1.5 text-xs text-body hover:text-ink transition-colors bg-wash px-2.5 py-1 rounded-md border border-rule"
                       >
                         {copied ? (
                           <>
@@ -272,16 +272,16 @@ export default function ClauseAnalyzerPage() {
                       </button>
                     </div>
 
-                    <p className="font-mono text-xs text-[#4A5568] leading-relaxed mb-4">
+                    <p className="font-mono text-xs text-body leading-relaxed mb-4">
                       &ldquo;{matchedClause.saferAlternative}&rdquo;
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-between text-xs text-[#4A5568]">
+                  <div className="pt-3 border-t border-rule flex items-center justify-between text-xs text-body">
                     <span>Target Category: {matchedClause.category}</span>
                     <Link
                       href={`/clauses/${matchedClause.slug}`}
-                      className="text-[#583AFE] hover:underline flex items-center gap-1 font-mono text-[11px]"
+                      className="text-iris hover:underline flex items-center gap-1 font-mono text-[11px]"
                     >
                       <span>Read Deep Clause Guide</span>
                       <ArrowRight className="w-3 h-3" />
@@ -293,16 +293,16 @@ export default function ClauseAnalyzerPage() {
           </div>
 
           {/* Cross-Link to App */}
-          <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCE1E8] p-10 text-center mb-20">
-            <h2 className="text-2xl font-bold text-[#0E141D] mb-3">
+          <div className="rounded-2xl bg-wash border border-rule p-10 text-center mb-20">
+            <h2 className="text-2xl font-bold text-ink mb-3">
               Need to analyze an entire 40-page contract at once?
             </h2>
-            <p className="text-[#4A5568] text-sm max-w-xl mx-auto mb-6 leading-relaxed">
+            <p className="text-body text-sm max-w-xl mx-auto mb-6 leading-relaxed">
               Don&apos;t check clauses one by one. Upload the entire PDF or DOCX file to LegalGPT. Our multi-agent graph automatically parses clauses, computes aggregate liability scores, and answers specific questions.
             </p>
             <Link
               href="/app/contracts/new"
-              className="inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4d32e6] !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
+              className="inline-flex items-center gap-2 bg-iris hover:bg-iris-deep !text-white px-6 py-3 rounded-xl text-xs font-semibold transition-all shadow-[0_0_20px_rgba(124,92,252,0.3)]"
             >
               <span>Launch Full Contract Analysis</span>
               <ArrowRight className="w-4 h-4" />
@@ -310,13 +310,13 @@ export default function ClauseAnalyzerPage() {
           </div>
 
           {/* FAQs */}
-          <section className="border-t border-[#DCE1E8] pt-14 mb-14">
-            <h2 className="text-2xl font-bold text-[#0E141D] mb-6">Frequently Asked Questions</h2>
+          <section className="border-t border-rule pt-14 mb-14">
+            <h2 className="text-2xl font-bold text-ink mb-6">Frequently Asked Questions</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {faqs.map((faq) => (
-                <div key={faq.question} className="p-6 rounded-2xl bg-[#F9FAFB] border border-[#DCE1E8]">
-                  <h3 className="text-[#0E141D] text-sm font-semibold mb-2">{faq.question}</h3>
-                  <p className="text-[#4A5568] text-xs leading-relaxed">{faq.answer}</p>
+                <div key={faq.question} className="p-6 rounded-2xl bg-paper border border-rule">
+                  <h3 className="text-ink text-sm font-semibold mb-2">{faq.question}</h3>
+                  <p className="text-body text-xs leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>
