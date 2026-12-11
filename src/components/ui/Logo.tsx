@@ -23,7 +23,7 @@ export function LogoIcon({ size = 28, className = "" }: { size?: number; classNa
       {/* Outer Shield Outline */}
       <path
         d="M50 8L82 22V50C82 70.5 68.5 87.5 50 93C31.5 87.5 18 70.5 18 50V22L50 8Z"
-        fill="#583AFE"
+        fill="currentColor"
       />
       {/* Inner Cutout / Shield depth */}
       <path
@@ -33,7 +33,7 @@ export function LogoIcon({ size = 28, className = "" }: { size?: number; classNa
       {/* Dynamic Security Checkmark */}
       <path
         d="M43.5 68.5L29 54L34.5 48.5L43.5 57.5L68 33L73.5 38.5L43.5 68.5Z"
-        fill="#583AFE"
+        fill="currentColor"
       />
     </svg>
   );

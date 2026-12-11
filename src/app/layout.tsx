@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { createMetadata } from "@/lib/seo/metadata";
 import {
@@ -9,9 +9,20 @@ import {
 } from "@/lib/seo/json-ld";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans", // Maps to the custom var we added in globals.css
+const display = localFont({
+  src: [
+    { path: "./fonts/InstrumentSerif-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSerif-Italic.ttf", weight: "400", style: "italic" },
+  ],
+  variable: "--type-display",
+  display: "swap",
+});
+
+const sans = localFont({
+  src: "./fonts/DM-Sans.ttf",
+  weight: "100 1000",
+  variable: "--type-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = createMetadata({
@@ -28,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
