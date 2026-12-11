@@ -90,105 +90,108 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center w-full max-w-xl mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="w-full text-center mb-6">
-        <h2 className="text-[#F1F5F9] text-xl sm:text-2xl font-semibold tracking-tight mb-2">
-          Upload Contract for Analysis
+    <div className="upload-panel w-full max-w-xl mx-auto my-auto">
+      {/* Compact Editorial Header */}
+      <div className="upload-heading">
+        <p className="upload-kicker">New Contract Audit</p>
+        <h2>
+          Upload Contract <em>for Analysis</em>
         </h2>
-        <p className="text-[#94A3B8] text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
-          Upload any agreement to detect liability risks, review problematic clauses, and generate redlines.
+        <p className="upload-subtitle">
+          Detect liability risks, review problematic clauses, and generate balanced redlines.
         </p>
       </div>
 
-      {/* Target Jurisdiction Selector */}
-      <div className="w-full max-w-sm mb-4">
-        <label 
-          htmlFor="country-select" 
-          className="text-xs font-medium text-[#94A3B8] block mb-1.5"
-        >
-          Governing Jurisdiction
-        </label>
-        <select
-          id="country-select"
-          value={country}
-          onChange={(e) => setCountry(e.target.value)}
-          disabled={isuploading}
-          className="w-full bg-[#141A24] border border-[#1E2532] text-[#F1F5F9] text-xs rounded-lg px-3 py-2.5 focus:border-[#818CF8] transition-colors outline-none cursor-pointer"
-        >
-          <option value="US">United States (Federal & Delaware Law)</option>
-          <option value="UK">United Kingdom (England & Wales)</option>
-          <option value="EU">European Union</option>
-          <option value="IN">India (Contract Act)</option>
-          <option value="AU">Australia</option>
-          <option value="CA">Canada</option>
-        </select>
-      </div>
-
-      {/* Main Drag & Drop Zone */}
-      <button
-        type="button"
-        onClick={handleUploadClick}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        disabled={isuploading}
-        aria-label="Upload contract"
-        className={`w-full border border-dashed rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center cursor-pointer transition-colors outline-none group ${
-          isDragOver
-            ? 'bg-[#182232] border-[#818CF8]'
-            : 'bg-[#0F1319] border-[#1E2532] hover:border-[#2D3C54] hover:bg-[#141A24]'
-        }`}
-      >
-        <div className="w-12 h-12 rounded-xl bg-[#141A24] border border-[#1E2532] flex items-center justify-center mb-4 text-[#818CF8] group-hover:scale-105 transition-transform">
-          {isuploading ? (
-            <Loader2 size={22} className="animate-spin text-[#818CF8]" aria-hidden="true" />
-          ) : (
-            <UploadCloud size={22} aria-hidden="true" />
-          )}
+      <div className="p-5 sm:p-6 space-y-4">
+        {/* Target Jurisdiction Selector */}
+        <div>
+          <label
+            htmlFor="country-select"
+            className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle mb-1.5"
+          >
+            Governing Jurisdiction
+          </label>
+          <select
+            id="country-select"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            disabled={isuploading}
+            className="w-full h-10 bg-paper border border-rule text-ink text-xs font-medium rounded-[6px] px-3 focus:border-iris transition-colors outline-none cursor-pointer"
+          >
+            <option value="US">United States (Federal &amp; Delaware Law)</option>
+            <option value="UK">United Kingdom (England &amp; Wales)</option>
+            <option value="EU">European Union</option>
+            <option value="IN">India (Contract Act)</option>
+            <option value="AU">Australia</option>
+            <option value="CA">Canada</option>
+          </select>
         </div>
 
-        <h3 className="text-[#F1F5F9] text-sm sm:text-base font-medium mb-1 text-center">
-          {isuploading ? 'Uploading and parsing document...' : 'Choose or drop a contract file'}
-        </h3>
+        {/* Compact Drag & Drop Zone */}
+        <button
+          type="button"
+          onClick={handleUploadClick}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          disabled={isuploading}
+          aria-label="Upload contract"
+          className={`w-full border border-dashed rounded-[6px] py-6 px-5 flex flex-col items-center justify-center cursor-pointer transition-colors outline-none group ${
+            isDragOver
+              ? 'bg-lilac/80 border-iris'
+              : 'bg-paper/70 border-lilac-line hover:border-iris hover:bg-lilac/40'
+          }`}
+        >
+          <div className="w-10 h-10 rounded-[6px] bg-lilac border border-lilac-line flex items-center justify-center mb-3 text-iris group-hover:scale-105 transition-transform">
+            {isuploading ? (
+              <Loader2 size={18} className="animate-spin text-iris" aria-hidden="true" />
+            ) : (
+              <UploadCloud size={18} aria-hidden="true" />
+            )}
+          </div>
 
-        <p className="text-[#64748B] text-xs text-center mb-4">
-          {error ? (
-            <span className="text-rose-400 font-medium">{error}</span>
-          ) : (
-            'PDF, DOCX, or TXT up to 25MB'
-          )}
-        </p>
+          <h3 className="text-ink text-[15px] font-semibold mb-1 text-center font-sans">
+            {isuploading ? 'Uploading and parsing document...' : 'Choose or drop a contract file'}
+          </h3>
 
-        <span className="inline-flex items-center gap-2 bg-[#583AFE] hover:bg-[#4E32E8] text-white text-xs font-medium px-4 py-2 rounded-lg shadow-sm transition-colors pointer-events-none">
-          <FileText size={14} />
-          <span>{isuploading ? 'Processing...' : 'Select File'}</span>
-        </span>
-      </button>
+          <p className="text-subtle text-xs text-center mb-3.5">
+            {error ? (
+              <span className="text-rose-700 font-medium">{error}</span>
+            ) : (
+              'PDF, DOCX, or TXT up to 25MB'
+            )}
+          </p>
 
-      {/* Hidden file input */}
-      <input
-        type="file"
-        ref={fileInputRef}
-        onChange={handleFileChange}
-        accept=".pdf,.docx,.txt"
-        className="hidden"
-        aria-label="Upload document file"
-      />
+          <span className="inline-flex items-center gap-2 bg-ink group-hover:bg-iris-deep text-white text-xs font-medium px-4 py-2 rounded-[6px] transition-colors pointer-events-none">
+            <FileText size={13} aria-hidden="true" />
+            <span>{isuploading ? 'Processing...' : 'Select File'}</span>
+          </span>
+        </button>
 
-      {/* Third-party AI & accuracy disclosure */}
-      <div className="mt-4 flex items-start justify-center gap-1.5 text-[11px] text-[#64748B] text-center max-w-md leading-relaxed">
-        <Info size={13} className="text-[#64748B] shrink-0 mt-0.5" aria-hidden="true" />
-        <span>
-          LegalGPT uses third-party AI APIs for clause analysis and can make mistakes. Uploaded files are stored in your workspace—always verify important terms with official laws or a licensed attorney.{' '}
-          <Link href="/privacy" className="text-[#818CF8] hover:underline">
-            Privacy
-          </Link>
-          {' · '}
-          <Link href="/disclaimer" className="text-[#818CF8] hover:underline">
-            Disclaimer
-          </Link>
-        </span>
+        {/* Hidden file input */}
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          accept=".pdf,.docx,.txt"
+          className="hidden"
+          aria-label="Upload document file"
+        />
+
+        {/* Third-party AI & accuracy disclosure */}
+        <div className="pt-1 flex items-start gap-2 text-[11px] text-subtle leading-relaxed">
+          <Info size={13} className="text-iris shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            LegalGPT uses third-party AI APIs for clause analysis and can make mistakes. Uploaded files are stored in your workspace—always verify important terms with official laws or a licensed attorney.{' '}
+            <Link href="/privacy" className="text-iris font-medium hover:underline">
+              Privacy
+            </Link>
+            {' · '}
+            <Link href="/disclaimer" className="text-iris font-medium hover:underline">
+              Disclaimer
+            </Link>
+          </span>
+        </div>
       </div>
     </div>
   );

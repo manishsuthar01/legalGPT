@@ -36,13 +36,13 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   };
 
   return (
-    <header className="h-[58px] w-full flex items-center justify-between px-4 sm:px-6 bg-[#0D1117] border-b border-[#1E2532] shrink-0 z-30 select-none">
+    <header className="h-[58px] w-full flex items-center justify-between px-4 sm:px-6 bg-surface-inset border-b border-border-default shrink-0 z-30 select-none">
       <div className="flex items-center gap-2 sm:gap-3.5 overflow-hidden min-w-0">
         {/* Mobile Hamburger Menu */}
         <button
           onClick={onMenuToggle}
           aria-label="Open workspace navigation"
-          className="p-1.5 -ml-1 text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#1E2532] rounded-md md:hidden transition-colors cursor-pointer"
+          className="p-1.5 -ml-1 text-fg-secondary hover:text-fg-primary hover:bg-border-default rounded-md md:hidden transition-colors cursor-pointer"
         >
           <Menu size={18} />
         </button>
@@ -52,15 +52,15 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           onClick={onToggleDesktopCollapse}
           aria-label={isDesktopCollapsed ? "Expand workspace navigation" : "Collapse workspace navigation"}
           title={isDesktopCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="hidden md:flex p-1.5 -ml-1 text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#1E2532] rounded-md transition-colors cursor-pointer"
+          className="hidden md:flex p-1.5 -ml-1 text-fg-secondary hover:text-fg-primary hover:bg-border-default rounded-md transition-colors cursor-pointer"
         >
           <PanelLeft size={16} />
         </button>
 
         {/* Contract Title */}
         <div className="flex items-center gap-2 overflow-hidden min-w-0">
-          <FileText size={15} className="text-[#818CF8] shrink-0 hidden xs:inline" />
-          <h1 className="text-[#F1F5F9] font-medium text-xs sm:text-sm truncate max-w-[200px] xs:max-w-xs sm:max-w-md lg:max-w-lg">
+          <FileText size={15} className="text-brand-accent shrink-0 hidden xs:inline" />
+          <h1 className="text-fg-primary font-medium text-xs sm:text-sm truncate max-w-[200px] xs:max-w-xs sm:max-w-md lg:max-w-lg">
             {status !== 'empty' ? documentName : 'New Contract'}
           </h1>
         </div>
@@ -93,7 +93,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       {/* Header Right Actions */}
       <div className="flex items-center gap-2 shrink-0">
         {status === 'complete' && (
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#64748B]">
+          <div className="flex items-center gap-1.5 text-[11px] font-sans text-fg-muted">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
             <span className="hidden sm:inline">Audit complete</span>
           </div>
