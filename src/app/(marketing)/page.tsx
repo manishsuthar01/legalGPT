@@ -21,8 +21,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <RiskDashboard />
       <Features />
+      <RiskDashboard />
       <HowItWorks />
       <Security />
       <CTA />
