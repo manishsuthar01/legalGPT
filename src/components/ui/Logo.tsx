@@ -19,20 +19,21 @@ export function LogoIcon({ size = 28, className = "" }: { size?: number; classNa
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`shrink-0 ${className}`}
+      aria-hidden="true"
     >
-      {/* Outer Shield Outline */}
+      {/* Upper Shield Frame */}
       <path
-        d="M50 8L82 22V50C82 70.5 68.5 87.5 50 93C31.5 87.5 18 70.5 18 50V22L50 8Z"
+        d="M50 7L86 19.5V36L77 42V26L50 16.5L22 26V53L13 60V19.5L50 7Z"
         fill="currentColor"
       />
-      {/* Inner Cutout / Shield depth */}
+      {/* Sweeping Checkmark */}
       <path
-        d="M50 16L74 27V49C74 65.5 63.5 79.5 50 84.5C36.5 79.5 26 65.5 26 49V27L50 16Z"
-        fill="#FFFFFF"
+        d="M13 66L33.5 41.5L47.5 55L95 27.5L47.5 67.5L33.5 53.5L18.5 68.5L13 66Z"
+        fill="currentColor"
       />
-      {/* Dynamic Security Checkmark */}
+      {/* Lower Shield Arc */}
       <path
-        d="M43.5 68.5L29 54L34.5 48.5L43.5 57.5L68 33L73.5 38.5L43.5 68.5Z"
+        d="M14.5 69.5C20 81 33.5 89.5 50 94C69 89 83.5 73 86 50.5V46L77 52C74.5 69 63.5 80.5 50 84.5C37 80.5 26.5 71 23 59.5L14.5 69.5Z"
         fill="currentColor"
       />
     </svg>
@@ -41,18 +42,16 @@ export function LogoIcon({ size = 28, className = "" }: { size?: number; classNa
 
 export function LegalGptLogo({
   className = "",
-  size = 28,
+  size = 26,
   showText = true,
   href = "/",
 }: LogoProps) {
   const content = (
-    <div className={`flex items-center gap-2.5 group select-none ${className}`}>
-      <div className="w-8 h-8 rounded-xl bg-[#583AFE]/10 flex items-center justify-center p-1 group-hover:scale-105 transition-transform duration-200">
-        <LogoIcon size={size} />
-      </div>
+    <div className={`flex items-center gap-2 select-none ${className}`}>
+      <LogoIcon size={size} className="text-ink" />
       {showText && (
-        <span className="text-[#0A0D14] font-bold text-xl tracking-tight">
-          legal<span className="text-[#583AFE]">gpt</span>
+        <span className="text-ink font-semibold text-xl tracking-[-0.06em]">
+          legalgpt
         </span>
       )}
     </div>
