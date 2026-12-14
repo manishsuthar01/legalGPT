@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Loader2, UploadCloud, FileText } from 'lucide-react';
 import { uploadContract } from '@/utils/supabase/storage';
 import { useAuthStore } from '@/features/auth/store/useAuthstore';
-import { createClient } from '@/lib/supabase/client';
+import { GuestNotice } from '@/features/auth/components/GuestNotice';
 
 interface UploadDropzoneProps {
   onUpload: (path: string, country: string, fileName?: string) => Promise<void> | void;
@@ -15,7 +15,8 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [country, setCountry] = useState<string>('US');
-  const user = useAuthStore((state) => state.user);
+  const { user, guestUsed } = useAuthStore();
+  const limited = user?.isGuest && guestUsed;
   const userId = user?.id;
 
   const handleUploadClick = () => {
@@ -24,29 +25,16 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
   };
 
   const processFile = async (file: File) => {
-    let activeUserId = userId;
-
-    if (!activeUserId) {
-      try {
-        const supabase = await createClient();
-        const { data: { user: sbUser } } = await supabase.auth.getUser();
-        if (sbUser) {
-          activeUserId = sbUser.id;
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    if (!activeUserId) {
-      setError('Please sign in to analyze contracts.');
+    if (!userId || limited) return;
+    if (!/\.(pdf|docx|txt)$/i.test(file.name) || file.size > 25 * 1024 * 1024 || !file.size) {
+      setError("Choose a non-empty PDF, DOCX, or TXT file up to 25 MB.");
       return;
     }
 
     setIsUploading(true);
     setError(null);
 
-    const result = await uploadContract(file, activeUserId);
+    const result = await uploadContract(file, userId);
     if (result.success && result.path) {
       await onUpload(result.path, country, file.name);
     } else {
@@ -88,6 +76,14 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
       await processFile(file);
     }
   };
+
+  if (limited) {
+    return (
+      <div className="w-full max-w-xl mx-auto my-auto">
+        <GuestNotice />
+      </div>
+    );
+  }
 
   return (
     <div className="upload-panel w-full max-w-xl mx-auto my-auto">
@@ -184,6 +180,8 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
           {' · '}
           <Link href="/disclaimer" className="text-iris underline underline-offset-2">About AI review</Link>
         </p>
+
+        <GuestNotice />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { WorkspaceSession } from "@/features/auth/components/WorkspaceSession";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -10,5 +11,5 @@ export default function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <WorkspaceSession>{children}</WorkspaceSession>;
 }

@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 
+import { useAuthStore } from "@/features/auth/store/useAuthstore";
+
 export interface UserContractItem {
     id: string;
     file_name: string;
@@ -19,9 +21,11 @@ export function useUserContracts() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
-    const fetchContracts = useCallback(async () => {
+    const userId = useAuthStore(state => state.user?.id);
+    const fetchContracts = useCallback(async (signal?: AbortSignal) => {
         try {
             const res = await fetch('/api/contracts', {
+                signal,
                 method: 'GET',
                 cache: 'no-store',
             });
@@ -37,14 +41,18 @@ export function useUserContracts() {
             const json = await res.json();
             if (json.success && Array.isArray(json.data)) {
                 setContracts(json.data);
+                if (userId === useAuthStore.getState().user?.id) {
+                    useAuthStore.setState({ guestUsed: json.guestUsed === true });
+                }
             }
         } catch (err) {
+            if (signal?.aborted) return;
             console.warn('useUserContracts fetch error:', err);
             setError(err instanceof Error ? err.message : 'Failed to fetch contracts');
         } finally {
-            setIsLoading(false);
+            if (!signal?.aborted) setIsLoading(false);
         }
-    }, []);
+    }, [userId]);
 
     const deleteContract = useCallback(async (contractId: string) => {
         try {
@@ -72,14 +80,17 @@ export function useUserContracts() {
     }, [fetchContracts]);
 
     useEffect(() => {
-        fetchContracts();
-
+        let request: AbortController;
         const handleContractsUpdated = () => {
-            fetchContracts();
+            request?.abort();
+            request = new AbortController();
+            void fetchContracts(request.signal);
         };
+        handleContractsUpdated();
 
         window.addEventListener('contracts:updated', handleContractsUpdated);
         return () => {
+            request.abort();
             window.removeEventListener('contracts:updated', handleContractsUpdated);
         };
     }, [fetchContracts]);

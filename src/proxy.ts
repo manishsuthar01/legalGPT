@@ -6,14 +6,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - static image/asset extensions
-     */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  // The contract handlers verify getUser() directly. Avoid an extra auth round trip
+  // for every request and never create guests on marketing link prefetch.
+  matcher: ["/login", "/signup", "/app/:path*"],
 };

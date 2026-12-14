@@ -36,7 +36,7 @@ function HeaderMenus({ home }: { home: boolean }) {
   const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
-  const user = useAuthStore((state) => state.user);
+  const user = useAuthStore((state) => state.user?.isGuest ? null : state.user);
   const logout = useAuthStore((state) => state.logout);
 
   useEffect(() => {
