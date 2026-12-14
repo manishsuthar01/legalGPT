@@ -1,3 +1,4 @@
+import { reserveGuestQuestion } from "@/server/services/guest-usage";
 import { createClient } from "@/lib/supabase/server";
 import { chatBodySchema } from "@/lib/validations/chat";
 import { chatService } from "@/server/services/chat.service";
@@ -38,6 +39,18 @@ export async function POST(
 
         const { message, sessionId } = validateBody.data;
 
+        const { data: owned, error } = await supabase.from("contracts")
+            .select("id").eq("id", contractId).eq("user_id", user.id)
+            .eq("status", "completed").maybeSingle();
+        if (error || !owned) {
+            return NextResponse.json({ error: "Completed contract not found" }, { status: 404 });
+        }
+        if (user.is_anonymous && !(await reserveGuestQuestion(user.id, contractId))) {
+            return NextResponse.json({
+                error: "You’ve used your 5 guest questions. Link Google from the report to keep chatting.",
+            }, { status: 429 });
+        }
+
         const result = await chatService.chatWithContract({
             contractId,
             userId: user.id,
@@ -51,7 +64,8 @@ export async function POST(
         });
     } catch (error) {
         console.error("Chat route error:", error);
-        const errorMessage = error instanceof Error ? error.message : "Internal server error";
+        const errorMessage = error instanceof Error && error.message === "Session not found"
+            ? error.message : "Could not answer your question. Try again.";
         const status = errorMessage === "Session not found" ? 404 : 500;
         return NextResponse.json({ success: false, error: errorMessage }, { status });
     }

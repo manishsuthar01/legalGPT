@@ -1,3 +1,4 @@
+import type { RiskCard, PositiveFinding, MissingClause } from "@/ai/types/analysis";
 import { chatGraph } from "@/ai/graph/chat.graph";
 import { ChatState } from "@/ai/types/chat";
 import { supabaseAdmin } from "@/utils/supabase/admin";
@@ -36,6 +37,7 @@ export class chatService {
                     .from("chat_sessions")
                     .select("id")
                     .eq("id", targetSessionId)
+                    .eq("contract_id", contractId)
                     .eq("user_id", userId)
                     .single();
 
@@ -70,7 +72,7 @@ export class chatService {
                 .order("created_at", { ascending: true })
                 .limit(10);
 
-            const historyMessages: BaseMessage[] = (pastMessages || []).map((msg: any) => {
+            const historyMessages: BaseMessage[] = (pastMessages || []).map((msg) => {
                 if (msg.role === "assistant") {
                     return new AIMessage(msg.content);
                 }
@@ -97,6 +99,7 @@ export class chatService {
                     .from("contracts")
                     .select("file_name, country, status, risk_score, overall_risk")
                     .eq("id", contractId)
+                    .eq("user_id", userId)
                     .maybeSingle(),
                 supabaseAdmin
                     .from("analysis_reports")
@@ -106,6 +109,7 @@ export class chatService {
             ]);
 
             const contract = contractRes.data;
+            if (!contract) throw new Error("Session not found");
             const report = reportRes.data;
             const breakdown = report?.risk_score_breakdown || {};
             const isLegal = breakdown.isLegalDocument !== undefined
@@ -128,19 +132,19 @@ RISK METRICS:
 - Risk Score: ${report.risk_score !== undefined ? `${report.risk_score} / 100` : "N/A"}`;
 
                 if (Array.isArray(report.risk_cards) && report.risk_cards.length > 0) {
-                    analysisSummaryText += `\n\nIDENTIFIED RISK AREAS:\n` + report.risk_cards.map((c: any, i: number) => 
+                    analysisSummaryText += `\n\nIDENTIFIED RISK AREAS:\n` + report.risk_cards.map((c: RiskCard, i: number) =>
                         `${i + 1}. [${(c.severity || "medium").toUpperCase()}] ${c.clauseTitle}: ${c.explanation} (Why it matters: ${c.whyItMatters || "Potential liability"})`
                     ).join("\n");
                 }
 
                 if (Array.isArray(report.positive_findings) && report.positive_findings.length > 0) {
-                    analysisSummaryText += `\n\nPOSITIVE FINDINGS:\n` + report.positive_findings.map((p: any) => 
+                    analysisSummaryText += `\n\nPOSITIVE FINDINGS:\n` + report.positive_findings.map((p: PositiveFinding) =>
                         `- ${p.clauseTitle}: ${p.explanation}`
                     ).join("\n");
                 }
 
                 if (Array.isArray(report.missing_clauses) && report.missing_clauses.length > 0) {
-                    analysisSummaryText += `\n\nMISSING PROTECTIVE CLAUSES:\n` + report.missing_clauses.map((m: any) => 
+                    analysisSummaryText += `\n\nMISSING PROTECTIVE CLAUSES:\n` + report.missing_clauses.map((m: MissingClause) =>
                         `- ${m.title}: ${m.explanation} (Severity: ${m.severity || "medium"})`
                     ).join("\n");
                 }
