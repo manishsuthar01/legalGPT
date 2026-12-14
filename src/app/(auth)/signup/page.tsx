@@ -1,29 +1,18 @@
 'use client';
 
 import { FlutedGlass } from "@/components/ui/FlutedGlass";
-import React, { useState, FormEvent, useEffect } from 'react';
+import React, { useState, FormEvent, Suspense } from 'react';
 import Link from 'next/link';
 import { LogoIcon } from "@/components/ui/Logo";
-import { useRouter } from 'next/navigation';
+import { workspacePath } from '@/features/auth/lib/redirect';
 import { motion } from 'motion/react';
 import { Eye, EyeOff, ArrowRight, Loader2, AlertCircle, CheckCircle2, Mail, Lock } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
-import { useAuthStore } from '@/features/auth/store/useAuthstore';
+import { AuthOptions } from '@/features/auth/components/AuthOptions';
 import { getAuthErrorMessage } from '@/features/auth/lib/errors';
 import { validateEmail, validatePassword, validateConfirmPassword } from '@/features/auth/lib/validation';
 
 export default function SignupPage() {
-  const router = useRouter();
-
-  const user = useAuthStore((state) => state.user);
-  const login = useAuthStore((state) => state.login);
-
-  useEffect(() => {
-    if (user) {
-      router.replace('/app/contracts/new');
-    }
-  }, [user, router]);
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -33,15 +22,6 @@ export default function SignupPage() {
   const [error, setError] = useState('');
   const [emailConfirmation, setEmailConfirmation] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
-
-  if (user) {
-    return (
-      <div className="auth-screen glass-surface min-h-screen flex items-center justify-center">
-        <FlutedGlass />
-        <Loader2 className="w-6 h-6 animate-spin text-[#54437d]" />
-      </div>
-    );
-  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -64,8 +44,10 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      const supabase = await createClient();
+      const supabase = createClient();
+      const destination = workspacePath(new URLSearchParams(window.location.search).get("redirectTo"));
       const { data, error: authError } = await supabase.auth.signUp({
+        options: { emailRedirectTo: new URL("/auth/callback", window.location.origin).href },
         email: email.trim(),
         password,
       });
@@ -88,18 +70,7 @@ export default function SignupPage() {
         return;
       }
 
-      if (data.user && data.session) {
-        login(
-          {
-            id: data.user.id,
-            email: data.user.email ?? '',
-            name: data.user.user_metadata?.name || data.user.email?.split('@')[0] || 'User',
-          },
-          data.session.access_token
-        );
-      }
-
-      router.push('/app/contracts/new');
+      window.location.replace(destination);
     } catch {
       setError('Something went wrong. Please try again.');
       setLoading(false);
@@ -197,6 +168,10 @@ export default function SignupPage() {
               <span>{error}</span>
             </motion.div>
           )}
+
+          <Suspense>
+            <AuthOptions disabled={loading} />
+          </Suspense>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {/* Email field */}

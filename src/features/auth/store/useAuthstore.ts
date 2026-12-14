@@ -1,41 +1,38 @@
-import { createClient } from '@/lib/supabase/client';
-import { create } from 'zustand'
-import { persist } from "zustand/middleware"
+import type { User } from "@supabase/supabase-js";
+import { create } from "zustand";
+import { createClient } from "@/lib/supabase/client";
 
-export interface AuthUser {
-    id: string;
-    email: string;
-    name: string;
+interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  isGuest: boolean;
 }
 
-interface AuthInterface {
-    user: AuthUser | null,
-    token: string | null,
-    login: (user: AuthUser, token: string) => Promise<void>,
-    logout: () => Promise<void>,
-    setUser: (user: AuthUser | null, token: string | null) => void
+interface AuthState {
+  ready: boolean;
+  user: AuthUser | null;
+  guestUsed: boolean;
+  setUser: (user: User | null) => void;
+  logout: () => Promise<void>;
 }
 
-export const useAuthStore = create<AuthInterface>()(
-    persist(
-        (set) => ({
-            user: null,
-            token: null,
-            login: async (user: AuthUser, token: string) => {
-                set({ user, token })
-            },
-            setUser: (user, token) => set({ user, token }),
-            logout: async () => {
-                try {
-                    const supabase = await createClient();
-                    await supabase.auth.signOut();
-                } catch (error) {
-                    console.log('supabase error logout', error)
-                } finally {
-                    set({ user: null, token: null })
-                }
-            },
-        }), {
-        name: "auth-storage",
-    })
-)
+export const useAuthStore = create<AuthState>((set) => ({
+  ready: false,
+  user: null,
+  guestUsed: false,
+  setUser: (user) => set((state) => ({
+    ready: true,
+    guestUsed: state.user?.id === user?.id && state.guestUsed,
+    user: user && {
+      id: user.id,
+      email: user.email ?? "",
+      name: user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "Guest",
+      isGuest: user.is_anonymous === true,
+    },
+  })),
+  logout: async () => {
+    const { error } = await createClient().auth.signOut({ scope: "local" });
+    if (error) window.alert("Could not sign out. Please try again.");
+  },
+}));

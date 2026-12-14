@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import { GuestNotice } from '@/features/auth/components/GuestNotice';
 import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
 import { UploadDropzone } from '@/features/contracts/components/UploadDropzone';
 import { AnalysisProgress } from '@/features/analysis/components/AnalysisProgress';
@@ -495,6 +496,7 @@ export default function ContractWorkspacePage() {
                 ${mobileActiveTab === 'analysis' ? 'flex' : 'hidden lg:flex'}
               `}
             >
+              <GuestNotice report />
               <DocumentMetadata 
                 clauseCount={analysisResult.clauses?.length || 0}
                 riskScore={analysisResult.riskScore}

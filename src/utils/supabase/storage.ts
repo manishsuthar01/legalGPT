@@ -1,4 +1,4 @@
-import { supabase } from "./client";
+import { createClient } from "@/lib/supabase/client";
 
 export async function uploadContract(file: File, userId: string) {
     try {
@@ -6,7 +6,7 @@ export async function uploadContract(file: File, userId: string) {
         const fileExtension = file.name.split('.').pop();
         const fileName = `${userId}/${uniqueSuffix}.${fileExtension}`;
 
-        const { data, error } = await supabase.storage
+        const { data, error } = await createClient().storage
             .from('contracts')
             .upload(fileName, file, {
                 cacheControl: '3600',

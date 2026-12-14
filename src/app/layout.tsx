@@ -1,3 +1,4 @@
+import { SessionSync } from "@/features/auth/components/SessionSync";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
@@ -45,6 +46,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <JsonLd schema={getOrganizationSchema()} />
         <JsonLd schema={getSoftwareApplicationSchema()} />
+        <SessionSync />
         {children}
         <Analytics />
       </body>

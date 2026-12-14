@@ -18,7 +18,7 @@ export function Hero() {
           before you sign
         </h1>
         <p className="hero-description">
-          Upload a contract for a plain-English risk summary, suggested edits and answers about its clauses.
+          Get a plain-English risk summary, suggested edits and answers about your contract. No sign-up needed for your first review.
         </p>
         <div className="hero-actions">
           <Link className="button-ink group" href="/app/contracts/new">
