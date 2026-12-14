@@ -11,6 +11,10 @@ export const extractTextNode = async (state: AnalysisState): Promise<Partial<Ana
             throw new Error(`Failed to download contract from Supabase storage: ${error?.message || "File not found"}`);
         }
 
+        if (state.uploadedFile.toLowerCase().endsWith(".txt")) {
+            return { extractedText: await fileBlob.text(), status: "processing" };
+        }
+
         const arrayBuffer = await fileBlob.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
 
@@ -35,8 +39,8 @@ export const extractTextNode = async (state: AnalysisState): Promise<Partial<Ana
                 // Strategy 3: LangChain PDFLoader
                 const { PDFLoader } = await import("@langchain/community/document_loaders/fs/pdf");
                 const loader = new PDFLoader(fileBlob, { splitPages: false });
-                const docs = await (loader as any).load();
-                extractedText = docs.map((d: any) => d.pageContent).join("\n\n");
+                const docs = await loader.load();
+                extractedText = docs.map((d) => d.pageContent).join("\n\n");
             }
         }
 
