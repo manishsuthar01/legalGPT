@@ -72,7 +72,6 @@ export const ClauseViewer: React.FC<ClauseViewerProps> = ({ advisorFeedback, rev
       <div className="flex-1 min-h-[220px] mt-4 bg-surface-base border border-border-default rounded-xl overflow-hidden flex flex-col items-center justify-center p-8 text-center select-none shadow-sm">
         <FileText size={22} className="text-fg-muted mb-2" />
         <p className="text-fg-primary text-xs font-medium">No flagged clauses to display.</p>
-        <p className="text-fg-secondary text-xs mt-0.5">Automated review found no flagged clauses; verify key terms independently.</p>
       </div>
     );
   }

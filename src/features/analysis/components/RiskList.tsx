@@ -27,9 +27,6 @@ export const RiskList: React.FC<RiskListProps> = ({ risks }) => {
         <p className="text-fg-primary text-xs font-medium mb-1">
           No Major Risks Flagged
         </p>
-        <p className="text-fg-secondary text-xs max-w-sm">
-          Automated AI review did not flag significant risks. Always verify key terms with counsel.
-        </p>
       </div>
     );
   }
