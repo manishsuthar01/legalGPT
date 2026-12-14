@@ -53,7 +53,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
               onClick={onClose}
               title="Close panel"
               aria-label="Close assistant panel"
-              className="p-1.5 text-fg-muted hover:text-fg-primary hover:bg-border-default rounded-md transition-colors cursor-pointer"
+              className="hidden lg:block p-1.5 text-fg-muted hover:text-fg-primary hover:bg-border-default rounded-md transition-colors cursor-pointer"
             >
               <PanelRightClose size={16} />
             </button>
@@ -66,7 +66,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, documentName, 
         {messages.map((msg) => (
           <ChatMessage
             key={msg.id}
-            role={msg.role as any}
+            role={msg.role === 'user' ? 'user' : 'assistant'}
             content={msg.content}
             timestamp={msg.created_at || new Date().toISOString()}
           />

@@ -306,28 +306,18 @@ export default function ContractWorkspacePage() {
   }, [params?.contractId, isAnalysing, contractId, analysisResult, loadContract]);
 
   // Resizable and toggleable chat layout state
-  const [isChatOpen, setIsChatOpen] = useState<boolean>(true);
-  const [chatWidth, setChatWidth] = useState<number>(440);
+  const [isChatOpen, setIsChatOpen] = useState(() => {
+    try { return localStorage.getItem('legalgpt_chat_open') !== 'false'; }
+    catch { return true; }
+  });
+  const [chatWidth, setChatWidth] = useState(() => {
+    try {
+      const width = Number(localStorage.getItem('legalgpt_chat_width'));
+      return width >= 320 && width <= 800 ? width : 440;
+    } catch { return 440; }
+  });
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    try {
-      const savedWidth = localStorage.getItem('legalgpt_chat_width');
-      if (savedWidth) {
-        const parsed = parseInt(savedWidth, 10);
-        if (!isNaN(parsed) && parsed >= 320 && parsed <= 800) {
-          setChatWidth(parsed);
-        }
-      }
-      const savedOpen = localStorage.getItem('legalgpt_chat_open');
-      if (savedOpen !== null) {
-        setIsChatOpen(savedOpen === 'true');
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
 
   const toggleChat = useCallback(() => {
     setIsChatOpen((prev) => {
@@ -583,11 +573,11 @@ export default function ContractWorkspacePage() {
 
             {/* Right Column - Chat Assistant */}
             <div 
-              style={{ width: isChatOpen ? `${chatWidth}px` : undefined }}
+              style={{ '--chat-width': `${chatWidth}px` } as React.CSSProperties}
               className={`
-                h-full min-w-0 shrink-0 overflow-hidden relative transition-[width] duration-75
-                ${isChatOpen ? 'lg:flex lg:flex-col' : 'hidden'}
-                ${mobileActiveTab === 'chat' ? 'flex flex-col flex-1 w-full' : 'hidden lg:flex'}
+                h-full w-full lg:w-[var(--chat-width)] min-w-0 shrink-0 flex-col overflow-hidden relative lg:transition-[width] duration-75
+                ${isChatOpen ? 'lg:flex' : 'lg:hidden'}
+                ${mobileActiveTab === 'chat' ? 'flex' : 'hidden'}
               `}
             >
               <ChatPanel 
