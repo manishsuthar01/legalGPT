@@ -47,6 +47,7 @@ export async function POST(
         }
         if (user.is_anonymous && !(await reserveGuestQuestion(user.id, contractId))) {
             return NextResponse.json({
+                code: "guest_question_limit",
                 error: "You’ve used your 5 guest questions. Link Google from the report to keep chatting.",
             }, { status: 429 });
         }

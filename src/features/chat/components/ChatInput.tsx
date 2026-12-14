@@ -1,5 +1,5 @@
 import React, { useState, KeyboardEvent } from 'react';
-import { SendHorizontal } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 interface ChatInputProps {
   onSubmit: (message: string) => void;
@@ -16,22 +16,22 @@ export const ChatInput = ({ onSubmit, isLoading }: ChatInputProps) => {
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSend();
     }
   };
 
   return (
-    <div className="p-3 border-t border-border-default bg-surface-inset pb-[max(0.75rem,env(safe-area-inset-bottom))] shrink-0">
-      <div className="relative flex items-end bg-surface-elevated border border-border-default rounded-xl overflow-hidden focus-within:border-brand-accent transition-colors">
+    <div className="px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] shrink-0">
+      <div className="flex items-end gap-2 bg-surface-elevated border border-border-strong rounded-[22px] p-2 pl-4 focus-within:border-brand-accent focus-within:ring-1 focus-within:ring-brand-accent transition-colors">
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask about this contract…"
           aria-label="Contract question input"
-          className="w-full bg-transparent text-xs sm:text-[13px] text-fg-primary placeholder-fg-muted p-2.5 sm:p-3 pr-11 resize-none focus:outline-none min-h-[44px] max-h-[120px] leading-relaxed"
+          className="flex-1 min-w-0 bg-transparent text-base sm:text-[15px] text-fg-primary placeholder-fg-muted py-1.5 resize-none field-sizing-content focus:outline-none min-h-9 max-h-40 leading-6"
           rows={1}
         />
         <button
@@ -39,12 +39,12 @@ export const ChatInput = ({ onSubmit, isLoading }: ChatInputProps) => {
           onClick={handleSend}
           aria-label="Send message"
           disabled={isLoading || !message.trim()}
-          className="absolute right-1.5 bottom-1.5 p-2 bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-30 disabled:hover:bg-brand-primary text-white rounded-lg transition-colors flex items-center justify-center outline-none cursor-pointer"
+          className="size-9 shrink-0 bg-brand-primary hover:bg-brand-primary-hover disabled:bg-border-default disabled:text-fg-muted text-(--on-primary) rounded-full transition-colors flex items-center justify-center cursor-pointer disabled:cursor-default"
         >
-          <SendHorizontal size={14} aria-hidden="true" />
+          <ArrowUp size={18} aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-1.5 text-[11px] text-fg-muted text-center leading-tight">
+      <p className="mt-2 text-[11px] text-fg-muted text-center leading-tight">
         AI guidance · Check key terms against your contract.
       </p>
     </div>

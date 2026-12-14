@@ -2,11 +2,9 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { GuestNotice } from '@/features/auth/components/GuestNotice';
 import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
 import { UploadDropzone } from '@/features/contracts/components/UploadDropzone';
 import { AnalysisProgress } from '@/features/analysis/components/AnalysisProgress';
-import { DocumentMetadata } from '@/features/contracts/components/DocumentMetadata';
 import { ExecutiveSummary } from '@/features/analysis/components/ExecutiveSummary';
 import { RiskList } from '@/features/analysis/components/RiskList';
 import { ClauseViewer } from '@/features/contracts/components/ClauseViewer';
@@ -355,7 +353,7 @@ export default function ContractWorkspacePage() {
       const rect = containerRef.current.getBoundingClientRect();
       const rawWidth = rect.right - e.clientX;
       const minWidth = 320;
-      const maxWidth = Math.max(minWidth, Math.min(rect.width * 0.65, 800));
+      const maxWidth = Math.max(minWidth, Math.min(rect.width * 0.48, 800));
       const clampedWidth = Math.max(minWidth, Math.min(rawWidth, maxWidth));
       setChatWidth(clampedWidth);
     };
@@ -407,9 +405,7 @@ export default function ContractWorkspacePage() {
     <WorkspaceLayout
       documentName={documentName}
       status={uiState}
-      overallRisk={analysisResult?.isLegalDocument === false ? null : (analysisResult?.overallRisk || null)}
-      isLegalDocument={analysisResult?.isLegalDocument !== false}
-      documentType={analysisResult?.documentType}
+      onOpenChat={isChatOpen ? undefined : toggleChat}
       activeContractId={contractId || params?.contractId}
       onSelectContract={handleSelectContract}
     >
@@ -418,7 +414,7 @@ export default function ContractWorkspacePage() {
         <div className="h-full w-full flex flex-col relative overflow-y-auto p-4 sm:p-6 bg-canvas">
           <UploadDropzone onUpload={handleUpload} />
           {(error || loadError) && (
-            <div role="alert" className="mx-auto mt-4 bg-rose-50 border border-rose-500/30 text-rose-800 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center">
+            <div role="alert" className="mx-auto mt-4 bg-rose-500/10 border border-rose-500/30 text-rose-800 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center">
               {error || loadError}
             </div>
           )}
@@ -459,28 +455,30 @@ export default function ContractWorkspacePage() {
             <div className="grid grid-cols-2 gap-1 w-full bg-surface-elevated p-1 rounded-xl border border-border-default">
               <button
                 type="button"
+                aria-pressed={mobileActiveTab === 'analysis'}
                 onClick={() => setMobileActiveTab('analysis')}
-                className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium transition-colors outline-none cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-sm font-medium transition-colors outline-none cursor-pointer ${
                   mobileActiveTab === 'analysis'
-                    ? 'bg-brand-primary text-white border border-border-strong shadow-xs'
+                    ? 'bg-brand-primary text-(--on-primary) border border-transparent shadow-xs'
                     : 'text-fg-secondary hover:text-fg-primary'
                 }`}
               >
                 <FileText size={14} />
-                <span>Document Analysis</span>
+                <span>Report</span>
               </button>
 
               <button
                 type="button"
+                aria-pressed={mobileActiveTab === 'chat'}
                 onClick={() => setMobileActiveTab('chat')}
-                className={`flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-medium transition-colors outline-none cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-sm font-medium transition-colors outline-none cursor-pointer ${
                   mobileActiveTab === 'chat'
-                    ? 'bg-brand-primary text-white border border-border-strong shadow-xs'
+                    ? 'bg-brand-primary text-(--on-primary) border border-transparent shadow-xs'
                     : 'text-fg-secondary hover:text-fg-primary'
                 }`}
               >
                 <MessageSquare size={14} />
-                <span>Ask Assistant</span>
+                <span>Assistant</span>
               </button>
             </div>
           </div>
@@ -491,21 +489,13 @@ export default function ContractWorkspacePage() {
             {/* Left Column - Main Legal Workspace (Expands when chat is collapsed) */}
             <div 
               className={`
-                flex-1 flex flex-col h-full overflow-y-auto p-3.5 sm:p-5 lg:p-6 
-                border-b lg:border-b-0 min-w-0 transition-all duration-150
-                ${mobileActiveTab === 'analysis' ? 'flex' : 'hidden lg:flex'}
+                flex-1 min-w-0 h-full overflow-y-auto px-4 py-6 sm:px-6 xl:p-8
+                ${mobileActiveTab === 'analysis' ? 'block' : 'hidden lg:block'}
               `}
             >
-              <GuestNotice report />
-              <DocumentMetadata 
-                clauseCount={analysisResult.clauses?.length || 0}
-                riskScore={analysisResult.riskScore}
-                isLegalDocument={analysisResult.isLegalDocument !== false}
-                documentType={analysisResult.documentType}
-              />
-
-              <div className="flex-1 flex flex-col min-h-0 mt-1">
-                <ExecutiveSummary 
+              <div className="report mx-auto max-w-[740px]">
+                <ExecutiveSummary
+                  clauseCount={analysisResult.clauses?.length || 0}
                   summary={analysisResult.summary}
                   overallRisk={analysisResult.overallRisk}
                   riskScore={analysisResult.riskScore}
@@ -522,7 +512,7 @@ export default function ContractWorkspacePage() {
                     <div className="mb-5">
                       <div className="flex items-center justify-between mb-3">
                         <h3 className="text-fg-primary font-semibold text-xs sm:text-sm">
-                          Identified Risk Areas
+                          Identified risk areas
                         </h3>
                         <span className="text-xs text-fg-secondary">
                           {analysisResult.riskCards?.length || 0} flagged
@@ -549,11 +539,9 @@ export default function ContractWorkspacePage() {
                 }}
                 onDoubleClick={() => handleSetChatWidth(440)}
                 title="Drag to resize assistant • Double-click to reset"
-                className={`hidden lg:flex w-1.5 hover:w-2 hover:bg-brand-primary cursor-col-resize relative group transition-all duration-150 z-20 items-center justify-center shrink-0 border-l border-r border-border-default ${
-                  isDragging ? 'bg-brand-primary w-2' : 'bg-surface-inset hover:bg-brand-primary/50'
-                }`}
+                className={`hidden lg:flex w-1 cursor-col-resize group items-center justify-center shrink-0 hover:bg-brand-accent ${isDragging ? 'bg-brand-accent' : 'bg-surface-base'}`}
               >
-                <div className="w-0.5 h-6 rounded-full bg-fg-muted group-hover:bg-white transition-colors" />
+                <div className="w-0.5 h-7 rounded-full bg-fg-muted" />
               </div>
             )}
 
@@ -561,44 +549,17 @@ export default function ContractWorkspacePage() {
             <div 
               style={{ '--chat-width': `${chatWidth}px` } as React.CSSProperties}
               className={`
-                h-full w-full lg:w-[var(--chat-width)] min-w-0 shrink-0 flex-col overflow-hidden relative lg:transition-[width] duration-75
+                h-full w-full lg:w-[min(var(--chat-width),48%)] min-w-0 shrink-0 flex-col overflow-hidden relative lg:transition-[width] duration-75
                 ${isChatOpen ? 'lg:flex' : 'lg:hidden'}
                 ${mobileActiveTab === 'chat' ? 'flex' : 'hidden'}
               `}
             >
-              <ChatPanel 
-                contractId={contractId} 
-                documentName={documentName}
+              <ChatPanel
+                key={contractId}
+                contractId={contractId}
                 onClose={toggleChat} 
               />
             </div>
-
-            {/* Toggle Button when Chat is Collapsed on Desktop */}
-            {!isChatOpen && (
-              <button
-                type="button"
-                onClick={toggleChat}
-                title="Open Assistant"
-                className="hidden lg:flex items-center gap-2 absolute top-4 right-5 z-20 bg-surface-elevated border border-border-default hover:border-brand-accent text-fg-primary px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-colors cursor-pointer group"
-              >
-                <MessageSquare className="w-3.5 h-3.5 text-brand-accent" />
-                <span>Ask Assistant</span>
-                <span className="text-[10px] text-fg-muted font-sans ml-1">Ctrl+K</span>
-              </button>
-            )}
-
-            {/* Mobile Floating Action Button to quickly jump to Chat */}
-            {mobileActiveTab === 'analysis' && (
-              <button
-                type="button"
-                onClick={() => setMobileActiveTab('chat')}
-                aria-label="Open Contract Assistant"
-                className="lg:hidden fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white px-4 py-2.5 rounded-full shadow-lg font-medium text-xs tracking-wide transition-transform active:scale-95"
-              >
-                <MessageSquare size={15} />
-                <span>Ask AI</span>
-              </button>
-            )}
 
           </div>
         </div>

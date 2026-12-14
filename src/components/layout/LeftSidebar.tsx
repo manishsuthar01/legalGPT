@@ -7,7 +7,7 @@ import {
   FileText, 
   ChevronDown, 
   ChevronRight, 
-  Settings, 
+  House,
   X, 
   PanelLeftClose,
   Trash2,
@@ -129,14 +129,14 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             onClick={() => handleNavigate('/app/contracts/new', 'new')}
             title="New Contract"
             aria-label="New Contract"
-            className="w-10 h-10 flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-white rounded-lg shadow-sm transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center bg-brand-primary hover:bg-brand-primary-hover text-(--on-primary) rounded-lg shadow-sm transition-colors cursor-pointer"
           >
             <Plus size={18} aria-hidden="true" />
           </button>
         ) : (
           <button
             onClick={() => handleNavigate('/app/contracts/new', 'new')}
-            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-medium py-2 px-3 rounded-lg shadow-sm transition-all cursor-pointer text-xs"
+            className="w-full flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-(--on-primary) font-semibold py-2.5 px-3 rounded-lg shadow-sm transition-all cursor-pointer text-[13px]"
           >
             <Plus size={15} aria-hidden="true" />
             <span>New Contract</span>
@@ -153,7 +153,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search contracts..."
               aria-label="Search contracts"
-              className="w-full bg-surface-elevated border border-border-default focus:border-brand-accent text-fg-primary placeholder-fg-muted text-xs rounded-lg pl-8 pr-2.5 py-1.5 outline-none transition-colors"
+              className="w-full bg-surface-elevated border border-border-default focus:border-brand-accent text-fg-primary placeholder-fg-muted text-[13px] rounded-lg pl-8 pr-2.5 py-1.5 outline-none transition-colors"
             />
           </div>
         )}
@@ -164,7 +164,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             <div className="flex items-center justify-between px-2 py-1">
               <button
                 aria-expanded={analysisExpanded}
-                className="flex items-center gap-1.5 text-fg-secondary hover:text-fg-primary cursor-pointer text-xs font-semibold rounded transition-colors"
+                className="flex items-center gap-1.5 text-fg-secondary hover:text-fg-primary cursor-pointer text-[13px] font-semibold rounded transition-colors"
                 onClick={() => setAnalysisExpanded(!analysisExpanded)}
               >
                 {analysisExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
@@ -194,13 +194,13 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                 // Empty state
                 !isCollapsed && (
                   <div className="px-2 py-3 text-center">
-                    <p className="text-xs text-fg-muted">
+                    <p className="text-[13px] text-fg-muted">
                       {searchQuery ? 'No matching contracts.' : 'No contracts uploaded.'}
                     </p>
                     {!searchQuery && (
                       <button
                         onClick={() => handleNavigate('/app/contracts/new', 'new')}
-                        className="mt-1 text-xs text-brand-accent hover:underline cursor-pointer font-medium"
+                        className="mt-1 text-[13px] text-brand-accent hover:underline cursor-pointer font-medium"
                       >
                         Upload your first contract
                       </button>
@@ -219,10 +219,10 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                       onClick={() => handleNavigate(`/app/contracts/${doc.id}`, doc.id)}
                       title={doc.file_name}
                       className={`
-                        group relative w-full flex items-center gap-2 text-xs rounded-lg cursor-pointer transition-colors
+                        group relative w-full flex items-center gap-2 text-[13px] rounded-lg cursor-pointer transition-colors
                         ${isCollapsed ? 'justify-center p-2' : 'px-2.5 py-2'}
                         ${isActive 
-                          ? 'bg-surface-overlay text-fg-primary font-medium border border-border-default'
+                          ? 'bg-surface-overlay text-fg-primary font-medium border border-lilac-line'
                           : 'text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated border border-transparent'
                         }
                       `}
@@ -237,22 +237,22 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
                       {!isCollapsed && (
                         <div className="flex-1 min-w-0 flex flex-col">
-                          <span className="truncate text-xs text-fg-primary">
+                          <span className="truncate text-[13px] text-fg-primary mb-0.5">
                             {doc.file_name}
                           </span>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             {doc.status === 'processing' && (
-                              <span className="text-[10px] text-amber-800 flex items-center gap-1">
+                              <span className="text-[11px] text-amber-800 flex items-center gap-1">
                                 <Loader2 size={9} className="animate-spin" /> analyzing
                               </span>
                             )}
                             {doc.status === 'failed' && (
-                              <span className="text-[10px] text-rose-800">
+                              <span className="text-[11px] text-rose-800">
                                 failed
                               </span>
                             )}
                             {doc.status === 'completed' && doc.overall_risk && (
-                              <span className={`text-[10px] uppercase px-1.5 py-0.2 rounded font-medium ${
+                              <span className={`text-[11px] uppercase px-1.5 py-0.2 rounded font-medium ${
                                 doc.overall_risk === 'HIGH' ? 'bg-rose-500/15 text-rose-800' :
                                 doc.overall_risk === 'MEDIUM' ? 'bg-amber-500/15 text-amber-800' :
                                 'bg-emerald-500/15 text-emerald-800'
@@ -272,7 +272,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                           disabled={isDeleting}
                           title="Delete contract"
                           aria-label={`Delete ${doc.file_name}`}
-                          className="opacity-0 group-hover:opacity-100 p-1 hover:text-rose-800 text-fg-muted rounded transition-opacity outline-none"
+                          className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1 hover:text-rose-800 text-fg-muted rounded transition-opacity outline-none"
                         >
                           {isDeleting ? (
                             <Loader2 size={12} className="animate-spin" />
@@ -291,17 +291,17 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
       </nav>
 
       {/* Bottom Area: Settings & Back to Marketing */}
-      <div className={`border-t border-border-default bg-canvas ${isCollapsed ? 'p-2 flex flex-col items-center' : 'p-3'}`}>
+      <div className={`border-t border-border-default bg-surface-inset ${isCollapsed ? 'p-2 flex flex-col items-center' : 'p-3'}`}>
         <div className="flex flex-col gap-0.5 w-full">
           <button 
             onClick={() => handleNavigate('/')}
             title="Overview & Home"
             className={`
-              w-full flex items-center gap-2 text-xs text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated rounded-md cursor-pointer transition-colors
+              w-full flex items-center gap-2 text-[13px] text-fg-secondary hover:text-fg-primary hover:bg-surface-elevated rounded-md cursor-pointer transition-colors
               ${isCollapsed ? 'justify-center p-2' : 'px-2.5 py-1.5'}
             `}
           >
-            <Settings size={15} aria-hidden="true" />
+            <House size={15} aria-hidden="true" />
             {!isCollapsed && <span>Overview &amp; Home</span>}
           </button>
         </div>
