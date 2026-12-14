@@ -14,24 +14,27 @@ export function AuthOptions({ disabled }: { disabled: boolean }) {
   return (
     <div className="text-center text-xs space-y-3 mb-4 text-subtle">
       {error && (
-        <p className="text-rose-800" role="alert">
-          {error === "linked" ? "That Google account is already linked. Choose another account or sign in to your existing workspace."
-            : "Sign-in didn’t finish. Try again in the browser where you started."}
-        </p>
-      )}
-      {user?.isGuest && <p>Keep your guest contracts by linking a Google account you haven’t used with LegalGPT.</p>}
-      <GoogleButton disabled={disabled} />
-      <Link className="block text-iris font-medium hover:underline" href={workspacePath(params.get("redirectTo"))}>
-        {user?.isGuest ? "Return to guest workspace" : "Continue as guest"}
-      </Link>
-      {user?.isGuest && (
-        <div className="border-t border-rule pt-3 space-y-2">
-          <p>Switching to an existing account or using email opens a separate workspace. You’ll lose access to guest files.</p>
-          <GoogleButton switchAccount disabled={disabled} />
+        <div
+          role="alert"
+          className="rounded-md bg-rose-500/10 border border-rose-500/20 text-rose-800 px-3 py-2 text-xs space-y-1.5"
+        >
+          <p>
+            {error === "linked"
+              ? "This Google account is already registered."
+              : "Sign-in didn’t finish. Please try again."}
+          </p>
+          {error === "linked" && <GoogleButton switchAccount disabled={disabled} />}
         </div>
       )}
-      <div className="flex items-center gap-3">
-        <span className="h-px flex-1 bg-rule" /> or use email <span className="h-px flex-1 bg-rule" />
+      <GoogleButton disabled={disabled} />
+      <Link
+        className="block text-iris font-medium hover:underline"
+        href={workspacePath(params.get("redirectTo"))}
+      >
+        {user?.isGuest ? "Back to workspace" : "Continue as guest"}
+      </Link>
+      <div className="flex items-center gap-3 pt-1">
+        <span className="h-px flex-1 bg-rule" /> or <span className="h-px flex-1 bg-rule" />
       </div>
     </div>
   );

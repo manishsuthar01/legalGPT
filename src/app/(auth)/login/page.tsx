@@ -80,7 +80,7 @@ export default function LoginPage() {
         {/* Card */}
         <div className="auth-card select-text">
           {/* Header */}
-          <div className="text-center mb-6">
+          <div className="text-center mb-5">
             <h1 className="text-xl font-semibold text-[#171721] tracking-tight mb-1">
               Sign In to Legal Workspace
             </h1>
@@ -105,7 +105,7 @@ export default function LoginPage() {
             <AuthOptions disabled={loading} />
           </Suspense>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
             {/* Email field */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="login-email" className="text-[10px] font-bold uppercase tracking-wider text-[#534d5f]">
@@ -177,18 +177,18 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-        </div>
 
-        {/* Footer link */}
-        <p className="text-center text-xs text-[#625f70] mt-5">
-          Don&apos;t have an account?{' '}
-          <Link
-            href="/signup"
-            className="text-[#54437d] font-medium hover:underline transition-colors"
-          >
-            Create an account
-          </Link>
-        </p>
+          {/* Footer link */}
+          <p className="text-center text-xs text-[#625f70] mt-4">
+            Don&apos;t have an account?{' '}
+            <Link
+              href="/signup"
+              className="text-[#54437d] font-medium hover:underline transition-colors"
+            >
+              Create an account
+            </Link>
+          </p>
+        </div>
       </motion.div>
     </div>
   );
