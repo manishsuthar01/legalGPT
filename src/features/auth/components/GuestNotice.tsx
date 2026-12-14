@@ -10,20 +10,31 @@ export function GuestNotice({ report = false }: { report?: boolean }) {
   const path = usePathname();
   if (!user?.isGuest) return null;
 
+  const title = report
+    ? "Keep this report"
+    : guestUsed
+      ? "Free analysis used"
+      : "1 free analysis · 5 questions";
+
+  const subtitle = report || guestUsed
+    ? "Sign in with Google to save reports and analyze more."
+    : "Sign in to save your report across devices.";
+
   return (
-    <aside className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-md bg-lilac border border-lilac-line p-3 text-xs text-ink">
-      <div className="flex-1 min-w-44 space-y-1">
-        <p className="font-semibold">{report ? "Keep this report" : guestUsed ? "You’ve used your free analysis" : "1 free analysis · No sign-up needed"}</p>
-        <p className="leading-relaxed">
-          {report || guestUsed
-            ? "Link Google to keep your work across devices and analyze more contracts."
-            : "Ask up to 5 questions. Link Google to keep your report if you clear your cookies."}
-        </p>
-        <Link href={{ pathname: "/login", query: { redirectTo: path } }} className="inline-block text-iris underline">
-          Other sign-in options
+    <aside className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md bg-lilac border border-lilac-line px-3.5 py-2.5 text-xs text-ink">
+      <div className="min-w-0 space-y-0.5">
+        <p className="font-semibold leading-snug">{title}</p>
+        <p className="text-[11px] text-subtle leading-snug">{subtitle}</p>
+      </div>
+      <div className="flex items-center gap-2.5 shrink-0">
+        <GoogleButton compact />
+        <Link
+          href={{ pathname: "/login", query: { redirectTo: path } }}
+          className="text-[11px] text-iris hover:underline whitespace-nowrap"
+        >
+          Email
         </Link>
       </div>
-      <GoogleButton />
     </aside>
   );
 }

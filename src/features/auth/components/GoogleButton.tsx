@@ -6,50 +6,73 @@ import { createClient } from "@/lib/supabase/client";
 import { workspacePath, defaultWorkspace } from "../lib/redirect";
 import { useAuthStore } from "../store/useAuthstore";
 
-export function GoogleButton({ switchAccount = false, disabled = false }: {
+export function GoogleButton({ switchAccount = false, disabled = false, compact = false }: {
   switchAccount?: boolean;
   disabled?: boolean;
+  compact?: boolean;
 }) {
   const { user, ready } = useAuthStore();
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   async function continueWithGoogle() {
     setBusy(true);
-    setFailed(false);
+    setErrorMsg(null);
     try {
       const { auth } = createClient();
       const { data: { session }, error: sessionError } = await auth.getSession();
-      if (sessionError || (user?.isGuest && session?.user.id !== user.id)) {
-        throw new Error("Session changed");
-      }
+      if (sessionError) throw sessionError;
+
       const current = new URL(window.location.href);
       const callback = new URL("/auth/callback", current.origin);
       const next = current.searchParams.get("redirectTo") || current.pathname;
       callback.searchParams.set("next", switchAccount ? defaultWorkspace : workspacePath(next));
+
       const credentials = {
         provider: "google" as const,
         options: { redirectTo: callback.href },
       };
-      const { error } = session?.user.is_anonymous && !switchAccount
-        ? await auth.linkIdentity(credentials)
-        : await auth.signInWithOAuth(credentials);
+
+      const isGuestSession = Boolean(session?.user?.is_anonymous ?? user?.isGuest);
+      if (isGuestSession && !switchAccount && session?.user) {
+        const { data, error } = await auth.linkIdentity(credentials);
+        if (error) {
+          // If manual linking is disabled or identity already exists, fall back to standard OAuth sign-in
+          const msg = error.message?.toLowerCase() ?? "";
+          if (msg.includes("manual linking") || msg.includes("already")) {
+            const oauthRes = await auth.signInWithOAuth(credentials);
+            if (oauthRes.error) throw oauthRes.error;
+            if (oauthRes.data?.url) window.location.assign(oauthRes.data.url);
+            return;
+          }
+          throw error;
+        }
+        if (data?.url) window.location.assign(data.url);
+        return;
+      }
+
+      const { data, error } = await auth.signInWithOAuth(credentials);
       if (error) throw error;
-    } catch {
-      setFailed(true);
+      if (data?.url) window.location.assign(data.url);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Google sign-in couldn’t start.";
+      console.error("[GoogleButton] OAuth start failed:", err);
+      setErrorMsg(message);
       setBusy(false);
     }
   }
 
   return (
-    <div>
+    <div className={compact ? "shrink-0" : undefined}>
       <button
         type="button"
         disabled={!ready || busy || disabled}
         onClick={continueWithGoogle}
         className={switchAccount
           ? "text-xs font-medium text-iris underline cursor-pointer disabled:opacity-60"
-          : "w-full flex items-center justify-center gap-2 bg-white text-[#15151a] hover:bg-[#eeece6] border border-rule text-[13px] font-medium rounded-md px-4 py-2.5 cursor-pointer disabled:opacity-60"}
+          : compact
+            ? "inline-flex items-center justify-center gap-2 bg-white text-[#15151a] hover:bg-[#eeece6] border border-rule text-xs font-medium rounded-md px-3 py-1.5 cursor-pointer disabled:opacity-60 whitespace-nowrap"
+            : "w-full flex items-center justify-center gap-2 bg-white text-[#15151a] hover:bg-[#eeece6] border border-rule text-[13px] font-medium rounded-md px-4 py-2.5 cursor-pointer disabled:opacity-60"}
       >
         {busy ? (
           <Loader2 size={15} className="animate-spin" />
@@ -75,7 +98,7 @@ export function GoogleButton({ switchAccount = false, disabled = false }: {
         ) : null}
         {switchAccount ? "Sign in to existing account" : "Continue with Google"}
       </button>
-      {failed && <p role="alert" className="mt-2 text-xs text-rose-800">Google sign-in couldn’t start. Try again or use email.</p>}
+      {errorMsg && <p role="alert" className="mt-1.5 text-[11px] text-risk-high">{errorMsg}</p>}
     </div>
   );
 }
