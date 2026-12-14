@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, AlertTriangle, ShieldAlert, Copy, Check, Info, FileQuestion } from 'lucide-react';
-import { StatusBadge } from '../../../components/ui/StatusBadge';
+import { DocumentMetadata } from '@/features/contracts/components/DocumentMetadata';
 
 interface PositiveFinding {
   clauseTitle: string;
@@ -21,6 +21,7 @@ interface RiskScoreBreakdown {
 }
 
 interface ExecutiveSummaryProps {
+  clauseCount: number;
   summary: string;
   overallRisk: string;
   riskScore: number;
@@ -34,31 +35,20 @@ interface ExecutiveSummaryProps {
 
 const BreakdownBar = ({ label, value, max = 100 }: { label: string; value: number; max?: number }) => {
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
-  const getBarColor = () => {
-    if (pct >= 70) return 'bg-emerald-500';
-    if (pct >= 40) return 'bg-amber-500';
-    return 'bg-rose-500';
-  };
-
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-      <div className="flex items-center justify-between sm:w-[150px] shrink-0">
-        <span className="text-fg-secondary text-xs font-medium">{label}</span>
-        <span className="sm:hidden text-fg-primary text-xs font-sans font-medium">{value}/100</span>
+    <div className="grid grid-cols-[auto_minmax(48px,1fr)_24px] items-center gap-3 text-[13px]">
+      <span className="text-fg-secondary">{label}</span>
+      <div className="h-1.5 bg-border-default rounded-full overflow-hidden">
+        <div className="h-full rounded-full bg-brand-accent" style={{ width: `${pct}%` }} />
       </div>
-      <div className="flex-1 h-1.5 bg-border-default rounded-full overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all duration-300 ${getBarColor()}`}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <span className="hidden sm:inline-block text-fg-secondary text-xs font-sans w-[30px] text-right">{value}</span>
+      <span className="font-medium text-right">{value}</span>
     </div>
   );
 };
 
 export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ 
-  summary, 
+  clauseCount,
+  summary,
   overallRisk, 
   riskScore, 
   riskScoreBreakdown, 
@@ -76,38 +66,16 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
     setTimeout(() => setCopiedIdx(null), 2000);
   };
 
-  const getRiskSeverityLevel = (risk: string) => {
-    switch (risk?.toUpperCase()) {
-      case 'CRITICAL': return 'critical' as const;
-      case 'HIGH': return 'high' as const;
-      case 'MEDIUM': return 'medium' as const;
-      case 'LOW': return 'low' as const;
-      default: return 'neutral' as const;
-    }
-  };
-
   return (
-    <div className="space-y-4 sm:space-y-5 mb-6 select-text">
-      {/* Executive Summary Memorandum Card */}
-      <div className="bg-surface-base border border-border-default rounded-xl p-4 sm:p-6 shadow-sm">
-        <div className="flex items-center justify-between pb-3 border-b border-border-default mb-4">
-          <h3 className="text-fg-primary font-semibold text-sm sm:text-base">
-            Executive Summary
-          </h3>
-          {isLegalDocument ? (
-            <StatusBadge 
-              level={getRiskSeverityLevel(overallRisk)} 
-              label={`${overallRisk} Risk`} 
-              size="sm" 
-            />
-          ) : (
-            <StatusBadge 
-              level="neutral" 
-              label={documentType || "Non-Legal Document"} 
-              size="sm" 
-            />
-          )}
-        </div>
+    <div className="space-y-7 mb-7 select-text">
+      <section>
+        <DocumentMetadata
+          clauseCount={clauseCount}
+          overallRisk={overallRisk}
+          isLegalDocument={isLegalDocument}
+          documentType={documentType}
+        />
+        <h2 className="report-title mb-4">Executive summary</h2>
 
         {/* Non-Legal Document Notification Callout */}
         {!isLegalDocument ? (
@@ -120,7 +88,7 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
                     Non-Legal Document Detected
                   </h4>
                   {documentType && (
-                    <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 border border-amber-500/30">
+                    <span className="text-[11px] font-sans font-medium px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 border border-amber-500/30">
                       {documentType}
                     </span>
                   )}
@@ -136,39 +104,39 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 bg-surface-elevated border border-border-default rounded-xl p-3.5 sm:p-4 text-xs text-fg-secondary leading-relaxed">
+            <div className="flex items-start gap-2.5 bg-surface-base border border-border-default rounded-xl p-4 text-xs text-fg-secondary leading-relaxed">
               <Info className="w-4 h-4 text-brand-accent shrink-0 mt-0.5" />
               <div>
-                <span className="font-medium text-fg-primary">Looking to audit an agreement?</span> Upload an enforceable contract (e.g., Non-Disclosure Agreement, Master Services Agreement, Commercial Lease, or Terms of Service) to evaluate liability exposure and redlines. You can also chat with the <span className="text-brand-accent font-medium">Contract Assistant</span> on the right to examine or summarize the text of this document.
+                <span className="font-medium text-fg-primary">Looking to audit an agreement?</span> Upload an enforceable contract (e.g., Non-Disclosure Agreement, Master Services Agreement, Commercial Lease, or Terms of Service) to evaluate liability exposure and redlines. You can also chat with the <span className="text-brand-accent font-medium">Contract Assistant</span> to examine or summarize the text of this document.
               </div>
             </div>
           </div>
         ) : (
           <>
-            <p className="text-fg-secondary text-xs sm:text-sm leading-relaxed mb-5">
+            <p className="summary-copy text-fg-secondary mb-6">
               {summary}
             </p>
 
             {/* Risk Score and Breakdown Section */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 bg-surface-elevated border border-border-default rounded-xl p-3.5 sm:p-4">
+            <div className="grid gap-4 @min-[540px]:grid-cols-[2fr_3fr] bg-surface-base border border-border-default rounded-xl p-4 @min-[540px]:p-5">
               <div className="flex flex-col justify-between">
                 <span className="text-fg-secondary text-xs font-medium mb-1">
-                  Overall Risk Assessment
+                  Risk score
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-fg-primary text-2xl font-bold font-sans">{riskScore}</span>
+                  <span className="text-fg-primary text-3xl font-semibold font-sans">{riskScore}</span>
                   <span className="text-fg-muted text-xs font-sans">/ 100</span>
                 </div>
                 <p className="text-xs text-fg-secondary mt-1">
                   {riskScore >= 70 ? 'Requires legal redlines before signing.' :
-                   riskScore >= 40 ? 'Contains terms requiring review.' :
+                   riskScore >= 40 ? 'Review recommended.' :
                    'Terms align with standard market terms.'}
                 </p>
               </div>
 
               {/* Breakdown Bars */}
               {riskScoreBreakdown && (
-                <div className="flex flex-col justify-center space-y-2.5 border-t md:border-t-0 md:border-l border-border-default pt-3 md:pt-0 md:pl-4">
+                <div className="flex flex-col justify-center space-y-2.5 border-t @min-[540px]:border-t-0 @min-[540px]:border-l border-border-default pt-3 @min-[540px]:pt-0 @min-[540px]:pl-5">
                   <BreakdownBar label="Drafting Quality" value={riskScoreBreakdown.contractQuality} />
                   <BreakdownBar label="Clause Exposure" value={riskScoreBreakdown.clauseRisk} />
                   <BreakdownBar label="Compliance" value={riskScoreBreakdown.jurisdictionCompliance} />
@@ -177,17 +145,17 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
             </div>
           </>
         )}
-      </div>
+      </section>
 
       {/* Missing Clauses Section */}
       {isLegalDocument && missingClauses && missingClauses.length > 0 && (
-        <div className="bg-surface-base border border-border-default rounded-xl p-4 sm:p-6 shadow-sm">
-          <div className="flex items-center gap-2 pb-3 border-b border-border-default mb-4">
+        <div className="border-t border-border-default pt-6">
+          <div className="flex items-center gap-2 mb-4">
             <ShieldAlert size={16} className="text-amber-800" />
             <h3 className="text-fg-primary font-semibold text-sm sm:text-base">
-              Missing Protective Clauses
+              Missing protective clauses
             </h3>
-            <span className="ml-auto text-[10px] font-sans text-amber-800 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full font-medium">
+            <span className="ml-auto shrink-0 text-[11px] font-sans text-amber-800 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full font-medium">
               {missingClauses.length} omitted
             </span>
           </div>
@@ -196,7 +164,7 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
             {missingClauses.map((clause, idx) => (
               <div 
                 key={idx} 
-                className="bg-surface-elevated border border-border-default rounded-xl p-3.5 sm:p-4"
+                className="bg-surface-base border border-border-default rounded-xl p-4"
               >
                 <div className="flex items-start gap-2.5 mb-2">
                   <AlertTriangle size={15} className="text-amber-800 shrink-0 mt-0.5" />
@@ -205,7 +173,7 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
                       <h4 className="text-fg-primary text-xs sm:text-sm font-medium">
                         {clause.title}
                       </h4>
-                      <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
+                      <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${
                         clause.severity === 'critical' ? 'text-red-800 bg-red-500/15 border-red-500/30' :
                         clause.severity === 'high' ? 'text-rose-800 bg-rose-500/15 border-rose-500/30' :
                         'text-amber-800 bg-amber-500/15 border-amber-500/30'
@@ -223,7 +191,7 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
                 {clause.suggestedLanguage && (
                   <div className="mt-3 bg-canvas border border-border-default rounded-lg p-3">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-medium uppercase tracking-wider text-fg-secondary">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-fg-secondary">
                         Recommended Clause to Add
                       </span>
                       <button
@@ -257,13 +225,13 @@ export const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({
 
       {/* Positive Findings Section */}
       {isLegalDocument && positiveFindings && positiveFindings.length > 0 && (
-        <div className="bg-surface-base border border-border-default rounded-xl p-4 sm:p-6 shadow-sm">
-          <div className="flex items-center gap-2 pb-3 border-b border-border-default mb-4">
+        <div className="border-t border-border-default pt-6">
+          <div className="flex items-center gap-2 mb-4">
             <CheckCircle2 size={16} className="text-emerald-800" />
             <h3 className="text-fg-primary font-semibold text-sm sm:text-base">
-              Standard Protective Terms
+              Standard protective terms
             </h3>
-            <span className="ml-auto text-[10px] font-sans text-emerald-800 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
+            <span className="ml-auto shrink-0 text-[11px] font-sans text-emerald-800 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
               {positiveFindings.length} terms
             </span>
           </div>

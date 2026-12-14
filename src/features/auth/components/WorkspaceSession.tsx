@@ -45,7 +45,7 @@ export function WorkspaceSession({ children }: { children: React.ReactNode }) {
   if (user) return <Fragment key={user.id}>{children}</Fragment>;
 
   return (
-    <main className="min-h-dvh flex items-center justify-center bg-canvas px-6 text-sm text-ink">
+    <main className="min-h-dvh flex items-center justify-center bg-canvas px-6 text-sm text-fg-primary">
       {failed ? (
         <div className="max-w-sm space-y-4 text-center">
           <p role="alert">Guest access is unavailable right now. Try again or sign in to continue.</p>

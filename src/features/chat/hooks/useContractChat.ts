@@ -1,23 +1,17 @@
 import { useParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ChatMessageItem } from "../components/ChatMessage";
 
 export default function useContractChat(contractIdProp?: string) {
     const [sessionId, setSessionId] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [guestLimit, setGuestLimit] = useState(false);
     const [error, SetError] = useState("");
     const params = useParams<{ contractId: string }>();
     const routeContractId = params?.contractId as string;
     const contractId = contractIdProp || (routeContractId && routeContractId !== "new" && routeContractId !== "default-contract" ? routeContractId : "");
 
     const [messages, setMessages] = useState<ChatMessageItem[]>([]);
-
-    // Reset messages and session whenever contractId changes
-    useEffect(() => {
-        setMessages([]);
-        setSessionId(null);
-        SetError("");
-    }, [contractId]);
 
     const sendMessage = async ({ message }: { message: string }) => {
         try {
@@ -33,6 +27,7 @@ export default function useContractChat(contractIdProp?: string) {
             const userMessage: ChatMessageItem = {
                 id: crypto.randomUUID(),
                 role: 'user',
+                created_at: new Date().toISOString(),
                 content: message,
             };
             setMessages(prev => [...prev, userMessage]);
@@ -47,6 +42,10 @@ export default function useContractChat(contractIdProp?: string) {
 
             if (!res.ok) {
                 const errData = await res.json().catch(() => ({}));
+                if (res.status === 429 && errData.code === 'guest_question_limit') {
+                    setGuestLimit(true);
+                    return;
+                }
                 throw new Error(errData.error || "Failed to get response from assistant");
             }
 
@@ -77,6 +76,7 @@ export default function useContractChat(contractIdProp?: string) {
 
     return {
         sendMessage,
+        guestLimit,
         error,
         loading,
         messages,

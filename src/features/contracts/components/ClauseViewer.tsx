@@ -116,7 +116,7 @@ export const ClauseViewer: React.FC<ClauseViewerProps> = ({ advisorFeedback, rev
                   §{review.clauseId}
                 </span>
 
-                <span className="text-fg-primary text-xs sm:text-sm font-medium flex-1 truncate">
+                <span className="text-fg-primary text-xs sm:text-sm font-medium flex-1 min-w-0">
                   {advice?.clauseTitle || review.researchTopic || `Clause ${review.clauseId}`}
                 </span>
 
@@ -157,7 +157,7 @@ export const ClauseViewer: React.FC<ClauseViewerProps> = ({ advisorFeedback, rev
 
                   {/* Redline Substitute Language */}
                   {advice?.replacementLanguage && (
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3.5">
+                    <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3.5">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-xs font-semibold text-emerald-800">
                           Suggested Redline
@@ -166,7 +166,7 @@ export const ClauseViewer: React.FC<ClauseViewerProps> = ({ advisorFeedback, rev
                         <button
                           type="button"
                           onClick={() => handleCopy(advice.replacementLanguage || '', review.clauseId)}
-                          className="flex items-center gap-1 text-xs text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-200 px-2.5 py-1 rounded transition-colors cursor-pointer"
+                          className="flex items-center gap-1 text-xs text-emerald-800 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 rounded transition-colors cursor-pointer"
                           title="Copy replacement language"
                         >
                           {copiedId === review.clauseId ? (
@@ -183,7 +183,7 @@ export const ClauseViewer: React.FC<ClauseViewerProps> = ({ advisorFeedback, rev
                         </button>
                       </div>
 
-                      <div className="bg-sheet border border-emerald-200 rounded p-2.5 text-xs font-sans text-emerald-800 leading-relaxed whitespace-pre-wrap select-all">
+                      <div className="bg-sheet border border-emerald-500/30 rounded p-2.5 text-xs font-sans text-emerald-800 leading-relaxed whitespace-pre-wrap select-all">
                         {advice.replacementLanguage}
                       </div>
                     </div>

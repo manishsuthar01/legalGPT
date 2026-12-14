@@ -112,7 +112,7 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             disabled={isuploading}
-            className="w-full h-10 bg-paper border border-rule text-ink text-xs font-medium rounded-[6px] px-3 focus:border-iris transition-colors outline-none cursor-pointer"
+            className="w-full h-10 bg-paper border border-rule text-ink text-sm font-medium rounded-[6px] px-3 focus:border-iris transition-colors outline-none cursor-pointer"
           >
             <option value="US">United States (Federal &amp; Delaware Law)</option>
             <option value="UK">United Kingdom (England &amp; Wales)</option>
@@ -158,7 +158,7 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUpload }) => {
             )}
           </p>
 
-          <span className="inline-flex items-center gap-2 bg-ink group-hover:bg-iris-deep text-white text-xs font-medium px-4 py-2 rounded-[6px] transition-colors pointer-events-none">
+          <span className="inline-flex items-center gap-2 bg-brand-primary group-hover:bg-brand-primary-hover text-(--on-primary) text-sm font-medium px-4 py-2 rounded-[6px] transition-colors pointer-events-none">
             <FileText size={13} aria-hidden="true" />
             <span>{isuploading ? 'Processing...' : 'Select File'}</span>
           </span>

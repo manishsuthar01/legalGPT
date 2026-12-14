@@ -1,0 +1,25 @@
+.response {
+  color: var(--color-fg-secondary);
+  font-size: .9375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.response > * + * { margin-top: .8em; }
+.response :is(h4, h5, h6, strong, th) { color: var(--color-fg-primary); font-weight: 650; }
+.response :is(h4, h5, h6) { font-size: 1rem; line-height: 1.4; }
+.response :is(h4, h5, h6):not(:first-child) { margin-top: 1.4em; }
+.response :is(h4, h5, h6) + * { margin-top: .4em; }
+.response :is(ol, ul) { padding-left: 1.45em; }
+.response ol { list-style-type: decimal; }
+.response ul { list-style-type: disc; }
+.response li + li, .response li > * + * { margin-top: .45em; }
+.response li::marker { color: var(--color-brand-accent); font-weight: 600; }
+.response a { color: var(--color-brand-accent); text-decoration: underline; text-underline-offset: 3px; }
+.response blockquote { border-left: 3px solid var(--color-brand-accent); padding-left: 1em; }
+.response :is(th, td) { padding: .5rem .75rem; vertical-align: top; }
+.response :is(th, code) { background: var(--color-surface-elevated); }
+.response td { border-top: 1px solid var(--color-border-default); }
+.response hr { border-color: var(--color-border-default); }
+.response code { font-size: .88em; border-radius: 4px; padding: .15em .3em; }
+.response pre { overflow-x: auto; }
