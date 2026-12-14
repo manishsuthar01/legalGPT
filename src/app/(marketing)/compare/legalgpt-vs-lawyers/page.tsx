@@ -15,7 +15,6 @@ import {
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema, getFaqSchema } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "LegalGPT vs Traditional Law Firms — Cost, Speed & Review Accuracy",
@@ -253,8 +252,6 @@ export default function LegalGptVsLawyersPage() {
               ))}
             </div>
           </section>
-
-          <LegalInfoDisclaimer />
         </div>
       </div>
     </>

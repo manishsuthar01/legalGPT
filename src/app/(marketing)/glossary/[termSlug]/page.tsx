@@ -13,7 +13,6 @@ import { getContractBySlug } from "@/data/seo/contracts";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 interface PageProps {
   params: Promise<{ termSlug: string }>;
@@ -182,8 +181,6 @@ export default async function GlossaryDetailPage({ params }: PageProps) {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12 max-w-3xl" />
         </div>
       </div>
     </>
