@@ -29,7 +29,7 @@ export const ChatInput = ({ onSubmit, isLoading }: ChatInputProps) => {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask a question about this contract... (Enter to send)"
+          placeholder="Ask about this contract…"
           aria-label="Contract question input"
           className="w-full bg-transparent text-xs sm:text-[13px] text-fg-primary placeholder-fg-muted p-2.5 sm:p-3 pr-11 resize-none focus:outline-none min-h-[44px] max-h-[120px] leading-relaxed"
           rows={1}
@@ -44,8 +44,8 @@ export const ChatInput = ({ onSubmit, isLoading }: ChatInputProps) => {
           <SendHorizontal size={14} aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-1.5 px-1 text-[10px] text-fg-muted text-center leading-tight">
-        LegalGPT uses third-party AI APIs for clause analysis and can make mistakes. Not legal advice.
+      <p className="mt-1.5 text-[11px] text-fg-muted text-center leading-tight">
+        AI guidance · Check key terms against your contract.
       </p>
     </div>
   );
