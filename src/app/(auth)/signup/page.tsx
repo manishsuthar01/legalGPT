@@ -148,7 +148,7 @@ export default function SignupPage() {
         {/* Card */}
         <div className="auth-card select-text">
           {/* Header */}
-          <div className="text-center mb-6">
+          <div className="text-center mb-5">
             <h1 className="text-xl font-semibold text-[#171721] tracking-tight mb-1">
               Create Workspace Account
             </h1>
@@ -173,7 +173,7 @@ export default function SignupPage() {
             <AuthOptions disabled={loading} />
           </Suspense>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
             {/* Email field */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="signup-email" className="text-[10px] font-bold uppercase tracking-wider text-[#534d5f]">
@@ -292,18 +292,18 @@ export default function SignupPage() {
               )}
             </button>
           </form>
-        </div>
 
-        {/* Footer link */}
-        <p className="text-center text-xs text-[#625f70] mt-5">
-          Already have an account?{' '}
-          <Link
-            href="/login"
-            className="text-[#54437d] font-medium hover:underline transition-colors"
-          >
-            Sign in
-          </Link>
-        </p>
+          {/* Footer link */}
+          <p className="text-center text-xs text-[#625f70] mt-4">
+            Already have an account?{' '}
+            <Link
+              href="/login"
+              className="text-[#54437d] font-medium hover:underline transition-colors"
+            >
+              Sign in
+            </Link>
+          </p>
+        </div>
       </motion.div>
     </div>
   );
