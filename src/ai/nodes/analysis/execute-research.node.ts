@@ -20,72 +20,46 @@ export const executeResearchNode = async (state: AnalysisState): Promise<Partial
         const activePlans = researchPlans.filter(plan => plan.requiresResearch && plan.searchQuery);
         console.log(`[executeResearchNode] ${activePlans.length} PLANS REQUIRE ACTIVE RESEARCH`);
 
-        // Cache to avoid duplicate searches for identical queries
-        const searchCache = new Map<string, TavilySource[]>();
-        
-        // Setup concurrency limit of 3
+        // Share in-flight searches too. Duplicate clauses shouldn't occupy a worker.
+        const searchCache = new Map<string, Promise<TavilySource[]>>();
         const limit = pLimit(3);
-
-        const executeSearch = async (plan: typeof activePlans[0]) => {
-            const query = plan.searchQuery;
-
-            if (searchCache.has(query)) {
-                console.log(`[executeResearchNode] Cache hit for query: "${query}"`);
-                return {
-                    clauseId: plan.clauseId,
-                    topic: plan.topic,
-                    searchQuery: query,
-                    sources: searchCache.get(query)!
-                };
-            }
-
-            console.log(`[executeResearchNode] Executing search for query: "${query}"`);
+        const search = async (query: string): Promise<TavilySource[]> => {
             try {
-                // Perform the search
                 const resultStr = await TavilySearchService.search(query, 2);
-                let results: any = resultStr;
+                let results: unknown = resultStr;
                 
                 // Parse if returned as string (depending on Tavily library version/wrapper)
                 if (typeof resultStr === "string") {
                     try {
                         results = JSON.parse(resultStr);
-                    } catch (e) {
+                    } catch {
                         console.warn(`[executeResearchNode] Failed to parse Tavily string output as JSON. Treating as raw content.`);
                         results = [{ url: "N/A", title: "Raw Search Result", content: resultStr }];
                     }
                 }
 
-                // Ensure it's an array for normalize
-                const resultsArray = Array.isArray(results) ? results : (results.results || [results]);
-
-                // Normalize results (ignoring favicon, images, score, etc.)
-                const normalizedSources: TavilySource[] = resultsArray.map((r: any) => ({
-                    title: r.title || "No Title",
-                    url: r.url || "No URL",
-                    content: r.content || r.snippet || JSON.stringify(r)
+                const rows = Array.isArray(results) ? results
+                    : results && typeof results === "object" && "results" in results && Array.isArray(results.results)
+                    ? results.results : [results];
+                return rows.map(row => ({
+                    title: row.title || "No Title",
+                    url: row.url || "No URL",
+                    content: row.content || row.snippet || JSON.stringify(row)
                 }));
-
-                searchCache.set(query, normalizedSources);
-
-                return {
-                    clauseId: plan.clauseId,
-                    topic: plan.topic,
-                    searchQuery: query,
-                    sources: normalizedSources
-                };
-            } catch (error) {
-                console.error(`[executeResearchNode] Error searching query "${query}":`, error);
-                return {
-                    clauseId: plan.clauseId,
-                    topic: plan.topic,
-                    searchQuery: query,
-                    sources: []
-                };
+            } catch {
+                console.warn("[executeResearchNode] Search failed");
+                return [];
             }
         };
 
-        // Execute all active plans with concurrency limits
-        const searchPromises = activePlans.map(plan => limit(() => executeSearch(plan)));
+        const searchPromises = activePlans.map(async ({ clauseId, topic, searchQuery }) => {
+            let sources = searchCache.get(searchQuery);
+            if (!sources) {
+                sources = limit(() => search(searchQuery));
+                searchCache.set(searchQuery, sources);
+            }
+            return { clauseId, topic, searchQuery, sources: await sources };
+        });
         const activeResults = await Promise.all(searchPromises);
         
         researchResults.push(...activeResults);
