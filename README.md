@@ -53,14 +53,16 @@ LegalGPT is an AI-powered contract analysis and legal advisory platform. It auto
    Create a `.env.local` file in the root directory:
    ```env
    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+   SUPABASE_SECRET_KEY=your_server_only_supabase_secret_key
    GEMINI_API_KEY=your_gemini_api_key
    GROQ_API_KEY=your_groq_api_key
    TAVILY_API_KEY=your_tavily_api_key
    ```
 
-4. **Run Development Server**
+4. Follow the [guest access and Google sign-in setup](docs/guest-access.md) to apply the database migration and configure Supabase Auth.
+
+5. **Run Development Server**
    ```bash
    npm run dev
    ```
