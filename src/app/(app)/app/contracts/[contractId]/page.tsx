@@ -292,18 +292,7 @@ export default function ContractWorkspacePage() {
 
   useEffect(() => {
     const rawId = params?.contractId;
-    if (!rawId || rawId === 'new' || rawId === 'default-contract') {
-      if (isAnalysing || contractId) {
-        return;
-      }
-      setContractId('');
-      setDocumentName('Upload a Contract');
-      setLoadError(null);
-      resetAnalysis();
-      return;
-    }
-
-    if (isAnalysing && contractId === rawId) {
+    if (!rawId || rawId === 'new' || rawId === 'default-contract' || isAnalysing) {
       return;
     }
 
@@ -311,8 +300,10 @@ export default function ContractWorkspacePage() {
       return;
     }
 
-    loadContract(rawId);
-  }, [params?.contractId, isAnalysing, contractId, analysisResult, loadContract, resetAnalysis]);
+    // Skip stale route loads if the user navigates again before the next frame.
+    const frame = requestAnimationFrame(() => void loadContract(rawId));
+    return () => cancelAnimationFrame(frame);
+  }, [params?.contractId, isAnalysing, contractId, analysisResult, loadContract]);
 
   // Resizable and toggleable chat layout state
   const [isChatOpen, setIsChatOpen] = useState<boolean>(true);
@@ -407,12 +398,13 @@ export default function ContractWorkspacePage() {
       setDocumentName(fileName);
     }
 
-    if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', `/app/contracts/${targetId}`);
+    const completed = await startAnalysis(path, country, targetId, fileName);
+    if (completed) {
+      router.replace(`/app/contracts/${targetId}`, { scroll: false });
+    } else {
+      setContractId('');
+      if (params?.contractId !== 'new') router.replace('/app/contracts/new');
     }
-
-    await startAnalysis(path, country, targetId, fileName);
-    router.replace(`/app/contracts/${targetId}`, { scroll: false });
   };
 
   const uiState: UIState = analysisResult
@@ -436,7 +428,7 @@ export default function ContractWorkspacePage() {
         <div className="h-full w-full flex flex-col relative overflow-y-auto p-4 sm:p-6 bg-canvas">
           <UploadDropzone onUpload={handleUpload} />
           {(error || loadError) && (
-            <div className="absolute bottom-6 sm:bottom-10 bg-rose-50 border border-rose-500/30 text-rose-800 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center">
+            <div role="alert" className="mx-auto mt-4 bg-rose-50 border border-rose-500/30 text-rose-800 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-sm text-center">
               {error || loadError}
             </div>
           )}

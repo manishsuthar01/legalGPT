@@ -1,3 +1,4 @@
+import { reserveGuestAnalysis, releaseGuestAnalysis } from "@/server/services/guest-usage";
 import { NextRequest, NextResponse } from "next/server";
 import { analyzeContractBodySchema } from "@/lib/validations/contract";
 import { AnalysisProgressChunk, AnalysisService } from "@/server/services/analysis.service";
@@ -29,7 +30,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Route
         const { filePath, country, fileName } = body;
 
         // Security: Ensure the file path belongs strictly to the authenticated user
-        if (!filePath || typeof filePath !== "string" || !filePath.startsWith(`${user.id}/`)) {
+        if (!filePath || typeof filePath !== "string" || !filePath.startsWith(`${user.id}/`) ||
+            !/^[a-zA-Z0-9_-]+\.(pdf|docx|txt)$/i.test(filePath.slice(user.id.length + 1))) {
             return NextResponse.json(
                 { success: false, error: "Access denied to specified file path" },
                 { status: 403 }
@@ -51,8 +53,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Route
             );
         }
 
-        // Initialize or update the contract record in Supabase database
-        await ContractService.createContractRecord({
+        if (user.is_anonymous && !(await reserveGuestAnalysis(user.id, contractId))) {
+            return NextResponse.json({
+                error: "Your guest analysis is already in use. Link Google to analyze more contracts.",
+            }, { status: 429 });
+        }
+
+        const created = await ContractService.createContractRecord({
             id: contractId,
             userId: user.id,
             fileName: fileName || filePath.split('/').pop() || "Contract Document",
@@ -61,13 +68,20 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Route
             status: "processing",
         });
 
+        if (!created.success) {
+            if (user.is_anonymous) await releaseGuestAnalysis(user.id, contractId);
+            return NextResponse.json({ error: "Could not start this analysis. Try again." }, { status: 409 });
+        }
+
+        let disconnected = false;
         const streamResponse = new ReadableStream<Uint8Array>({
+            cancel() { disconnected = true; },
             async start(controller) {
                 const encoder = new TextEncoder();
 
                 const handleStream = (chunk: AnalysisProgressChunk) => {
                     const data = JSON.stringify(chunk);
-                    controller.enqueue(encoder.encode(`data: ${data}\n\n`));
+                    if (!disconnected) controller.enqueue(encoder.encode(`data: ${data}\n\n`));
                 };
 
                 // Immediately emit initial progress event to establish live stream feedback
@@ -87,7 +101,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Route
                     );
 
                     // Persist analysis report and update contract status in database
-                    await ContractService.updateContractAnalysis({
+                    const saved = await ContractService.updateContractAnalysis({
                         contractId,
                         status: "completed",
                         riskScore: result.data.riskScore,
@@ -95,16 +109,20 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Route
                         analysisResult: result.data,
                     });
 
-                    // Send the final summary, contractId, and risks back to the frontend
-                    const finalPayload = JSON.stringify({ status: "DONE", contractId, data: result.data });
-                    controller.enqueue(encoder.encode(`data: ${finalPayload}\n\n`));
-                    controller.close();
-                } catch (error: unknown) {
+                    if (!saved.success) throw new Error("Failed to save report");
+                    if (!disconnected) {
+                        const payload = JSON.stringify({ status: "DONE", contractId, data: result.data });
+                        controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
+                    }
+                } catch {
                     await ContractService.updateContractStatus(contractId, "failed");
-                    const errorMessage = error instanceof Error ? error.message : String(error);
-                    const errorPayload = JSON.stringify({ status: "error", message: errorMessage });
-                    controller.enqueue(encoder.encode(`data: ${errorPayload}\n\n`));
-                    controller.close();
+                    if (user.is_anonymous) await releaseGuestAnalysis(user.id, contractId);
+                    if (!disconnected) {
+                        const payload = JSON.stringify({ status: "error", message: "Analysis failed. Check the file and try again." });
+                        controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
+                    }
+                } finally {
+                    if (!disconnected) controller.close();
                 }
             }
         });
@@ -112,7 +130,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<Route
         return new NextResponse(streamResponse, {
             headers: {
                 "Content-Type": "text/event-stream",
-                "Cache-Control": "no-cache",
+                "Cache-Control": "private, no-store",
                 "Connection": "keep-alive",
             },
         });
