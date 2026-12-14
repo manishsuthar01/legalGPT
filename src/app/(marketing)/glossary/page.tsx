@@ -5,7 +5,6 @@ import { glossaryData } from "@/data/seo/glossary";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { GlossarySearchFilter } from "./GlossarySearchFilter";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "Legal Tech & Contract Glossary — Plain-English Definitions",
@@ -70,8 +69,6 @@ export default function GlossaryHubPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>

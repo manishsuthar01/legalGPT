@@ -4,7 +4,6 @@ import { FileText, ArrowRight, ShieldAlert, Sparkles } from "lucide-react";
 import { contractsData } from "@/data/seo/contracts";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "Contract Risk Guides & Negotiation Intelligence — LegalGPT",
@@ -113,8 +112,6 @@ export default function ContractsHubPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>

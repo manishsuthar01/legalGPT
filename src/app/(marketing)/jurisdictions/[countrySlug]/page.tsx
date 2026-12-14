@@ -26,7 +26,6 @@ import {
   Breadcrumbs,
   RelatedContractsSection,
 } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 interface PageProps {
   params: Promise<{ countrySlug: string }>;
@@ -323,7 +322,7 @@ export default async function JurisdictionDetailPage({ params }: PageProps) {
                 Review Your {jurisdiction.name} Contract in Seconds
               </h3>
               <p className="text-body text-sm leading-relaxed">
-                LegalGPT uses third-party AI APIs to help highlight potential issues referencing {jurisdiction.name} legal concepts and draft illustrative counter-clauses for general preparation. AI can make mistakes—always verify against official government legislative sites and consult a licensed attorney.
+                See which clauses may need attention under the laws of {jurisdiction.name} and compare possible revisions.
               </p>
             </div>
 
@@ -335,8 +334,6 @@ export default async function JurisdictionDetailPage({ params }: PageProps) {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>

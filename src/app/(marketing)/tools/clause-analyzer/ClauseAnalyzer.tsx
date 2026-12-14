@@ -14,7 +14,6 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 import { JsonLd, getBreadcrumbSchema, getFaqSchema } from "@/lib/seo/json-ld";
 import { clausesData } from "@/data/seo/clauses";
 
@@ -56,17 +55,17 @@ export default function ClauseAnalyzerPage() {
     {
       question: "How does the Clause Redline Analyzer detect risk?",
       answer:
-"This preview scanner checks pasted text against illustrative keyword patterns to help spot common risks like uncapped liabilities or unilateral clauses. It is not a comprehensive legal audit and can miss context.",
+"It looks for phrases that may indicate uncapped liability or one-sided obligations. The surrounding terms can change how a clause works.",
     },
     {
       question: "Can I use the safer alternative language directly in my contract?",
       answer:
-"No wording should be used blindly. Sample alternative phrasing is provided strictly for general educational understanding and discussion preparation. Always verify against official laws and have a licensed attorney review before signing.",
+"Use the example as a starting point. Compare its definitions, deadlines and obligations with the rest of your agreement before adapting it.",
     },
     {
       question: "How does LegalGPT handle privacy and AI processing?",
       answer:
-"This quick preview performs basic pattern matching in-browser, while full document uploads in the LegalGPT workspace store your files in your account and send text to third-party AI APIs (Google Gemini, Groq, and Tavily) for clause analysis.",
+"The analyzer checks pasted text in your browser. If you upload a file for a full review, LegalGPT saves it in your workspace and uses external AI services for analysis.",
     },
   ];
 
@@ -142,7 +141,7 @@ export default function ClauseAnalyzerPage() {
               Instant Clause Redline Scanner
             </h1>
             <p className="text-body text-base sm:text-lg leading-relaxed">
-              Paste a single contract clause below for an illustrative keyword risk check and sample replacement language for educational review.
+              Paste a clause to spot key phrases and compare alternative wording.
             </p>
           </div>
 
@@ -185,7 +184,7 @@ export default function ClauseAnalyzerPage() {
                 <div className="mt-4 flex items-center justify-between text-xs text-body">
                   <span className="flex items-center gap-1.5 text-[11px] text-body">
                     <ShieldCheck className="w-4 h-4 text-iris" />
-                    Educational preview • Full workspace uses third-party AI APIs
+                    This check runs in your browser.
                   </span>
                   <button
                     onClick={() => setClauseText("")}
@@ -321,8 +320,6 @@ export default function ClauseAnalyzerPage() {
               ))}
             </div>
           </section>
-
-          <LegalInfoDisclaimer />
         </div>
       </div>
     </>

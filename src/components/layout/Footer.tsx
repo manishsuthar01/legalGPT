@@ -17,7 +17,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-body text-xs sm:text-sm leading-relaxed">
-              AI-assisted contract review &amp; educational legal resource. Uses third-party AI APIs for clause analysis—informational only and not legal advice.
+              AI contract review and plain-English guides to common clauses.
             </p>
           </div>
 
@@ -102,21 +102,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-rule pt-8 space-y-4">
-          <p className="text-[11px] text-subtle leading-relaxed">
-            <strong>Disclaimer:</strong> All guides, tools, and AI analyses on LegalGPT are provided for general informational understanding only and do not constitute legal advice. AI outputs use third-party APIs and can make mistakes. Always refer to official government statutes and consult a licensed attorney in your jurisdiction.
-          </p>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-subtle">
-            <p>
-              © {new Date().getFullYear()} LegalGPT. All rights reserved. Not an attorney-client relationship.
-            </p>
-            <div className="flex items-center gap-6">
-              <Link href="/privacy" className="hover:text-ink transition-colors">Privacy</Link>
-              <Link href="/terms" className="hover:text-ink transition-colors">Terms</Link>
-              <Link href="/disclaimer" className="hover:text-ink transition-colors">Disclaimer</Link>
-            </div>
-          </div>
-        </div>
+        <p className="border-t border-rule pt-8 text-xs text-subtle">
+          © {new Date().getFullYear()} LegalGPT. All rights reserved.
+        </p>
       </div>
     </footer>
   );

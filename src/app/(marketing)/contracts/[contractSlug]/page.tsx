@@ -25,7 +25,6 @@ import {
   RelatedContractsSection,
   RelatedJurisdictionsSection,
 } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 interface PageProps {
   params: Promise<{ contractSlug: string }>;
@@ -318,8 +317,6 @@ export default async function ContractDetailPage({ params }: PageProps) {
             title={`${contract.title} Enforceability Across Key Jurisdictions`}
             description={`General statutory rules and enforceability considerations that vary when reviewing a ${contract.title} across different countries.`}
           />
-
-          <LegalInfoDisclaimer className="mt-16" />
         </div>
       </div>
     </>

@@ -15,7 +15,6 @@ import {
   Info,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 import { JsonLd, getBreadcrumbSchema, getFaqSchema } from "@/lib/seo/json-ld";
 
 const sampleAggressiveNda = `1. Confidentiality Obligations: Recipient shall hold all Information disclosed by Discloser in strictest confidence in perpetuity, without limitation in time.
@@ -59,12 +58,12 @@ export default function NdaCheckerPage() {
     {
       question: "How does LegalGPT handle uploaded files and privacy?",
       answer:
-"This quick NDA pattern preview runs basic keyword checks in your browser for illustration. When you upload full documents into the LegalGPT workspace, files are saved to your workspace and processed via third-party AI APIs (Google Gemini, Groq, and Tavily).",
+"This checker scans pasted text in your browser. If you upload a file for a full review, LegalGPT saves it in your workspace and uses external AI services for analysis.",
     },
     {
       question: "Can this replace a licensed attorney?",
       answer:
-"No. This tool provides illustrative pattern flagging for general understanding only and can miss legal risks. Always refer to official laws and consult a qualified attorney before signing.",
+"The checker flags common wording. A lawyer can explain how the full agreement applies to your situation.",
     },
   ];
 
@@ -197,7 +196,7 @@ export default function NdaCheckerPage() {
     const warningCount = findings.filter((f) => f.severity === "warning").length;
     const goodCount = findings.filter((f) => f.severity === "good").length;
 
-    let score = 20 + criticalCount * 30 + warningCount * 15 - goodCount * 10;
+    const score = 20 + criticalCount * 30 + warningCount * 15 - goodCount * 10;
     return Math.min(Math.max(score, 10), 98);
   }, [contractText, findings]);
 
@@ -220,7 +219,7 @@ export default function NdaCheckerPage() {
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac border border-lilac-line text-iris mb-6 text-xs font-mono">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Free Interactive Preview Tool • Informational Only</span>
+              <span>Instant keyword check</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink mb-4 leading-tight">
               Free NDA Risk Checker
@@ -272,7 +271,7 @@ export default function NdaCheckerPage() {
                 <div className="mt-4 flex items-center justify-between text-xs text-body">
                   <span className="flex items-center gap-1.5 text-[11px] text-body">
                     <ShieldCheck className="w-4 h-4 text-iris" />
-                    Illustrative keyword preview • Full workspace uses third-party AI APIs
+                    This check runs in your browser.
                   </span>
                 </div>
               </div>
@@ -367,7 +366,7 @@ export default function NdaCheckerPage() {
               <span>Automated Clause Breakdown ({findings.length} findings)</span>
             </h2>
             <p className="text-body text-sm mb-8">
-              Review specific terms detected in your document with line-by-line attorney guidance.
+              See why each phrase was flagged and what you could ask about it.
             </p>
 
             <div className="space-y-4">
@@ -457,8 +456,6 @@ export default function NdaCheckerPage() {
               ))}
             </div>
           </section>
-
-          <LegalInfoDisclaimer />
         </div>
       </div>
     </>

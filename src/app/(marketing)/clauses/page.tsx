@@ -4,7 +4,6 @@ import { Layers, ArrowRight, Sparkles, ShieldAlert } from "lucide-react";
 import { clausesData } from "@/data/seo/clauses";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "Clause Intelligence Library — Risk Analysis & Safer Alternatives",
@@ -117,8 +116,6 @@ export default function ClausesHubPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>

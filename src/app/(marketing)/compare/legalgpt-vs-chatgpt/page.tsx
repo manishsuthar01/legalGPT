@@ -15,7 +15,6 @@ import {
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema, getFaqSchema } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "LegalGPT vs ChatGPT & General LLMs — Why Specialized Legal AI Wins",
@@ -52,7 +51,7 @@ export default function LegalGptVsChatGptPage() {
     {
       question: "How does LegalGPT handle the contracts I upload?",
       answer:
-"LegalGPT stores your uploaded documents in your private Supabase workspace so you can revisit reports and chat history, and sends document text to third-party AI APIs (such as Google Gemini and Groq) solely to generate analysis and responses. Because external AI APIs are used and AI can make mistakes, avoid uploading restricted secrets unless authorized and verify outputs with counsel.",
+"LegalGPT saves uploads in your private workspace and uses external AI services to review document text and answer questions. You can delete a contract from the sidebar.",
     },
   ];
 
@@ -113,7 +112,7 @@ export default function LegalGptVsChatGptPage() {
               <h3 className="text-xs font-mono uppercase text-body mb-1">Workspace Isolation</h3>
               <div className="text-2xl font-bold text-ink mb-2">Scoped Vector Access</div>
               <p className="text-body text-xs leading-relaxed">
-                Documents are stored privately in your authenticated workspace and sent to third-party AI APIs solely for analysis, with user-controlled deletion anytime.
+                When you ask a question, LegalGPT retrieves relevant passages from the contract you selected.
               </p>
             </div>
           </div>
@@ -209,7 +208,7 @@ export default function LegalGptVsChatGptPage() {
                 <tr>
                   <td className="py-3.5 px-4 text-ink font-medium">Data &amp; AI Processing</td>
                   <td className="py-3.5 px-4 text-amber-700">Consumer cloud prompts</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-semibold">Private workspace + third-party AI APIs</td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-semibold">Private workspace with cloud AI review</td>
                 </tr>
               </tbody>
             </table>
@@ -244,8 +243,6 @@ export default function LegalGptVsChatGptPage() {
               ))}
             </div>
           </section>
-
-          <LegalInfoDisclaimer />
         </div>
       </div>
     </>

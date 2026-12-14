@@ -32,9 +32,9 @@ const securityPillars = [
   },
   {
     icon: Cloud,
-    title: "Transparent Third-Party AI Processing",
+    title: "AI processing",
     description:
-"LegalGPT does not run AI locally on your device. Document text and queries are sent over HTTPS to third-party APIs (Google Gemini, Groq, and Tavily) strictly to perform clause analysis and answer your questions.",
+"We send document text and questions over HTTPS to external AI and search providers to review clauses and answer your questions.",
   },
   {
     icon: Trash2,
@@ -69,7 +69,7 @@ export default function SecurityPage() {
               </span>
             </h1>
             <p className="text-body text-base sm:text-lg leading-relaxed">
-              We believe users deserve clear, honest documentation about how their contracts are stored and processed. LegalGPT combines authenticated cloud storage with third-party AI APIs to deliver contract review and interactive Q&amp;A.
+              See where your files are stored, how your contract is reviewed and how to delete a document.
             </p>
           </div>
 
@@ -103,7 +103,8 @@ export default function SecurityPage() {
                 <strong className="text-ink">2. Workspace Storage &amp; Persistence:</strong> Uploaded files are saved to your authenticated Supabase Storage folder (`userId/...`), while extracted clauses, analysis reports, and chat history are saved in PostgreSQL so your workspace persists across reloads.
               </p>
               <p>
-                <strong className="text-ink">3. Third-Party AI &amp; Search APIs:</strong> LegalGPT routes document text and queries to external APIs (such as Google Gemini, Groq, and Tavily web search) to classify documents, evaluate clauses, and generate answers. Please avoid uploading documents subject to strict non-cloud or zero-third-party-API restrictions unless permitted.
+                <strong className="text-ink">3. AI and search providers.</strong> Services include Google Gemini and Groq for analysis and Tavily for web research. See our{" "}
+                <Link href="/privacy" className="text-iris underline">privacy policy</Link> for details on what each service receives.
               </p>
               <p>
                 <strong className="text-ink">4. User Deletion Controls:</strong> You can delete any contract from your sidebar workspace at any time, removing the uploaded file from storage and cascading deletion across associated reports and chat sessions.

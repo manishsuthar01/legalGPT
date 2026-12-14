@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Scale, Users, Cpu, ShieldCheck, ArrowRight } from "lucide-react";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "About LegalGPT — Democratizing Contract Understanding",
@@ -51,9 +50,9 @@ export default function AboutPage() {
           <div className="directory-list grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
             <div className="rounded-2xl bg-sheet shadow-2xs border border-rule p-8">
               <Cpu className="w-8 h-8 text-iris mb-4" />
-              <h2 className="text-lg font-bold text-ink mb-2">Structured Multi-Agent AI</h2>
+              <h2 className="text-lg font-bold text-ink mb-2">Clause-by-clause review</h2>
               <p className="text-body text-xs leading-relaxed">
-                Rather than relying on a single generic prompt, LegalGPT routes documents through a multi-node LangGraph workflow with clause extraction, web search context, and specialized review and explanation steps powered by third-party AI APIs.
+                LegalGPT highlights terms that may affect you, explains what they mean and suggests wording you can compare with the original.
               </p>
             </div>
 
@@ -69,26 +68,10 @@ export default function AboutPage() {
               <ShieldCheck className="w-8 h-8 text-iris mb-4" />
               <h2 className="text-lg font-bold text-ink mb-2">Transparent Data Handling</h2>
               <p className="text-body text-xs leading-relaxed">
-                Your contracts belong to you. Documents are stored privately in your authenticated workspace and transmitted to third-party AI APIs strictly to perform analysis and answer your questions, with deletion available anytime.
+                You can revisit or delete contracts in your workspace. Learn how we store files and process your questions in our{" "}
+                <Link href="/privacy" className="text-iris underline">privacy policy</Link>.
               </p>
             </div>
-          </div>
-
-          {/* Editorial & AI Ethics */}
-          <div className="rounded-2xl bg-paper border border-rule p-10 mb-12 max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold text-ink mb-4">Our Engineering &amp; Legal Principles</h2>
-            <div className="space-y-4 text-body text-sm leading-relaxed">
-              <p>
-                LegalGPT is engineered as an informational issue-spotting and contract-understanding assistant. It combines document parsing with third-party AI APIs and general web search context to highlight potential areas for review.
-              </p>
-              <p>
-                Because AI systems can make mistakes and laws change across jurisdictions, LegalGPT is not a substitute for official statutory sources or a licensed attorney, and it does not establish an attorney-client relationship. Always verify key terms with official government statutes and qualified counsel.
-              </p>
-            </div>
-          </div>
-
-          <div className="max-w-3xl mx-auto mb-16">
-            <LegalInfoDisclaimer />
           </div>
 
           {/* CTA */}

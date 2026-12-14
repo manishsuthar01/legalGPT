@@ -4,7 +4,6 @@ import { Scale, BrainCircuit, ArrowRight, ShieldCheck, Zap, DollarSign, Check, X
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "LegalGPT vs Alternatives — AI Contract Review Comparison Hub",
@@ -183,19 +182,17 @@ export default function CompareHubPage() {
                   <td className="py-3.5 px-4 text-ink font-medium">Data &amp; AI Processing</td>
                   <td className="py-3.5 px-4 text-emerald-700">Attorney-client privilege</td>
                   <td className="py-3.5 px-4 text-red-700">Consumer cloud prompts</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-semibold">Private workspace + third-party AI APIs</td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-semibold">Private workspace with cloud AI review</td>
                 </tr>
                 <tr>
                   <td className="py-3.5 px-4 text-ink font-medium">Attorney Liability Insurance</td>
                   <td className="py-3.5 px-4 text-emerald-700">Full malpractice insurance</td>
                   <td className="py-3.5 px-4 text-red-700">None (disclaimed)</td>
-                  <td className="py-3.5 px-4 text-body">Informational AI only (can make mistakes)</td>
+                  <td className="py-3.5 px-4 text-body">Not applicable</td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-          <LegalInfoDisclaimer />
         </div>
       </div>
     </>

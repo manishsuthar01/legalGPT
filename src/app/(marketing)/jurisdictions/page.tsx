@@ -14,7 +14,6 @@ import {
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 import { jurisdictionsData } from "@/data/seo/jurisdictions";
 
 export const metadata = createMetadata({
@@ -200,7 +199,7 @@ export default function JurisdictionsHubPage() {
                 Review Your Contract Against Specific Country Statutes
               </h3>
               <p className="text-body text-sm leading-relaxed">
-                LegalGPT uses third-party AI APIs to tailor informational risk summaries around general concepts in Indian, Delaware, California, UK, and EU contract law. Always verify statutory rules against official government sites and consult a licensed attorney.
+                Choose the governing jurisdiction when you upload your contract to see how local rules may affect key terms.
               </p>
             </div>
 
@@ -212,8 +211,6 @@ export default function JurisdictionsHubPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>

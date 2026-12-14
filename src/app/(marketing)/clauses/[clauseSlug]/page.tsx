@@ -24,7 +24,6 @@ import {
   RelatedClausesSection,
   RelatedContractsSection,
 } from "@/components/seo/InternalLinking";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 interface PageProps {
   params: Promise<{ clauseSlug: string }>;
@@ -259,8 +258,6 @@ export default async function ClauseDetailPage({ params }: PageProps) {
             title="Related Companion Clauses"
             description="When reviewing this provision, check these related clauses to understand how liability is allocated across the agreement."
           />
-
-          <LegalInfoDisclaimer className="mt-16" />
         </div>
       </div>
     </>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Wrench, ShieldAlert, FileCheck, Layers, ArrowRight, Sparkles } from "lucide-react";
 import { createMetadata } from "@/lib/seo/metadata";
 import { JsonLd, getBreadcrumbSchema } from "@/lib/seo/json-ld";
-import { LegalInfoDisclaimer } from "@/components/seo/LegalInfoDisclaimer";
 
 export const metadata = createMetadata({
   title: "Free Contract Review Tools for NDAs and Clauses",
@@ -130,8 +129,6 @@ export default function ToolsHubPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-
-          <LegalInfoDisclaimer className="mt-12" />
         </div>
       </div>
     </>
