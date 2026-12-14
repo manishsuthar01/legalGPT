@@ -53,6 +53,7 @@ export default function useContractAnalysis() {
         setStreamData(null);
         setAnalysisResult(null);
 
+        let completed = false;
         try {
             const rawParamId = typeof params?.contractId === 'string' ? params.contractId : "";
             const contractId = targetContractId || (rawParamId && rawParamId !== "new" && rawParamId !== "default-contract" ? rawParamId : crypto.randomUUID());
@@ -96,13 +97,10 @@ export default function useContractAnalysis() {
                             const parsedData: StreamProgress = JSON.parse(rawData);
 
                             if (parsedData.status === 'DONE' && parsedData.data) {
+                                completed = true;
                                 setAnalysisResult(parsedData.data);
                                 setStreamData({ type: 'DONE', data: parsedData.data });
                                 setCurrentNode("");
-                                // Notify sidebar and components that a new contract analysis is complete
-                                if (typeof window !== 'undefined') {
-                                    window.dispatchEvent(new CustomEvent('contracts:updated'));
-                                }
                             } else if (parsedData.status === 'error') {
                                 setError(parsedData.message || "An error occurred during analysis");
                             } else if (parsedData.type === 'node_complete' && parsedData.node) {
@@ -129,8 +127,10 @@ export default function useContractAnalysis() {
             console.error("useContractAnalysis hook failed:", err);
             setError(message);
         } finally {
+            window.dispatchEvent(new CustomEvent("contracts:updated"));
             setIsAnalysing(false);
         }
+        return completed;
     }, [params]);
 
     return {

@@ -40,18 +40,15 @@ export class ContractService {
             
             const { data, error } = await supabaseAdmin
                 .from("contracts")
-                .upsert(
-                    {
-                        id,
-                        user_id: userId,
-                        file_name: cleanFileName,
-                        file_path: filePath,
-                        country,
-                        status,
-                        updated_at: new Date().toISOString(),
-                    },
-                    { onConflict: "id" }
-                )
+                .insert({
+                    id,
+                    user_id: userId,
+                    file_name: cleanFileName,
+                    file_path: filePath,
+                    country,
+                    status,
+                    updated_at: new Date().toISOString(),
+                })
                 .select()
                 .single();
 
@@ -97,7 +94,7 @@ export class ContractService {
                 .eq("id", contractId);
 
             if (contractUpdateError) {
-                console.warn("[ContractService.updateContractAnalysis] Failed updating contracts table:", contractUpdateError.message);
+                return { success: false, error: contractUpdateError.message };
             }
 
             const breakdownPayload = {
@@ -226,7 +223,7 @@ export class ContractService {
                 .contains("metadata", { contractId })
                 .order("id", { ascending: true });
 
-            const clauses = (clausesData || []).map((c: any) => ({
+            const clauses = (clausesData || []).map((c) => ({
                 text: c.content || "",
                 source: c.metadata?.source || "Document",
                 chunk_index: typeof c.metadata?.chunk_index === "number" ? c.metadata.chunk_index : 0,
@@ -290,7 +287,7 @@ export class ContractService {
             }
 
             // Delete storage file if path exists
-            if (contract.file_path) {
+            if (contract.file_path?.startsWith(userId + "/") && !contract.file_path.includes("..")) {
                 const { error: storageErr } = await supabaseAdmin
                     .storage
                     .from("contracts")
