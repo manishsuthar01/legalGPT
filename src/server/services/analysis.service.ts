@@ -58,6 +58,10 @@ export class AnalysisService {
                 const stateUpdates = chunk[nodeName] as Partial<AnalysisState>;
                 currentState = { ...currentState, ...stateUpdates };
 
+                if (stateUpdates?.status === "failed") {
+                    throw new Error(`Analysis failed at node: ${String(nodeName)}`);
+                }
+
                 if (nodeName === "text-extract-node" && !currentState.extractedText.trim()) {
                     throw new Error("Could not extract contract text");
                 }

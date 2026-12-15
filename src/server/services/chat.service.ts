@@ -163,6 +163,9 @@ RISK METRICS:
             };
 
             const result = await chatGraph.invoke(initialState);
+            if (result?.status === "failed") {
+                throw new Error("Chat graph failed to generate a response");
+            }
             const aiMessage = result?.messages?.[result.messages.length - 1];
             const aiResponse = String(aiMessage?.content || "I was unable to analyze the document for this question.");
 
