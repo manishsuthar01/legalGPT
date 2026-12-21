@@ -1,0 +1,165 @@
+[
+  {
+    "id": "Q01",
+    "category": "exact",
+    "query": "What are the two deadlines under OPS-71A?",
+    "relevant_ids": [
+      "C04"
+    ],
+    "reference_answer": "Acknowledge in 15 minutes and restore in 4 hours from report receipt."
+  },
+  {
+    "id": "Q02",
+    "category": "exact",
+    "query": "What starts the SEC-42B clock?",
+    "relevant_ids": [
+      "C10"
+    ],
+    "reference_answer": "Detection of suspicious activity starts the two-hour investigation deadline."
+  },
+  {
+    "id": "Q03",
+    "category": "exact",
+    "query": "When does RET-30B require a purge?",
+    "relevant_ids": [
+      "C16"
+    ],
+    "reference_answer": "Within 90 calendar days of expiry or termination."
+  },
+  {
+    "id": "Q04",
+    "category": "exact",
+    "query": "What must accompany CR-08 and when is it due?",
+    "relevant_ids": [
+      "C07"
+    ],
+    "reference_answer": "Incident timestamps, within 14 calendar days after the affected month ends."
+  },
+  {
+    "id": "Q05",
+    "category": "paraphrase",
+    "query": "Can we teach our prediction algorithm using parcels stripped of personal details?",
+    "relevant_ids": [
+      "C11"
+    ],
+    "reference_answer": "No. Removing identifying details does not lift the training ban."
+  },
+  {
+    "id": "Q06",
+    "category": "paraphrase",
+    "query": "How do we avoid getting signed up for another year?",
+    "relevant_ids": [
+      "C01"
+    ],
+    "reference_answer": "Give written notice at least 45 calendar days before the term ends."
+  },
+  {
+    "id": "Q07",
+    "category": "paraphrase",
+    "query": "If I think one line on the bill is wrong, can I hold back the whole payment?",
+    "relevant_ids": [
+      "C03"
+    ],
+    "reference_answer": "No. Only the disputed portion may be withheld. Pay the rest on time."
+  },
+  {
+    "id": "Q08",
+    "category": "paraphrase",
+    "query": "Once we part ways, how long can I still pull a copy of my shipping history?",
+    "relevant_ids": [
+      "C14"
+    ],
+    "reference_answer": "Seven calendar days after expiry or termination."
+  },
+  {
+    "id": "Q09",
+    "category": "contrast",
+    "query": "Only the staging environment is down. Is four hours the deadline to fix it?",
+    "relevant_ids": [
+      "C05"
+    ],
+    "reference_answer": "No. Four hours to acknowledge and 24 hours to restore after report receipt."
+  },
+  {
+    "id": "Q10",
+    "category": "contrast",
+    "query": "Someone definitely leaked shipment records. How soon must the client hear about it?",
+    "relevant_ids": [
+      "C09"
+    ],
+    "reference_answer": "Written notice within 12 hours of confirmation."
+  },
+  {
+    "id": "Q11",
+    "category": "contrast",
+    "query": "Does Sunday downtime count if we got only 48 hours of warning?",
+    "relevant_ids": [
+      "C08"
+    ],
+    "reference_answer": "Yes. Exclusion requires at least 72 hours of notice within the permitted window."
+  },
+  {
+    "id": "Q12",
+    "category": "contrast",
+    "query": "Is exactly 99.90% uptime low enough for compensation?",
+    "relevant_ids": [
+      "C06"
+    ],
+    "reference_answer": "No. Availability must fall below 99.90%."
+  },
+  {
+    "id": "Q13",
+    "category": "multi",
+    "query": "Production availability was 99.80%. What rupee credit can we claim and how do we file?",
+    "relevant_ids": [
+      "C02",
+      "C06",
+      "C07"
+    ],
+    "reference_answer": "INR 4,000 (10% of INR 40,000). Submit CR-08 with incident timestamps within 14 calendar days after month end."
+  },
+  {
+    "id": "Q14",
+    "category": "multi",
+    "query": "If we walk away early for convenience, how much is the exit charge in rupees and how much warning is needed?",
+    "relevant_ids": [
+      "C02",
+      "C12"
+    ],
+    "reference_answer": "INR 40,000 and 30 calendar days of written notice."
+  },
+  {
+    "id": "Q15",
+    "category": "multi",
+    "query": "After cancellation, when must primary and recovery copies each disappear?",
+    "relevant_ids": [
+      "C15",
+      "C16"
+    ],
+    "reference_answer": "Active records within 30 calendar days and recovery copies within 90 calendar days."
+  },
+  {
+    "id": "Q16",
+    "category": "multi",
+    "query": "How do the duties change from a suspicious event to a verified leak?",
+    "relevant_ids": [
+      "C09",
+      "C10"
+    ],
+    "reference_answer": "Open an internal investigation within 2 hours of detection. Suspicion alone requires no customer notice. Notify the customer in writing within 12 hours of confirmation."
+  },
+  {
+    "id": "Q17",
+    "category": "absent",
+    "query": "Which country's courts have exclusive jurisdiction?",
+    "relevant_ids": [],
+    "reference_answer": "Not specified."
+  },
+  {
+    "id": "Q18",
+    "category": "absent",
+    "query": "What interest rate applies to late invoices?",
+    "relevant_ids": [],
+    "reference_answer": "Not specified."
+  }
+]

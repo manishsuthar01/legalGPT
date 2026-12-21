@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types tests/*.test.ts"
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "benchmark-retrieval": "node --experimental-strip-types scripts/benchmark-retrieval.ts"
   },
   "dependencies": {
     "@langchain/community": "^1.1.29",

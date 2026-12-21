@@ -1,0 +1,82 @@
+[
+  {
+    "id": "C01",
+    "title": "Subscription term",
+    "text": "From 1 April 2027 through 31 March 2028, Cedarline Systems (Provider) will host a parcel tracking API for Mossway Freight (Customer). The agreement renews for successive twelve-month terms unless either party gives written notice at least 45 calendar days before the current term ends."
+  },
+  {
+    "id": "C02",
+    "title": "Monthly charges",
+    "text": "The Customer pays INR 40,000 per month for production access. The Provider invoices monthly in arrears. Payment is due 30 calendar days after receipt. The sandbox is included at no additional charge."
+  },
+  {
+    "id": "C03",
+    "title": "Invoice objections",
+    "text": "The Customer may challenge a charge in writing within 10 calendar days of receiving the invoice. The disputed amount may be withheld pending resolution. The undisputed balance remains payable on the original due date."
+  },
+  {
+    "id": "C04",
+    "title": "Production outage",
+    "text": "Under OPS-71A, if all live tracking requests fail, the Provider must acknowledge the incident within 15 minutes and restore service within 4 hours. Both clocks start when the Provider receives the incident report, including on weekends."
+  },
+  {
+    "id": "C05",
+    "title": "Sandbox outage",
+    "text": "Under OPS-71B, if all test requests fail, the Provider must acknowledge the report within 4 hours and restore the test environment within 24 hours. Both periods run continuously from receipt of the report."
+  },
+  {
+    "id": "C06",
+    "title": "Availability remedy",
+    "text": "If monthly production availability falls below 99.90%, the Customer may claim a credit of 10% of that month's production fee. One credit applies per qualifying month, regardless of outage count. Test environment downtime does not qualify."
+  },
+  {
+    "id": "C07",
+    "title": "Credit procedure",
+    "text": "To obtain an availability credit, the Customer must submit form CR-08 with incident timestamps within 14 calendar days after the affected month ends. The Provider applies approved credits to the next invoice."
+  },
+  {
+    "id": "C08",
+    "title": "Planned maintenance",
+    "text": "The Provider may reserve up to two hours on Sundays between 01:00 and 03:00 UTC. Downtime within this window is excluded from the production availability calculation only if the Customer received at least 72 hours of advance notice."
+  },
+  {
+    "id": "C09",
+    "title": "Confirmed disclosure",
+    "text": "Under SEC-42A, the Provider must notify the Customer in writing within 12 hours of confirming unauthorized disclosure of shipment records. The notice must identify the affected data categories and containment measures."
+  },
+  {
+    "id": "C10",
+    "title": "Suspected compromise",
+    "text": "Under SEC-42B, the Provider must open an internal investigation within 2 hours of detecting suspicious activity. Suspicion alone does not trigger a duty to notify the Customer."
+  },
+  {
+    "id": "C11",
+    "title": "Use of records",
+    "text": "The Provider may process shipment records solely to operate the service. It may not use those records to train machine learning models, even if names and addresses have been removed."
+  },
+  {
+    "id": "C12",
+    "title": "Voluntary termination",
+    "text": "The Customer may end the agreement early without cause by giving 30 calendar days of written notice. The Customer must pay an exit charge equal to one monthly production fee. The charge does not apply to non-renewal."
+  },
+  {
+    "id": "C13",
+    "title": "Material breach",
+    "text": "Either party may terminate by written notice if the other fails to remedy a material breach within 15 calendar days after receiving a written demand to cure. No exit charge applies to termination under this clause."
+  },
+  {
+    "id": "C14",
+    "title": "Record export",
+    "text": "For 7 calendar days after expiry or termination, the Customer may download shipment records as CSV files at no charge. After this period the Provider disables download access."
+  },
+  {
+    "id": "C15",
+    "title": "Live data removal",
+    "text": "Under RET-30L, the Provider must erase shipment records from active systems within 30 calendar days after expiry or termination. This obligation excludes disaster recovery copies."
+  },
+  {
+    "id": "C16",
+    "title": "Backup rotation",
+    "text": "Under RET-30B, disaster recovery copies must be purged within 90 calendar days after expiry or termination. Until then, the Provider may access them only to recover from a system failure."
+  }
+]

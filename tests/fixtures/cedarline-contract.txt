@@ -1,0 +1,52 @@
+CEDARLINE / MOSSWAY SERVICES AGREEMENT • 2027
+Parcel tracking services
+
+C01 Subscription term
+From 1 April 2027 through 31 March 2028, Cedarline Systems (Provider) will host a parcel tracking API for Mossway Freight (Customer). The agreement renews for successive twelve-month terms unless either party gives written notice at least 45 calendar days before the current term ends.
+
+C02 Monthly charges
+The Customer pays INR 40,000 per month for production access. The Provider invoices monthly in arrears. Payment is due 30 calendar days after receipt. The sandbox is included at no additional charge.
+
+C03 Invoice objections
+The Customer may challenge a charge in writing within 10 calendar days of receiving the invoice. The disputed amount may be withheld pending resolution. The undisputed balance remains payable on the original due date.
+
+C04 Production outage
+Under OPS-71A, if all live tracking requests fail, the Provider must acknowledge the incident within 15 minutes and restore service within 4 hours. Both clocks start when the Provider receives the incident report, including on weekends.
+
+C05 Sandbox outage
+Under OPS-71B, if all test requests fail, the Provider must acknowledge the report within 4 hours and restore the test environment within 24 hours. Both periods run continuously from receipt of the report.
+
+C06 Availability remedy
+If monthly production availability falls below 99.90%, the Customer may claim a credit of 10% of that month's production fee. One credit applies per qualifying month, regardless of outage count. Test environment downtime does not qualify.
+
+C07 Credit procedure
+To obtain an availability credit, the Customer must submit form CR-08 with incident timestamps within 14 calendar days after the affected month ends. The Provider applies approved credits to the next invoice.
+
+C08 Planned maintenance
+The Provider may reserve up to two hours on Sundays between 01:00 and 03:00 UTC. Downtime within this window is excluded from the production availability calculation only if the Customer received at least 72 hours of advance notice.
+
+Data protection and exit
+
+C09 Confirmed disclosure
+Under SEC-42A, the Provider must notify the Customer in writing within 12 hours of confirming unauthorized disclosure of shipment records. The notice must identify the affected data categories and containment measures.
+
+C10 Suspected compromise
+Under SEC-42B, the Provider must open an internal investigation within 2 hours of detecting suspicious activity. Suspicion alone does not trigger a duty to notify the Customer.
+
+C11 Use of records
+The Provider may process shipment records solely to operate the service. It may not use those records to train machine learning models, even if names and addresses have been removed.
+
+C12 Voluntary termination
+The Customer may end the agreement early without cause by giving 30 calendar days of written notice. The Customer must pay an exit charge equal to one monthly production fee. The charge does not apply to non-renewal.
+
+C13 Material breach
+Either party may terminate by written notice if the other fails to remedy a material breach within 15 calendar days after receiving a written demand to cure. No exit charge applies to termination under this clause.
+
+C14 Record export
+For 7 calendar days after expiry or termination, the Customer may download shipment records as CSV files at no charge. After this period the Provider disables download access.
+
+C15 Live data removal
+Under RET-30L, the Provider must erase shipment records from active systems within 30 calendar days after expiry or termination. This obligation excludes disaster recovery copies.
+
+C16 Backup rotation
+Under RET-30B, disaster recovery copies must be purged within 90 calendar days after expiry or termination. Until then, the Provider may access them only to recover from a system failure.
