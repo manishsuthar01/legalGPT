@@ -83,7 +83,7 @@ export class bm25Index {
         return Math.log(1 + (N - df + 0.5) / (df + 0.5));
     }
 
-    search(query: string, topK = 6, tokenizerOptions?: TokenizerOptions): Array<{ index: number; score: number; matchedTerms: string[] }> {
+    search(query: string, topK = 15, tokenizerOptions?: TokenizerOptions): Array<{ index: number; score: number; matchedTerms: string[] }> {
         if (this.docs.length === 0 || this.avgDocLength === 0) {
             return [];
         }

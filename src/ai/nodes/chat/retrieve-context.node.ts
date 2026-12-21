@@ -1,112 +1,80 @@
-import { supabaseAdmin } from "@/utils/supabase/admin";
-import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { ChatState } from "@/ai/types/chat";
-import { SupabaseVectorStore } from "@langchain/community/vectorstores/supabase";
+import { hybridRetriever } from "@/ai/retrieval/hybrid-retriever";
+import { fetchContractClauses } from "@/ai/retrieval/contract-clause-retriever";
+
+const OVERVIEW_KEYWORDS = [
+    "explain",
+    "summar",
+    "overview",
+    "what is this",
+    "tell me about",
+    "review this",
+];
+
+function isOverviewQuery(query: string): boolean {
+    if (!query) return true;
+    const lower = query.toLowerCase();
+    return OVERVIEW_KEYWORDS.some((kw) => lower.includes(kw));
+}
+
+function mergeUniqueClauses(primary: string[], extra: string[]): string[] {
+    const seen = new Set(primary);
+    const merged = [...primary];
+    for (const clause of extra) {
+        if (!seen.has(clause)) {
+            merged.push(clause);
+            seen.add(clause);
+        }
+    }
+    return merged;
+}
+
+function formatContext(clauses: string[]): string {
+    return clauses
+        .map((clauseText, i) => `[Document Excerpt ${i + 1}]:\n${clauseText}`)
+        .join("\n\n---\n\n");
+}
 
 export const retrieveContextNode = async (state: ChatState): Promise<Partial<ChatState>> => {
-    console.log(`[retrieveContextNode] Fetching relevant clauses for contractId: "${state.contractId}"...`);
+    console.log(`[retrieveContextNode] Fetching clauses for contractId: "${state.contractId}"`);
 
     if (!state.contractId || state.contractId === "new" || state.contractId === "default-contract") {
         console.warn(`[retrieveContextNode] Invalid contractId: "${state.contractId}", skipping retrieval.`);
-        return {
-            retrievedContext: "",
-            status: "success"
-        };
+        return { retrievedContext: "", status: "success" };
     }
 
     const messages = state.messages || [];
     const latestMessage = messages[messages.length - 1];
     const query = String(latestMessage?.content || "").trim();
 
-    // Helper: Direct fallback query to retrieve actual document clauses from Supabase
-    const fetchDirectClauses = async (limit = 8): Promise<string[]> => {
-        try {
-            const { data, error } = await supabaseAdmin
-                .from("clauses")
-                .select("id, content, metadata")
-                .contains("metadata", { contractId: state.contractId })
-                .order("id", { ascending: true })
-                .limit(limit);
-
-            if (error || !data) {
-                console.warn("[retrieveContextNode] Fallback direct fetch error:", error?.message);
-                return [];
-            }
-            return data.map((row: any) => String(row.content || "").trim()).filter(Boolean);
-        } catch (err) {
-            console.warn("[retrieveContextNode] Exception during direct clauses fallback:", err);
-            return [];
-        }
-    };
-
     let retrievedClauses: string[] = [];
 
-    // Attempt semantic vector search first
     if (query) {
-        try {
-            const embeddings = new GoogleGenerativeAIEmbeddings({
-                apiKey: process.env.GEMINI_API_KEY,
-                model: "gemini-embedding-001",
-            });
-
-            const vectorStore = new SupabaseVectorStore(embeddings, {
-                client: supabaseAdmin,
-                tableName: "clauses",
-                queryName: "match_clauses"
-            });
-
-            console.log(`[retrieveContextNode] Performing vector similarity search for: "${query.slice(0, 60)}..."`);
-            const vectorResults = await vectorStore.similaritySearch(query, 6, {
-                contractId: state.contractId,
-                contract_id: state.contractId
-            });
-
-            if (vectorResults && vectorResults.length > 0) {
-                retrievedClauses = vectorResults.map((r) => r.pageContent.trim()).filter(Boolean);
-                console.log(`[retrieveContextNode] Vector similarity found ${retrievedClauses.length} clauses.`);
-            }
-        } catch (vecErr) {
-            console.warn("[retrieveContextNode] Vector similarity search encountered an error, activating direct fallback:", vecErr);
-        }
+        const hits = await hybridRetriever(query, state.contractId, 6);
+        retrievedClauses = hits.map((h) => h.content);
+        console.log(
+            `[retrieveContextNode] Hybrid retrieval returned ${hits.length} clauses:`,
+            hits.map((h) => ({
+                id: h.id,
+                rrf: Number(h.rrfScore.toFixed(4)),
+                bm25: Number(h.bm25Score.toFixed(3)),
+                vec: Number(h.vectorScore.toFixed(3)),
+                terms: h.matchedTerms,
+            }))
+        );
     }
 
-    // Check if the query is an overview/general inquiry (e.g. "Explain this contract", "Summarize", "What is this?")
-    const lowerQuery = query.toLowerCase();
-    const isOverviewQuery = !query ||
-        lowerQuery.includes("explain") ||
-        lowerQuery.includes("summar") ||
-        lowerQuery.includes("overview") ||
-        lowerQuery.includes("what is this") ||
-        lowerQuery.includes("tell me about") ||
-        lowerQuery.includes("review this");
-
-    // If vector search returned 0 clauses OR if this is an overview query, fetch direct document clauses
-    if (retrievedClauses.length === 0 || isOverviewQuery) {
-        console.log(`[retrieveContextNode] Fetching direct document clauses (overviewQuery: ${isOverviewQuery}, vectorHits: ${retrievedClauses.length})...`);
-        const direct = await fetchDirectClauses(8);
-
-        if (retrievedClauses.length === 0) {
-            retrievedClauses = direct;
-        } else {
-            // Combine vector results with introductory clauses without duplicates
-            const combinedSet = new Set(retrievedClauses);
-            for (const d of direct) {
-                if (!combinedSet.has(d)) {
-                    retrievedClauses.push(d);
-                    combinedSet.add(d);
-                }
-            }
-        }
+    if (retrievedClauses.length === 0 || isOverviewQuery(query)) {
+        const directClauses = await fetchContractClauses(state.contractId);
+        const leadingClauses = directClauses.slice(0, 8).map((c) => c.content);
+        retrievedClauses = mergeUniqueClauses(retrievedClauses, leadingClauses);
     }
 
-    const combinedContext = retrievedClauses.length > 0
-        ? retrievedClauses.map((clauseText, i) => `[Document Excerpt ${i + 1}]:\n${clauseText}`).join("\n\n---\n\n")
-        : "";
-
-    console.log(`[retrieveContextNode] Final context prepared: ${retrievedClauses.length} excerpts (${combinedContext.length} chars)`);
+    const combinedContext = formatContext(retrievedClauses);
+    console.log(`[retrieveContextNode] Context ready: ${retrievedClauses.length} excerpts (${combinedContext.length} chars)`);
 
     return {
         retrievedContext: combinedContext,
-        status: "success"
+        status: "success",
     };
 };
