@@ -1,0 +1,6446 @@
+{
+  "generatedAt": "2026-12-22T10:35:05.945Z",
+  "config": {
+    "corpus": "tests/fixtures/cedarline-clauses.json",
+    "evalSet": "tests/fixtures/cedarline-eval.json",
+    "candidateLimit": 15,
+    "rrfK": 60,
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "embeddingModel": "gemini-embedding-001",
+    "evaluatedQueryCount": 16,
+    "absentQueryCount": 2
+  },
+  "overall": {
+    "bm25": {
+      "recallAt3": 0.6666666666666666,
+      "recallAt5": 0.71875,
+      "recallAt10": 0.71875,
+      "precisionAt3": 0.29166666666666663,
+      "precisionAt5": 0.19999999999999998,
+      "ndcgAt3": 0.6639115485056872,
+      "ndcgAt5": 0.6930475153227583,
+      "ndcgAt10": 0.6930475153227583,
+      "mrr": 0.71875,
+      "hitRateAt5": 0.75
+    },
+    "vector": {
+      "recallAt3": 0.9791666666666666,
+      "recallAt5": 1,
+      "recallAt10": 1,
+      "precisionAt3": 0.41666666666666674,
+      "precisionAt5": 0.2625,
+      "ndcgAt3": 0.9572506987317666,
+      "ndcgAt5": 0.9698824078880508,
+      "ndcgAt10": 0.9698824078880508,
+      "mrr": 0.96875,
+      "hitRateAt5": 1
+    },
+    "rrf": {
+      "recallAt3": 0.8854166666666666,
+      "recallAt5": 0.96875,
+      "recallAt10": 1,
+      "precisionAt3": 0.37500000000000006,
+      "precisionAt5": 0.25,
+      "ndcgAt3": 0.8623892886813916,
+      "ndcgAt5": 0.901938282717263,
+      "ndcgAt10": 0.9147121825665433,
+      "mrr": 0.9114583333333333,
+      "hitRateAt5": 1
+    },
+    "minMax": {
+      "recallAt3": 0.9791666666666666,
+      "recallAt5": 1,
+      "recallAt10": 1,
+      "precisionAt3": 0.41666666666666674,
+      "precisionAt5": 0.2625,
+      "ndcgAt3": 0.9260006987317666,
+      "ndcgAt5": 0.9373470607653511,
+      "ndcgAt10": 0.9373470607653511,
+      "mrr": 0.9270833333333333,
+      "hitRateAt5": 1
+    },
+    "entropy": {
+      "recallAt3": 0.9791666666666666,
+      "recallAt5": 1,
+      "recallAt10": 1,
+      "precisionAt3": 0.41666666666666674,
+      "precisionAt5": 0.2625,
+      "ndcgAt3": 0.9260006987317666,
+      "ndcgAt5": 0.9373470607653511,
+      "ndcgAt10": 0.9373470607653511,
+      "mrr": 0.9270833333333333,
+      "hitRateAt5": 1
+    }
+  },
+  "overallCandidateUnionRecall": 1,
+  "avgFusionLatencyMs": {
+    "rrf": 0.021483333333283856,
+    "minMax": 0.06306111111110921,
+    "entropy": 0.056616666666791896
+  },
+  "byCategory": {
+    "exact": {
+      "queryCount": 4,
+      "candidateUnionRecall": 1,
+      "bm25": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "vector": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "rrf": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "minMax": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "entropy": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      }
+    },
+    "paraphrase": {
+      "queryCount": 4,
+      "candidateUnionRecall": 1,
+      "bm25": {
+        "recallAt3": 0,
+        "recallAt5": 0,
+        "recallAt10": 0,
+        "precisionAt3": 0,
+        "precisionAt5": 0,
+        "ndcgAt3": 0,
+        "ndcgAt5": 0,
+        "ndcgAt10": 0,
+        "mrr": 0,
+        "hitRateAt5": 0
+      },
+      "vector": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 0.9077324383928644,
+        "ndcgAt5": 0.9077324383928644,
+        "ndcgAt10": 0.9077324383928644,
+        "mrr": 0.875,
+        "hitRateAt5": 1
+      },
+      "rrf": {
+        "recallAt3": 0.75,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.25,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 0.625,
+        "ndcgAt5": 0.7326691395183482,
+        "ndcgAt10": 0.7326691395183482,
+        "mrr": 0.6458333333333333,
+        "hitRateAt5": 1
+      },
+      "minMax": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 0.7827324383928644,
+        "ndcgAt5": 0.7827324383928644,
+        "ndcgAt10": 0.7827324383928644,
+        "mrr": 0.7083333333333333,
+        "hitRateAt5": 1
+      },
+      "entropy": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 0.7827324383928644,
+        "ndcgAt5": 0.7827324383928644,
+        "ndcgAt10": 0.7827324383928644,
+        "mrr": 0.7083333333333333,
+        "hitRateAt5": 1
+      }
+    },
+    "contrast": {
+      "queryCount": 4,
+      "candidateUnionRecall": 1,
+      "bm25": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 0.9077324383928644,
+        "ndcgAt5": 0.9077324383928644,
+        "ndcgAt10": 0.9077324383928644,
+        "mrr": 0.875,
+        "hitRateAt5": 1
+      },
+      "vector": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "rrf": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "minMax": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "entropy": {
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.3333333333333333,
+        "precisionAt5": 0.2,
+        "ndcgAt3": 1,
+        "ndcgAt5": 1,
+        "ndcgAt10": 1,
+        "mrr": 1,
+        "hitRateAt5": 1
+      }
+    },
+    "multi": {
+      "queryCount": 4,
+      "candidateUnionRecall": 1,
+      "bm25": {
+        "recallAt3": 0.6666666666666666,
+        "recallAt5": 0.875,
+        "recallAt10": 0.875,
+        "precisionAt3": 0.49999999999999994,
+        "precisionAt5": 0.39999999999999997,
+        "ndcgAt3": 0.7479137556298846,
+        "ndcgAt5": 0.8644576228981693,
+        "ndcgAt10": 0.8644576228981693,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "vector": {
+        "recallAt3": 0.9166666666666666,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.6666666666666666,
+        "precisionAt5": 0.44999999999999996,
+        "ndcgAt3": 0.9212703565342023,
+        "ndcgAt5": 0.9717971931593392,
+        "ndcgAt10": 0.9717971931593392,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "rrf": {
+        "recallAt3": 0.7916666666666666,
+        "recallAt5": 0.875,
+        "recallAt10": 1,
+        "precisionAt3": 0.5833333333333334,
+        "precisionAt5": 0.39999999999999997,
+        "ndcgAt3": 0.8245571547255669,
+        "ndcgAt5": 0.8750839913507038,
+        "ndcgAt10": 0.9261795907478253,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "minMax": {
+        "recallAt3": 0.9166666666666666,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.6666666666666666,
+        "precisionAt5": 0.44999999999999996,
+        "ndcgAt3": 0.9212703565342023,
+        "ndcgAt5": 0.9666558046685405,
+        "ndcgAt10": 0.9666558046685405,
+        "mrr": 1,
+        "hitRateAt5": 1
+      },
+      "entropy": {
+        "recallAt3": 0.9166666666666666,
+        "recallAt5": 1,
+        "recallAt10": 1,
+        "precisionAt3": 0.6666666666666666,
+        "precisionAt5": 0.44999999999999996,
+        "ndcgAt3": 0.9212703565342023,
+        "ndcgAt5": 0.9666558046685405,
+        "ndcgAt10": 0.9666558046685405,
+        "mrr": 1,
+        "hitRateAt5": 1
+      }
+    }
+  },
+  "queryDiagnostics": [
+    {
+      "id": "Q01",
+      "category": "exact",
+      "query": "What are the two deadlines under OPS-71A?",
+      "relevantIds": [
+        "C04"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C04",
+          "score": 3.0976455655358395
+        },
+        {
+          "id": "C08",
+          "score": 2.3167491958519513
+        },
+        {
+          "id": "C10",
+          "score": 0.8799268207930732
+        },
+        {
+          "id": "C09",
+          "score": 0.8528868160567944
+        },
+        {
+          "id": "C15",
+          "score": 0.8528868160567944
+        },
+        {
+          "id": "C16",
+          "score": 0.8399805842879652
+        },
+        {
+          "id": "C05",
+          "score": 0.8153055120445001
+        },
+        {
+          "id": "C13",
+          "score": 0.803503743474495
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C04",
+          "score": 0.6727976734471723
+        },
+        {
+          "id": "C05",
+          "score": 0.6579501371989244
+        },
+        {
+          "id": "C07",
+          "score": 0.5935699226279968
+        },
+        {
+          "id": "C09",
+          "score": 0.5693045420735418
+        },
+        {
+          "id": "C16",
+          "score": 0.5681989207878643
+        },
+        {
+          "id": "C08",
+          "score": 0.5667873416755239
+        },
+        {
+          "id": "C01",
+          "score": 0.5624726712938588
+        },
+        {
+          "id": "C15",
+          "score": 0.5600682675301423
+        },
+        {
+          "id": "C03",
+          "score": 0.5597894897107125
+        },
+        {
+          "id": "C14",
+          "score": 0.55804131972377
+        },
+        {
+          "id": "C12",
+          "score": 0.5560276837897935
+        },
+        {
+          "id": "C13",
+          "score": 0.5483502656639279
+        },
+        {
+          "id": "C06",
+          "score": 0.5424518711678344
+        },
+        {
+          "id": "C10",
+          "score": 0.5374463795585761
+        },
+        {
+          "id": "C02",
+          "score": 0.5330731553747464
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C04",
+          "score": 1
+        },
+        {
+          "id": "C08",
+          "score": 0.6596128616921193
+        },
+        {
+          "id": "C10",
+          "score": 0.033312272407775574
+        },
+        {
+          "id": "C09",
+          "score": 0.02152572788108078
+        },
+        {
+          "id": "C15",
+          "score": 0.02152572788108078
+        },
+        {
+          "id": "C16",
+          "score": 0.015899993828931976
+        },
+        {
+          "id": "C05",
+          "score": 0.005144306448936468
+        },
+        {
+          "id": "C13",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C04",
+          "score": 1
+        },
+        {
+          "id": "C05",
+          "score": 0.8937370731130253
+        },
+        {
+          "id": "C07",
+          "score": 0.4329717367276371
+        },
+        {
+          "id": "C09",
+          "score": 0.2593058626977326
+        },
+        {
+          "id": "C16",
+          "score": 0.2513929974330667
+        },
+        {
+          "id": "C08",
+          "score": 0.24129041034374377
+        },
+        {
+          "id": "C01",
+          "score": 0.21041057306687724
+        },
+        {
+          "id": "C15",
+          "score": 0.1932023994629417
+        },
+        {
+          "id": "C03",
+          "score": 0.1912072033207353
+        },
+        {
+          "id": "C14",
+          "score": 0.17869565551896485
+        },
+        {
+          "id": "C12",
+          "score": 0.16428418384773852
+        },
+        {
+          "id": "C13",
+          "score": 0.10933736254694097
+        },
+        {
+          "id": "C06",
+          "score": 0.06712290672011181
+        },
+        {
+          "id": "C10",
+          "score": 0.031298903328926354
+        },
+        {
+          "id": "C02",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.44785487117482864,
+      "vectorEntropy": 0.8468557361252768,
+      "bm25Concentration": 0.5521451288251713,
+      "vectorConcentration": 0.15314426387472324,
+      "weightBM25": 0.7828632254222954,
+      "weightVector": 0.21713677457770464,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C04",
+          "C08",
+          "C10",
+          "C09",
+          "C15",
+          "C16",
+          "C05",
+          "C13"
+        ],
+        "vector": [
+          "C04",
+          "C05",
+          "C07",
+          "C09",
+          "C16",
+          "C08",
+          "C01",
+          "C15",
+          "C03",
+          "C14",
+          "C12",
+          "C13",
+          "C06",
+          "C10",
+          "C02"
+        ],
+        "rrf": [
+          "C04",
+          "C08",
+          "C09",
+          "C05",
+          "C16",
+          "C15",
+          "C10",
+          "C13",
+          "C07",
+          "C01",
+          "C03",
+          "C14",
+          "C12",
+          "C06",
+          "C02"
+        ],
+        "minMax": [
+          "C04",
+          "C08",
+          "C05",
+          "C07",
+          "C09",
+          "C16",
+          "C15",
+          "C01",
+          "C03",
+          "C14",
+          "C12",
+          "C13",
+          "C06",
+          "C10",
+          "C02"
+        ],
+        "entropy": [
+          "C04",
+          "C08",
+          "C05",
+          "C07",
+          "C09",
+          "C16",
+          "C15",
+          "C01",
+          "C03",
+          "C14",
+          "C12",
+          "C10",
+          "C13",
+          "C06",
+          "C02"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C04": 1
+        },
+        "vector": {
+          "C04": 1
+        },
+        "rrf": {
+          "C04": 1
+        },
+        "minMax": {
+          "C04": 1
+        },
+        "entropy": {
+          "C04": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "exact",
+      "query": "What starts the SEC-42B clock?",
+      "relevantIds": [
+        "C10"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C10",
+          "score": 2.610550943278354
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C10",
+          "score": 0.6947972946376842
+        },
+        {
+          "id": "C09",
+          "score": 0.6681347945476349
+        },
+        {
+          "id": "C04",
+          "score": 0.5897020176978798
+        },
+        {
+          "id": "C05",
+          "score": 0.5846672806319063
+        },
+        {
+          "id": "C16",
+          "score": 0.5806861715522033
+        },
+        {
+          "id": "C15",
+          "score": 0.5606551123311859
+        },
+        {
+          "id": "C07",
+          "score": 0.557996496591269
+        },
+        {
+          "id": "C08",
+          "score": 0.5416059082959449
+        },
+        {
+          "id": "C06",
+          "score": 0.5374484157713053
+        },
+        {
+          "id": "C13",
+          "score": 0.5369798279771452
+        },
+        {
+          "id": "C12",
+          "score": 0.5342299295015948
+        },
+        {
+          "id": "C01",
+          "score": 0.5212152779656769
+        },
+        {
+          "id": "C14",
+          "score": 0.5143073777834372
+        },
+        {
+          "id": "C02",
+          "score": 0.5101354103098329
+        },
+        {
+          "id": "C11",
+          "score": 0.5092207723769232
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C10",
+          "score": 1
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C10",
+          "score": 1
+        },
+        {
+          "id": "C09",
+          "score": 0.8563261140728525
+        },
+        {
+          "id": "C04",
+          "score": 0.4336822586203503
+        },
+        {
+          "id": "C05",
+          "score": 0.40655201065235064
+        },
+        {
+          "id": "C16",
+          "score": 0.3850993558056937
+        },
+        {
+          "id": "C15",
+          "score": 0.2771597361976116
+        },
+        {
+          "id": "C07",
+          "score": 0.26283348572406756
+        },
+        {
+          "id": "C08",
+          "score": 0.1745109538884237
+        },
+        {
+          "id": "C06",
+          "score": 0.15210783697475647
+        },
+        {
+          "id": "C13",
+          "score": 0.14958279884788764
+        },
+        {
+          "id": "C12",
+          "score": 0.1347646610681182
+        },
+        {
+          "id": "C01",
+          "score": 0.06463374484354081
+        },
+        {
+          "id": "C14",
+          "score": 0.02740974636525714
+        },
+        {
+          "id": "C02",
+          "score": 0.004928629558131795
+        },
+        {
+          "id": "C11",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": null,
+      "vectorEntropy": 0.829653393256879,
+      "bm25Concentration": 0,
+      "vectorConcentration": 0.17034660674312097,
+      "weightBM25": 0.5,
+      "weightVector": 0.5,
+      "entropyFallbackReason": "single_candidate",
+      "rankings": {
+        "bm25": [
+          "C10"
+        ],
+        "vector": [
+          "C10",
+          "C09",
+          "C04",
+          "C05",
+          "C16",
+          "C15",
+          "C07",
+          "C08",
+          "C06",
+          "C13",
+          "C12",
+          "C01",
+          "C14",
+          "C02",
+          "C11"
+        ],
+        "rrf": [
+          "C10",
+          "C09",
+          "C04",
+          "C05",
+          "C16",
+          "C15",
+          "C07",
+          "C08",
+          "C06",
+          "C13",
+          "C12",
+          "C01",
+          "C14",
+          "C02",
+          "C11"
+        ],
+        "minMax": [
+          "C10",
+          "C09",
+          "C04",
+          "C05",
+          "C16",
+          "C15",
+          "C07",
+          "C08",
+          "C06",
+          "C13",
+          "C12",
+          "C01",
+          "C14",
+          "C02",
+          "C11"
+        ],
+        "entropy": [
+          "C10",
+          "C09",
+          "C04",
+          "C05",
+          "C16",
+          "C15",
+          "C07",
+          "C08",
+          "C06",
+          "C13",
+          "C12",
+          "C01",
+          "C14",
+          "C02",
+          "C11"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C10": 1
+        },
+        "vector": {
+          "C10": 1
+        },
+        "rrf": {
+          "C10": 1
+        },
+        "minMax": {
+          "C10": 1
+        },
+        "entropy": {
+          "C10": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "exact",
+      "query": "When does RET-30B require a purge?",
+      "relevantIds": [
+        "C16"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C16",
+          "score": 2.492039172839488
+        },
+        {
+          "id": "C04",
+          "score": 2.3167491958519513
+        },
+        {
+          "id": "C10",
+          "score": 1.6994539045000403
+        },
+        {
+          "id": "C12",
+          "score": 1.5297105894251253
+        },
+        {
+          "id": "C06",
+          "score": 1.5081906280264135
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C16",
+          "score": 0.7373318940049367
+        },
+        {
+          "id": "C15",
+          "score": 0.6603940551024454
+        },
+        {
+          "id": "C12",
+          "score": 0.5584301581499429
+        },
+        {
+          "id": "C13",
+          "score": 0.5447444649706442
+        },
+        {
+          "id": "C04",
+          "score": 0.5439181562684613
+        },
+        {
+          "id": "C08",
+          "score": 0.5385076822228497
+        },
+        {
+          "id": "C09",
+          "score": 0.5349949892441637
+        },
+        {
+          "id": "C05",
+          "score": 0.5340656124615014
+        },
+        {
+          "id": "C07",
+          "score": 0.5339133448052248
+        },
+        {
+          "id": "C10",
+          "score": 0.5319637930347098
+        },
+        {
+          "id": "C06",
+          "score": 0.5279668140281397
+        },
+        {
+          "id": "C14",
+          "score": 0.5113698062299907
+        },
+        {
+          "id": "C11",
+          "score": 0.5027759824749685
+        },
+        {
+          "id": "C03",
+          "score": 0.49923887272142725
+        },
+        {
+          "id": "C01",
+          "score": 0.4989728407187588
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C16",
+          "score": 1
+        },
+        {
+          "id": "C04",
+          "score": 0.8218323562994739
+        },
+        {
+          "id": "C10",
+          "score": 0.1944031705713055
+        },
+        {
+          "id": "C12",
+          "score": 0.02187324615375681
+        },
+        {
+          "id": "C06",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C16",
+          "score": 1
+        },
+        {
+          "id": "C15",
+          "score": 0.6772187259440134
+        },
+        {
+          "id": "C12",
+          "score": 0.2494443429417327
+        },
+        {
+          "id": "C13",
+          "score": 0.19202805020764716
+        },
+        {
+          "id": "C04",
+          "score": 0.18856139479518905
+        },
+        {
+          "id": "C08",
+          "score": 0.1658625546587682
+        },
+        {
+          "id": "C09",
+          "score": 0.1511255730746508
+        },
+        {
+          "id": "C05",
+          "score": 0.14722651084122926
+        },
+        {
+          "id": "C07",
+          "score": 0.14658769450856907
+        },
+        {
+          "id": "C10",
+          "score": 0.13840863965985573
+        },
+        {
+          "id": "C06",
+          "score": 0.1216399079860846
+        },
+        {
+          "id": "C14",
+          "score": 0.05200962724225927
+        },
+        {
+          "id": "C11",
+          "score": 0.015955516284265253
+        },
+        {
+          "id": "C03",
+          "score": 0.0011160977483370253
+        },
+        {
+          "id": "C01",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.6141210761810967,
+      "vectorEntropy": 0.7927043819517786,
+      "bm25Concentration": 0.3858789238189033,
+      "vectorConcentration": 0.2072956180482214,
+      "weightBM25": 0.6505318360499411,
+      "weightVector": 0.34946816395005886,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C16",
+          "C04",
+          "C10",
+          "C12",
+          "C06"
+        ],
+        "vector": [
+          "C16",
+          "C15",
+          "C12",
+          "C13",
+          "C04",
+          "C08",
+          "C09",
+          "C05",
+          "C07",
+          "C10",
+          "C06",
+          "C14",
+          "C11",
+          "C03",
+          "C01"
+        ],
+        "rrf": [
+          "C16",
+          "C04",
+          "C12",
+          "C10",
+          "C06",
+          "C15",
+          "C13",
+          "C08",
+          "C09",
+          "C05",
+          "C07",
+          "C14",
+          "C11",
+          "C03",
+          "C01"
+        ],
+        "minMax": [
+          "C16",
+          "C04",
+          "C15",
+          "C10",
+          "C12",
+          "C13",
+          "C08",
+          "C09",
+          "C05",
+          "C07",
+          "C06",
+          "C14",
+          "C11",
+          "C03",
+          "C01"
+        ],
+        "entropy": [
+          "C16",
+          "C04",
+          "C15",
+          "C10",
+          "C12",
+          "C13",
+          "C08",
+          "C09",
+          "C05",
+          "C07",
+          "C06",
+          "C14",
+          "C11",
+          "C03",
+          "C01"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C16": 1
+        },
+        "vector": {
+          "C16": 1
+        },
+        "rrf": {
+          "C16": 1
+        },
+        "minMax": {
+          "C16": 1
+        },
+        "entropy": {
+          "C16": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "exact",
+      "query": "What must accompany CR-08 and when is it due?",
+      "relevantIds": [
+        "C07"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C07",
+          "score": 3.203542079492446
+        },
+        {
+          "id": "C04",
+          "score": 2.978205004733306
+        },
+        {
+          "id": "C02",
+          "score": 1.9676860104870086
+        },
+        {
+          "id": "C03",
+          "score": 1.9676860104870086
+        },
+        {
+          "id": "C09",
+          "score": 0.9804027888371772
+        },
+        {
+          "id": "C10",
+          "score": 0.7453392403907471
+        },
+        {
+          "id": "C15",
+          "score": 0.7224350895976895
+        },
+        {
+          "id": "C16",
+          "score": 0.7115029066529578
+        },
+        {
+          "id": "C05",
+          "score": 0.6906019644746582
+        },
+        {
+          "id": "C12",
+          "score": 0.6708939417072479
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C07",
+          "score": 0.665348527858644
+        },
+        {
+          "id": "C15",
+          "score": 0.5466502722703259
+        },
+        {
+          "id": "C03",
+          "score": 0.5458029851697203
+        },
+        {
+          "id": "C16",
+          "score": 0.5369988294096957
+        },
+        {
+          "id": "C12",
+          "score": 0.5358218989115809
+        },
+        {
+          "id": "C13",
+          "score": 0.5338430517945184
+        },
+        {
+          "id": "C04",
+          "score": 0.5292891092593717
+        },
+        {
+          "id": "C09",
+          "score": 0.5245572779013478
+        },
+        {
+          "id": "C14",
+          "score": 0.516229525694286
+        },
+        {
+          "id": "C05",
+          "score": 0.5158667485958797
+        },
+        {
+          "id": "C01",
+          "score": 0.5156576288353728
+        },
+        {
+          "id": "C06",
+          "score": 0.5100576501834827
+        },
+        {
+          "id": "C11",
+          "score": 0.5040582160806392
+        },
+        {
+          "id": "C08",
+          "score": 0.4926890985398017
+        },
+        {
+          "id": "C10",
+          "score": 0.4899387011627368
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C07",
+          "score": 1
+        },
+        {
+          "id": "C04",
+          "score": 0.9110270900259373
+        },
+        {
+          "id": "C02",
+          "score": 0.5120300958639307
+        },
+        {
+          "id": "C03",
+          "score": 0.5120300958639307
+        },
+        {
+          "id": "C09",
+          "score": 0.12220759864439555
+        },
+        {
+          "id": "C10",
+          "score": 0.02939425243200249
+        },
+        {
+          "id": "C15",
+          "score": 0.02035069424824025
+        },
+        {
+          "id": "C16",
+          "score": 0.01603419138247227
+        },
+        {
+          "id": "C05",
+          "score": 0.007781587372277031
+        },
+        {
+          "id": "C12",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C07",
+          "score": 1
+        },
+        {
+          "id": "C15",
+          "score": 0.32330897405140857
+        },
+        {
+          "id": "C03",
+          "score": 0.3184786454628368
+        },
+        {
+          "id": "C16",
+          "score": 0.26828672676669907
+        },
+        {
+          "id": "C12",
+          "score": 0.26157712263400085
+        },
+        {
+          "id": "C13",
+          "score": 0.2502958440743162
+        },
+        {
+          "id": "C04",
+          "score": 0.2243341142161509
+        },
+        {
+          "id": "C09",
+          "score": 0.1973582517621786
+        },
+        {
+          "id": "C14",
+          "score": 0.14988227869996912
+        },
+        {
+          "id": "C05",
+          "score": 0.14781411008456258
+        },
+        {
+          "id": "C01",
+          "score": 0.14662193194696374
+        },
+        {
+          "id": "C06",
+          "score": 0.11469681830097457
+        },
+        {
+          "id": "C11",
+          "score": 0.08049443514005716
+        },
+        {
+          "id": "C08",
+          "score": 0.015679836351660165
+        },
+        {
+          "id": "C10",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.6779671557570005,
+      "vectorEntropy": 0.8635772285879265,
+      "bm25Concentration": 0.3220328442429995,
+      "vectorConcentration": 0.13642277141207348,
+      "weightBM25": 0.7024297080162423,
+      "weightVector": 0.29757029198375773,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C07",
+          "C04",
+          "C02",
+          "C03",
+          "C09",
+          "C10",
+          "C15",
+          "C16",
+          "C05",
+          "C12"
+        ],
+        "vector": [
+          "C07",
+          "C15",
+          "C03",
+          "C16",
+          "C12",
+          "C13",
+          "C04",
+          "C09",
+          "C14",
+          "C05",
+          "C01",
+          "C06",
+          "C11",
+          "C08",
+          "C10"
+        ],
+        "rrf": [
+          "C07",
+          "C03",
+          "C04",
+          "C15",
+          "C16",
+          "C09",
+          "C12",
+          "C05",
+          "C10",
+          "C02",
+          "C13",
+          "C14",
+          "C01",
+          "C06",
+          "C11",
+          "C08"
+        ],
+        "minMax": [
+          "C07",
+          "C04",
+          "C03",
+          "C02",
+          "C15",
+          "C09",
+          "C16",
+          "C12",
+          "C13",
+          "C05",
+          "C14",
+          "C01",
+          "C06",
+          "C11",
+          "C10",
+          "C08"
+        ],
+        "entropy": [
+          "C07",
+          "C04",
+          "C03",
+          "C02",
+          "C09",
+          "C15",
+          "C16",
+          "C12",
+          "C13",
+          "C05",
+          "C14",
+          "C01",
+          "C06",
+          "C11",
+          "C10",
+          "C08"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C07": 1
+        },
+        "vector": {
+          "C07": 1
+        },
+        "rrf": {
+          "C07": 1
+        },
+        "minMax": {
+          "C07": 1
+        },
+        "entropy": {
+          "C07": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "paraphrase",
+      "query": "Can we teach our prediction algorithm using parcels stripped of personal details?",
+      "relevantIds": [
+        "C11"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [],
+      "rawVectorScores": [
+        {
+          "id": "C11",
+          "score": 0.7048975036799343
+        },
+        {
+          "id": "C15",
+          "score": 0.5840989413408061
+        },
+        {
+          "id": "C14",
+          "score": 0.5794219827398215
+        },
+        {
+          "id": "C09",
+          "score": 0.5651254598311802
+        },
+        {
+          "id": "C01",
+          "score": 0.5511207299107602
+        },
+        {
+          "id": "C10",
+          "score": 0.5267893675473467
+        },
+        {
+          "id": "C04",
+          "score": 0.5264402985050125
+        },
+        {
+          "id": "C05",
+          "score": 0.5078125193795129
+        },
+        {
+          "id": "C03",
+          "score": 0.5049032100904273
+        },
+        {
+          "id": "C16",
+          "score": 0.5044107242542002
+        },
+        {
+          "id": "C02",
+          "score": 0.49267828543415776
+        },
+        {
+          "id": "C07",
+          "score": 0.48421539242744716
+        },
+        {
+          "id": "C08",
+          "score": 0.4829127884183881
+        },
+        {
+          "id": "C06",
+          "score": 0.47746200485739865
+        },
+        {
+          "id": "C13",
+          "score": 0.47137850906771533
+        }
+      ],
+      "normalizedBm25Scores": [],
+      "normalizedVectorScores": [
+        {
+          "id": "C11",
+          "score": 1
+        },
+        {
+          "id": "C15",
+          "score": 0.4827034839725736
+        },
+        {
+          "id": "C14",
+          "score": 0.46267531192279604
+        },
+        {
+          "id": "C09",
+          "score": 0.4014532133419846
+        },
+        {
+          "id": "C01",
+          "score": 0.3414806618856192
+        },
+        {
+          "id": "C10",
+          "score": 0.23728630114927704
+        },
+        {
+          "id": "C04",
+          "score": 0.23579148038356637
+        },
+        {
+          "id": "C05",
+          "score": 0.1560216134550415
+        },
+        {
+          "id": "C03",
+          "score": 0.14356305823593907
+        },
+        {
+          "id": "C16",
+          "score": 0.14145408274533755
+        },
+        {
+          "id": "C02",
+          "score": 0.09121217912835218
+        },
+        {
+          "id": "C07",
+          "score": 0.054971474080935966
+        },
+        {
+          "id": "C08",
+          "score": 0.04939332395562315
+        },
+        {
+          "id": "C06",
+          "score": 0.026051395946550517
+        },
+        {
+          "id": "C13",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": null,
+      "vectorEntropy": 0.8419849538990863,
+      "bm25Concentration": 0,
+      "vectorConcentration": 0.15801504610091366,
+      "weightBM25": 0,
+      "weightVector": 1,
+      "entropyFallbackReason": "only_vector",
+      "rankings": {
+        "bm25": [],
+        "vector": [
+          "C11",
+          "C15",
+          "C14",
+          "C09",
+          "C01",
+          "C10",
+          "C04",
+          "C05",
+          "C03",
+          "C16",
+          "C02",
+          "C07",
+          "C08",
+          "C06",
+          "C13"
+        ],
+        "rrf": [
+          "C11",
+          "C15",
+          "C14",
+          "C09",
+          "C01",
+          "C10",
+          "C04",
+          "C05",
+          "C03",
+          "C16",
+          "C02",
+          "C07",
+          "C08",
+          "C06",
+          "C13"
+        ],
+        "minMax": [
+          "C11",
+          "C15",
+          "C14",
+          "C09",
+          "C01",
+          "C10",
+          "C04",
+          "C05",
+          "C03",
+          "C16",
+          "C02",
+          "C07",
+          "C08",
+          "C06",
+          "C13"
+        ],
+        "entropy": [
+          "C11",
+          "C15",
+          "C14",
+          "C09",
+          "C01",
+          "C10",
+          "C04",
+          "C05",
+          "C03",
+          "C16",
+          "C02",
+          "C07",
+          "C08",
+          "C06",
+          "C13"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C11": null
+        },
+        "vector": {
+          "C11": 1
+        },
+        "rrf": {
+          "C11": 1
+        },
+        "minMax": {
+          "C11": 1
+        },
+        "entropy": {
+          "C11": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "paraphrase",
+      "query": "How do we avoid getting signed up for another year?",
+      "relevantIds": [
+        "C01"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C08",
+          "score": 2.3167491958519513
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C12",
+          "score": 0.6589861521915281
+        },
+        {
+          "id": "C01",
+          "score": 0.6140271502608137
+        },
+        {
+          "id": "C13",
+          "score": 0.5819139052641256
+        },
+        {
+          "id": "C16",
+          "score": 0.5496003967045046
+        },
+        {
+          "id": "C03",
+          "score": 0.54820794339093
+        },
+        {
+          "id": "C15",
+          "score": 0.545919614859072
+        },
+        {
+          "id": "C14",
+          "score": 0.5395032713123225
+        },
+        {
+          "id": "C08",
+          "score": 0.5322134593472582
+        },
+        {
+          "id": "C06",
+          "score": 0.5291616019482052
+        },
+        {
+          "id": "C11",
+          "score": 0.5250261842210644
+        },
+        {
+          "id": "C07",
+          "score": 0.5241767623955158
+        },
+        {
+          "id": "C04",
+          "score": 0.522278318253947
+        },
+        {
+          "id": "C02",
+          "score": 0.5190316596118439
+        },
+        {
+          "id": "C05",
+          "score": 0.4971521555777808
+        },
+        {
+          "id": "C10",
+          "score": 0.4937541415928998
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C08",
+          "score": 1
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C12",
+          "score": 1
+        },
+        {
+          "id": "C01",
+          "score": 0.727903801643338
+        },
+        {
+          "id": "C13",
+          "score": 0.5335513581891718
+        },
+        {
+          "id": "C16",
+          "score": 0.33798690041521745
+        },
+        {
+          "id": "C03",
+          "score": 0.3295596392051788
+        },
+        {
+          "id": "C15",
+          "score": 0.3157104551181033
+        },
+        {
+          "id": "C14",
+          "score": 0.2768781276320221
+        },
+        {
+          "id": "C08",
+          "score": 0.23275948537466762
+        },
+        {
+          "id": "C06",
+          "score": 0.2142893512402692
+        },
+        {
+          "id": "C11",
+          "score": 0.18926140591564153
+        },
+        {
+          "id": "C07",
+          "score": 0.18412062343365654
+        },
+        {
+          "id": "C04",
+          "score": 0.1726310571281275
+        },
+        {
+          "id": "C02",
+          "score": 0.15298196715857168
+        },
+        {
+          "id": "C05",
+          "score": 0.02056510704294
+        },
+        {
+          "id": "C10",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": null,
+      "vectorEntropy": 0.8843962890932712,
+      "bm25Concentration": 0,
+      "vectorConcentration": 0.11560371090672883,
+      "weightBM25": 0.5,
+      "weightVector": 0.5,
+      "entropyFallbackReason": "single_candidate",
+      "rankings": {
+        "bm25": [
+          "C08"
+        ],
+        "vector": [
+          "C12",
+          "C01",
+          "C13",
+          "C16",
+          "C03",
+          "C15",
+          "C14",
+          "C08",
+          "C06",
+          "C11",
+          "C07",
+          "C04",
+          "C02",
+          "C05",
+          "C10"
+        ],
+        "rrf": [
+          "C08",
+          "C12",
+          "C01",
+          "C13",
+          "C16",
+          "C03",
+          "C15",
+          "C14",
+          "C06",
+          "C11",
+          "C07",
+          "C04",
+          "C02",
+          "C05",
+          "C10"
+        ],
+        "minMax": [
+          "C08",
+          "C12",
+          "C01",
+          "C13",
+          "C16",
+          "C03",
+          "C15",
+          "C14",
+          "C06",
+          "C11",
+          "C07",
+          "C04",
+          "C02",
+          "C05",
+          "C10"
+        ],
+        "entropy": [
+          "C08",
+          "C12",
+          "C01",
+          "C13",
+          "C16",
+          "C03",
+          "C15",
+          "C14",
+          "C06",
+          "C11",
+          "C07",
+          "C04",
+          "C02",
+          "C05",
+          "C10"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C01": null
+        },
+        "vector": {
+          "C01": 2
+        },
+        "rrf": {
+          "C01": 3
+        },
+        "minMax": {
+          "C01": 3
+        },
+        "entropy": {
+          "C01": 3
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.6309297535714575,
+          "ndcgAt5": 0.6309297535714575,
+          "ndcgAt10": 0.6309297535714575,
+          "mrr": 0.5,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.5,
+          "ndcgAt5": 0.5,
+          "ndcgAt10": 0.5,
+          "mrr": 0.3333333333333333,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.5,
+          "ndcgAt5": 0.5,
+          "ndcgAt10": 0.5,
+          "mrr": 0.3333333333333333,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.5,
+          "ndcgAt5": 0.5,
+          "ndcgAt10": 0.5,
+          "mrr": 0.3333333333333333,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "paraphrase",
+      "query": "If I think one line on the bill is wrong, can I hold back the whole payment?",
+      "relevantIds": [
+        "C03"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C02",
+          "score": 2.492039172839488
+        },
+        {
+          "id": "C12",
+          "score": 1.8553805069158118
+        },
+        {
+          "id": "C06",
+          "score": 1.8292790226450153
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C03",
+          "score": 0.7355247179550738
+        },
+        {
+          "id": "C13",
+          "score": 0.5606061926494942
+        },
+        {
+          "id": "C07",
+          "score": 0.5504837710851431
+        },
+        {
+          "id": "C06",
+          "score": 0.5434439109624376
+        },
+        {
+          "id": "C12",
+          "score": 0.5384903185156817
+        },
+        {
+          "id": "C10",
+          "score": 0.5215097698727456
+        },
+        {
+          "id": "C11",
+          "score": 0.5213687751508981
+        },
+        {
+          "id": "C02",
+          "score": 0.5160365577400401
+        },
+        {
+          "id": "C08",
+          "score": 0.515259700514075
+        },
+        {
+          "id": "C04",
+          "score": 0.5083061552019301
+        },
+        {
+          "id": "C01",
+          "score": 0.5068865636370256
+        },
+        {
+          "id": "C15",
+          "score": 0.5039109922446517
+        },
+        {
+          "id": "C09",
+          "score": 0.5017225854337822
+        },
+        {
+          "id": "C05",
+          "score": 0.5009686844613115
+        },
+        {
+          "id": "C14",
+          "score": 0.4987561661871963
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C02",
+          "score": 1
+        },
+        {
+          "id": "C12",
+          "score": 0.039383001924810326
+        },
+        {
+          "id": "C06",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C03",
+          "score": 1
+        },
+        {
+          "id": "C13",
+          "score": 0.2612256822136338
+        },
+        {
+          "id": "C07",
+          "score": 0.21847329179366431
+        },
+        {
+          "id": "C06",
+          "score": 0.1887402040582321
+        },
+        {
+          "id": "C12",
+          "score": 0.16781853853395146
+        },
+        {
+          "id": "C10",
+          "score": 0.09610061604742322
+        },
+        {
+          "id": "C11",
+          "score": 0.09550512006286482
+        },
+        {
+          "id": "C02",
+          "score": 0.07298431917506122
+        },
+        {
+          "id": "C08",
+          "score": 0.06970323636163626
+        },
+        {
+          "id": "C04",
+          "score": 0.0403347021529126
+        },
+        {
+          "id": "C01",
+          "score": 0.03433900908343646
+        },
+        {
+          "id": "C15",
+          "score": 0.021771582496771382
+        },
+        {
+          "id": "C09",
+          "score": 0.012528772188859467
+        },
+        {
+          "id": "C05",
+          "score": 0.009344645889815107
+        },
+        {
+          "id": "C14",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.14671409511493272,
+      "vectorEntropy": 0.7172463793758331,
+      "bm25Concentration": 0.8532859048850673,
+      "vectorConcentration": 0.28275362062416687,
+      "weightBM25": 0.751105824863425,
+      "weightVector": 0.24889417513657497,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C02",
+          "C12",
+          "C06"
+        ],
+        "vector": [
+          "C03",
+          "C13",
+          "C07",
+          "C06",
+          "C12",
+          "C10",
+          "C11",
+          "C02",
+          "C08",
+          "C04",
+          "C01",
+          "C15",
+          "C09",
+          "C05",
+          "C14"
+        ],
+        "rrf": [
+          "C12",
+          "C06",
+          "C02",
+          "C03",
+          "C13",
+          "C07",
+          "C10",
+          "C11",
+          "C08",
+          "C04",
+          "C01",
+          "C15",
+          "C09",
+          "C05",
+          "C14"
+        ],
+        "minMax": [
+          "C02",
+          "C03",
+          "C13",
+          "C07",
+          "C12",
+          "C06",
+          "C10",
+          "C11",
+          "C08",
+          "C04",
+          "C01",
+          "C15",
+          "C09",
+          "C05",
+          "C14"
+        ],
+        "entropy": [
+          "C02",
+          "C03",
+          "C12",
+          "C13",
+          "C07",
+          "C06",
+          "C10",
+          "C11",
+          "C08",
+          "C04",
+          "C01",
+          "C15",
+          "C09",
+          "C05",
+          "C14"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C03": null
+        },
+        "vector": {
+          "C03": 1
+        },
+        "rrf": {
+          "C03": 4
+        },
+        "minMax": {
+          "C03": 2
+        },
+        "entropy": {
+          "C03": 2
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 0,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0.43067655807339306,
+          "ndcgAt10": 0.43067655807339306,
+          "mrr": 0.25,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.6309297535714575,
+          "ndcgAt5": 0.6309297535714575,
+          "ndcgAt10": 0.6309297535714575,
+          "mrr": 0.5,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.6309297535714575,
+          "ndcgAt5": 0.6309297535714575,
+          "ndcgAt10": 0.6309297535714575,
+          "mrr": 0.5,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "paraphrase",
+      "query": "Once we part ways, how long can I still pull a copy of my shipping history?",
+      "relevantIds": [
+        "C14"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [],
+      "rawVectorScores": [
+        {
+          "id": "C14",
+          "score": 0.7272852806433606
+        },
+        {
+          "id": "C15",
+          "score": 0.6847974665763803
+        },
+        {
+          "id": "C11",
+          "score": 0.6659227223794352
+        },
+        {
+          "id": "C16",
+          "score": 0.5924326930316087
+        },
+        {
+          "id": "C01",
+          "score": 0.5883246052261483
+        },
+        {
+          "id": "C09",
+          "score": 0.5859484270063958
+        },
+        {
+          "id": "C04",
+          "score": 0.5594722888137931
+        },
+        {
+          "id": "C12",
+          "score": 0.5525524951286637
+        },
+        {
+          "id": "C03",
+          "score": 0.5384991345433734
+        },
+        {
+          "id": "C07",
+          "score": 0.528848490826724
+        },
+        {
+          "id": "C13",
+          "score": 0.5210365576725794
+        },
+        {
+          "id": "C08",
+          "score": 0.5173778991569847
+        },
+        {
+          "id": "C10",
+          "score": 0.5125961216313583
+        },
+        {
+          "id": "C05",
+          "score": 0.5116114209504969
+        },
+        {
+          "id": "C02",
+          "score": 0.5068443304189749
+        }
+      ],
+      "normalizedBm25Scores": [],
+      "normalizedVectorScores": [
+        {
+          "id": "C14",
+          "score": 1
+        },
+        {
+          "id": "C15",
+          "score": 0.8072598851359868
+        },
+        {
+          "id": "C11",
+          "score": 0.7216372085065647
+        },
+        {
+          "id": "C16",
+          "score": 0.38825981527258824
+        },
+        {
+          "id": "C01",
+          "score": 0.369624040924497
+        },
+        {
+          "id": "C09",
+          "score": 0.3588448358025188
+        },
+        {
+          "id": "C04",
+          "score": 0.23873948257457803
+        },
+        {
+          "id": "C12",
+          "score": 0.20734879187901634
+        },
+        {
+          "id": "C03",
+          "score": 0.1435976577499653
+        },
+        {
+          "id": "C07",
+          "score": 0.09981884212235152
+        },
+        {
+          "id": "C13",
+          "score": 0.0643810836378553
+        },
+        {
+          "id": "C08",
+          "score": 0.04778408334425953
+        },
+        {
+          "id": "C10",
+          "score": 0.026092208396528052
+        },
+        {
+          "id": "C05",
+          "score": 0.021625249422440002
+        },
+        {
+          "id": "C02",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": null,
+      "vectorEntropy": 0.8169047825524776,
+      "bm25Concentration": 0,
+      "vectorConcentration": 0.18309521744752244,
+      "weightBM25": 0,
+      "weightVector": 1,
+      "entropyFallbackReason": "only_vector",
+      "rankings": {
+        "bm25": [],
+        "vector": [
+          "C14",
+          "C15",
+          "C11",
+          "C16",
+          "C01",
+          "C09",
+          "C04",
+          "C12",
+          "C03",
+          "C07",
+          "C13",
+          "C08",
+          "C10",
+          "C05",
+          "C02"
+        ],
+        "rrf": [
+          "C14",
+          "C15",
+          "C11",
+          "C16",
+          "C01",
+          "C09",
+          "C04",
+          "C12",
+          "C03",
+          "C07",
+          "C13",
+          "C08",
+          "C10",
+          "C05",
+          "C02"
+        ],
+        "minMax": [
+          "C14",
+          "C15",
+          "C11",
+          "C16",
+          "C01",
+          "C09",
+          "C04",
+          "C12",
+          "C03",
+          "C07",
+          "C13",
+          "C08",
+          "C10",
+          "C05",
+          "C02"
+        ],
+        "entropy": [
+          "C14",
+          "C15",
+          "C11",
+          "C16",
+          "C01",
+          "C09",
+          "C04",
+          "C12",
+          "C03",
+          "C07",
+          "C13",
+          "C08",
+          "C10",
+          "C05",
+          "C02"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C14": null
+        },
+        "vector": {
+          "C14": 1
+        },
+        "rrf": {
+          "C14": 1
+        },
+        "minMax": {
+          "C14": 1
+        },
+        "entropy": {
+          "C14": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "contrast",
+      "query": "Only the staging environment is down. Is four hours the deadline to fix it?",
+      "relevantIds": [
+        "C05"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C05",
+          "score": 3.4576018667904007
+        },
+        {
+          "id": "C08",
+          "score": 3.3314388181964167
+        },
+        {
+          "id": "C16",
+          "score": 1.9676860104870086
+        },
+        {
+          "id": "C06",
+          "score": 1.8292790226450153
+        },
+        {
+          "id": "C10",
+          "score": 1.2134355547948241
+        },
+        {
+          "id": "C09",
+          "score": 1.1761468821762893
+        },
+        {
+          "id": "C04",
+          "score": 1.0768707092376106
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C05",
+          "score": 0.7142302950107227
+        },
+        {
+          "id": "C04",
+          "score": 0.697160618421219
+        },
+        {
+          "id": "C06",
+          "score": 0.6529037584664147
+        },
+        {
+          "id": "C08",
+          "score": 0.6517978536711482
+        },
+        {
+          "id": "C07",
+          "score": 0.5994645924420446
+        },
+        {
+          "id": "C10",
+          "score": 0.5951741011277049
+        },
+        {
+          "id": "C16",
+          "score": 0.592750772713481
+        },
+        {
+          "id": "C09",
+          "score": 0.5794217923413487
+        },
+        {
+          "id": "C15",
+          "score": 0.5718603893647843
+        },
+        {
+          "id": "C13",
+          "score": 0.5633983358083967
+        },
+        {
+          "id": "C12",
+          "score": 0.5604692006890574
+        },
+        {
+          "id": "C14",
+          "score": 0.5478813524068324
+        },
+        {
+          "id": "C02",
+          "score": 0.5449977756506498
+        },
+        {
+          "id": "C03",
+          "score": 0.5444259535195884
+        },
+        {
+          "id": "C01",
+          "score": 0.543269763172025
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C05",
+          "score": 1
+        },
+        {
+          "id": "C08",
+          "score": 0.9470065957704902
+        },
+        {
+          "id": "C16",
+          "score": 0.37417719276001243
+        },
+        {
+          "id": "C06",
+          "score": 0.31604085619680927
+        },
+        {
+          "id": "C10",
+          "score": 0.057362564909509445
+        },
+        {
+          "id": "C09",
+          "score": 0.041699867128519856
+        },
+        {
+          "id": "C04",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C05",
+          "score": 1
+        },
+        {
+          "id": "C04",
+          "score": 0.9001542846999974
+        },
+        {
+          "id": "C06",
+          "score": 0.6412824885092779
+        },
+        {
+          "id": "C08",
+          "score": 0.6348137159605943
+        },
+        {
+          "id": "C07",
+          "score": 0.3287005992882603
+        },
+        {
+          "id": "C10",
+          "score": 0.30360421436131185
+        },
+        {
+          "id": "C16",
+          "score": 0.289429431514296
+        },
+        {
+          "id": "C09",
+          "score": 0.21146418287604163
+        },
+        {
+          "id": "C15",
+          "score": 0.1672352436276623
+        },
+        {
+          "id": "C13",
+          "score": 0.11773812598666414
+        },
+        {
+          "id": "C12",
+          "score": 0.10060472631928945
+        },
+        {
+          "id": "C14",
+          "score": 0.026974584047027222
+        },
+        {
+          "id": "C02",
+          "score": 0.010107669062793645
+        },
+        {
+          "id": "C03",
+          "score": 0.006762907994777982
+        },
+        {
+          "id": "C01",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.7201030140137159,
+      "vectorEntropy": 0.8116124414389344,
+      "bm25Concentration": 0.2798969859862841,
+      "vectorConcentration": 0.1883875585610656,
+      "weightBM25": 0.5977070762752514,
+      "weightVector": 0.40229292372474856,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C05",
+          "C08",
+          "C16",
+          "C06",
+          "C10",
+          "C09",
+          "C04"
+        ],
+        "vector": [
+          "C05",
+          "C04",
+          "C06",
+          "C08",
+          "C07",
+          "C10",
+          "C16",
+          "C09",
+          "C15",
+          "C13",
+          "C12",
+          "C14",
+          "C02",
+          "C03",
+          "C01"
+        ],
+        "rrf": [
+          "C05",
+          "C08",
+          "C06",
+          "C04",
+          "C16",
+          "C10",
+          "C09",
+          "C07",
+          "C15",
+          "C13",
+          "C12",
+          "C14",
+          "C02",
+          "C03",
+          "C01"
+        ],
+        "minMax": [
+          "C05",
+          "C08",
+          "C06",
+          "C04",
+          "C16",
+          "C10",
+          "C07",
+          "C09",
+          "C15",
+          "C13",
+          "C12",
+          "C14",
+          "C02",
+          "C03",
+          "C01"
+        ],
+        "entropy": [
+          "C05",
+          "C08",
+          "C06",
+          "C04",
+          "C16",
+          "C10",
+          "C07",
+          "C09",
+          "C15",
+          "C13",
+          "C12",
+          "C14",
+          "C02",
+          "C03",
+          "C01"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C05": 1
+        },
+        "vector": {
+          "C05": 1
+        },
+        "rrf": {
+          "C05": 1
+        },
+        "minMax": {
+          "C05": 1
+        },
+        "entropy": {
+          "C05": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "contrast",
+      "query": "Someone definitely leaked shipment records. How soon must the client hear about it?",
+      "relevantIds": [
+        "C09"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C09",
+          "score": 3.7509960310545214
+        },
+        {
+          "id": "C11",
+          "score": 3.51925453252065
+        },
+        {
+          "id": "C15",
+          "score": 3.493028331815034
+        },
+        {
+          "id": "C14",
+          "score": 2.8584323938860576
+        },
+        {
+          "id": "C10",
+          "score": 0.7453392403907471
+        },
+        {
+          "id": "C07",
+          "score": 0.7115029066529578
+        },
+        {
+          "id": "C16",
+          "score": 0.7115029066529578
+        },
+        {
+          "id": "C05",
+          "score": 0.6906019644746582
+        },
+        {
+          "id": "C12",
+          "score": 0.6708939417072479
+        },
+        {
+          "id": "C04",
+          "score": 0.6614558088813547
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C09",
+          "score": 0.7705075724405378
+        },
+        {
+          "id": "C10",
+          "score": 0.6928303721968214
+        },
+        {
+          "id": "C04",
+          "score": 0.6539439258205543
+        },
+        {
+          "id": "C15",
+          "score": 0.6469113606751326
+        },
+        {
+          "id": "C14",
+          "score": 0.6441377525162556
+        },
+        {
+          "id": "C11",
+          "score": 0.6169892332686743
+        },
+        {
+          "id": "C07",
+          "score": 0.6164466907469619
+        },
+        {
+          "id": "C05",
+          "score": 0.6159679380269726
+        },
+        {
+          "id": "C08",
+          "score": 0.5867023899995599
+        },
+        {
+          "id": "C13",
+          "score": 0.5850191607827852
+        },
+        {
+          "id": "C16",
+          "score": 0.5821060053866681
+        },
+        {
+          "id": "C01",
+          "score": 0.5732882324761822
+        },
+        {
+          "id": "C03",
+          "score": 0.5721134778489981
+        },
+        {
+          "id": "C06",
+          "score": 0.5632727648222556
+        },
+        {
+          "id": "C02",
+          "score": 0.5205674549186828
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C09",
+          "score": 1
+        },
+        {
+          "id": "C11",
+          "score": 0.9249915903762321
+        },
+        {
+          "id": "C15",
+          "score": 0.9165028837015644
+        },
+        {
+          "id": "C14",
+          "score": 0.7111014672142254
+        },
+        {
+          "id": "C10",
+          "score": 0.027150781500552598
+        },
+        {
+          "id": "C07",
+          "score": 0.016198882090099554
+        },
+        {
+          "id": "C16",
+          "score": 0.016198882090099554
+        },
+        {
+          "id": "C05",
+          "score": 0.0094338165219944
+        },
+        {
+          "id": "C12",
+          "score": 0.0030548664678832042
+        },
+        {
+          "id": "C04",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C09",
+          "score": 1
+        },
+        {
+          "id": "C10",
+          "score": 0.6892167571421414
+        },
+        {
+          "id": "C04",
+          "score": 0.5336337048421564
+        },
+        {
+          "id": "C15",
+          "score": 0.505496704607263
+        },
+        {
+          "id": "C14",
+          "score": 0.494399613886585
+        },
+        {
+          "id": "C11",
+          "score": 0.38577951913445924
+        },
+        {
+          "id": "C07",
+          "score": 0.3836088291024161
+        },
+        {
+          "id": "C05",
+          "score": 0.3816933594101709
+        },
+        {
+          "id": "C08",
+          "score": 0.26460312068587466
+        },
+        {
+          "id": "C13",
+          "score": 0.25786859069739615
+        },
+        {
+          "id": "C16",
+          "score": 0.24621317729277417
+        },
+        {
+          "id": "C01",
+          "score": 0.21093363514518404
+        },
+        {
+          "id": "C03",
+          "score": 0.2062334908112863
+        },
+        {
+          "id": "C06",
+          "score": 0.1708621662140277
+        },
+        {
+          "id": "C02",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.6416559961327217,
+      "vectorEntropy": 0.9275299986564132,
+      "bm25Concentration": 0.35834400386727827,
+      "vectorConcentration": 0.07247000134358683,
+      "weightBM25": 0.8317835528394304,
+      "weightVector": 0.1682164471605696,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C09",
+          "C11",
+          "C15",
+          "C14",
+          "C10",
+          "C07",
+          "C16",
+          "C05",
+          "C12",
+          "C04"
+        ],
+        "vector": [
+          "C09",
+          "C10",
+          "C04",
+          "C15",
+          "C14",
+          "C11",
+          "C07",
+          "C05",
+          "C08",
+          "C13",
+          "C16",
+          "C01",
+          "C03",
+          "C06",
+          "C02"
+        ],
+        "rrf": [
+          "C09",
+          "C10",
+          "C15",
+          "C11",
+          "C14",
+          "C04",
+          "C07",
+          "C05",
+          "C16",
+          "C12",
+          "C08",
+          "C13",
+          "C01",
+          "C03",
+          "C06",
+          "C02"
+        ],
+        "minMax": [
+          "C09",
+          "C15",
+          "C11",
+          "C14",
+          "C10",
+          "C04",
+          "C07",
+          "C05",
+          "C08",
+          "C16",
+          "C13",
+          "C01",
+          "C03",
+          "C06",
+          "C12",
+          "C02"
+        ],
+        "entropy": [
+          "C09",
+          "C15",
+          "C11",
+          "C14",
+          "C10",
+          "C04",
+          "C07",
+          "C05",
+          "C16",
+          "C08",
+          "C13",
+          "C01",
+          "C03",
+          "C06",
+          "C12",
+          "C02"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C09": 1
+        },
+        "vector": {
+          "C09": 1
+        },
+        "rrf": {
+          "C09": 1
+        },
+        "minMax": {
+          "C09": 1
+        },
+        "entropy": {
+          "C09": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q11",
+      "category": "contrast",
+      "query": "Does Sunday downtime count if we got only 48 hours of warning?",
+      "relevantIds": [
+        "C08"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C06",
+          "score": 5.65421884652338
+        },
+        {
+          "id": "C08",
+          "score": 5.160717840841432
+        },
+        {
+          "id": "C10",
+          "score": 2.912889459294864
+        },
+        {
+          "id": "C16",
+          "score": 1.9676860104870086
+        },
+        {
+          "id": "C05",
+          "score": 1.5477181381292031
+        },
+        {
+          "id": "C12",
+          "score": 1.5297105894251253
+        },
+        {
+          "id": "C09",
+          "score": 1.1761468821762893
+        },
+        {
+          "id": "C04",
+          "score": 1.0768707092376106
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C08",
+          "score": 0.7643234958719739
+        },
+        {
+          "id": "C05",
+          "score": 0.6675526651851738
+        },
+        {
+          "id": "C06",
+          "score": 0.6660191162424082
+        },
+        {
+          "id": "C04",
+          "score": 0.6647592977868269
+        },
+        {
+          "id": "C07",
+          "score": 0.6343738192141715
+        },
+        {
+          "id": "C10",
+          "score": 0.6255246415420818
+        },
+        {
+          "id": "C16",
+          "score": 0.5992884734758597
+        },
+        {
+          "id": "C09",
+          "score": 0.5982909098815983
+        },
+        {
+          "id": "C14",
+          "score": 0.5786179368668317
+        },
+        {
+          "id": "C12",
+          "score": 0.5767368337011418
+        },
+        {
+          "id": "C15",
+          "score": 0.5753591748741231
+        },
+        {
+          "id": "C01",
+          "score": 0.5706375096630956
+        },
+        {
+          "id": "C13",
+          "score": 0.5658688877483472
+        },
+        {
+          "id": "C03",
+          "score": 0.5554010934362946
+        },
+        {
+          "id": "C11",
+          "score": 0.5256098498359112
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C06",
+          "score": 1
+        },
+        {
+          "id": "C08",
+          "score": 0.8921862635568334
+        },
+        {
+          "id": "C10",
+          "score": 0.4011097026030355
+        },
+        {
+          "id": "C16",
+          "score": 0.19461384070682133
+        },
+        {
+          "id": "C05",
+          "score": 0.1028646750847295
+        },
+        {
+          "id": "C12",
+          "score": 0.09893061803597818
+        },
+        {
+          "id": "C09",
+          "score": 0.02168857818132803
+        },
+        {
+          "id": "C04",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C08",
+          "score": 1
+        },
+        {
+          "id": "C05",
+          "score": 0.5946154218926349
+        },
+        {
+          "id": "C06",
+          "score": 0.5881912020450025
+        },
+        {
+          "id": "C04",
+          "score": 0.5829136719309889
+        },
+        {
+          "id": "C07",
+          "score": 0.45562526979219775
+        },
+        {
+          "id": "C10",
+          "score": 0.41855500665879963
+        },
+        {
+          "id": "C16",
+          "score": 0.3086485622561258
+        },
+        {
+          "id": "C09",
+          "score": 0.3044696491071444
+        },
+        {
+          "id": "C14",
+          "score": 0.22205721336480505
+        },
+        {
+          "id": "C12",
+          "score": 0.21417704732936307
+        },
+        {
+          "id": "C15",
+          "score": 0.20840586981230333
+        },
+        {
+          "id": "C01",
+          "score": 0.1886262497971398
+        },
+        {
+          "id": "C13",
+          "score": 0.1686499225367034
+        },
+        {
+          "id": "C03",
+          "score": 0.12479908080279097
+        },
+        {
+          "id": "C11",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.7160365620286212,
+      "vectorEntropy": 0.913003504722409,
+      "bm25Concentration": 0.2839634379713788,
+      "vectorConcentration": 0.08699649527759101,
+      "weightBM25": 0.765482771911102,
+      "weightVector": 0.23451722808889797,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C06",
+          "C08",
+          "C10",
+          "C16",
+          "C05",
+          "C12",
+          "C09",
+          "C04"
+        ],
+        "vector": [
+          "C08",
+          "C05",
+          "C06",
+          "C04",
+          "C07",
+          "C10",
+          "C16",
+          "C09",
+          "C14",
+          "C12",
+          "C15",
+          "C01",
+          "C13",
+          "C03",
+          "C11"
+        ],
+        "rrf": [
+          "C08",
+          "C06",
+          "C05",
+          "C10",
+          "C16",
+          "C04",
+          "C09",
+          "C12",
+          "C07",
+          "C14",
+          "C15",
+          "C01",
+          "C13",
+          "C03",
+          "C11"
+        ],
+        "minMax": [
+          "C08",
+          "C06",
+          "C10",
+          "C05",
+          "C04",
+          "C16",
+          "C07",
+          "C09",
+          "C12",
+          "C14",
+          "C15",
+          "C01",
+          "C13",
+          "C03",
+          "C11"
+        ],
+        "entropy": [
+          "C08",
+          "C06",
+          "C10",
+          "C16",
+          "C05",
+          "C04",
+          "C12",
+          "C07",
+          "C09",
+          "C14",
+          "C15",
+          "C01",
+          "C13",
+          "C03",
+          "C11"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C08": 2
+        },
+        "vector": {
+          "C08": 1
+        },
+        "rrf": {
+          "C08": 1
+        },
+        "minMax": {
+          "C08": 1
+        },
+        "entropy": {
+          "C08": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.6309297535714575,
+          "ndcgAt5": 0.6309297535714575,
+          "ndcgAt10": 0.6309297535714575,
+          "mrr": 0.5,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q12",
+      "category": "contrast",
+      "query": "Is exactly 99.90% uptime low enough for compensation?",
+      "relevantIds": [
+        "C06"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C06",
+          "score": 2.3167491958519513
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C06",
+          "score": 0.7252137412370956
+        },
+        {
+          "id": "C08",
+          "score": 0.6547588902928253
+        },
+        {
+          "id": "C04",
+          "score": 0.6424955390796794
+        },
+        {
+          "id": "C07",
+          "score": 0.6275002646024451
+        },
+        {
+          "id": "C05",
+          "score": 0.6058848388903314
+        },
+        {
+          "id": "C10",
+          "score": 0.5867357880359517
+        },
+        {
+          "id": "C16",
+          "score": 0.5859895636966729
+        },
+        {
+          "id": "C13",
+          "score": 0.5653218657868588
+        },
+        {
+          "id": "C15",
+          "score": 0.5570767869302262
+        },
+        {
+          "id": "C12",
+          "score": 0.553334066123501
+        },
+        {
+          "id": "C09",
+          "score": 0.5479319290189678
+        },
+        {
+          "id": "C02",
+          "score": 0.543484353298303
+        },
+        {
+          "id": "C03",
+          "score": 0.5401946572307839
+        },
+        {
+          "id": "C11",
+          "score": 0.5275412892336357
+        },
+        {
+          "id": "C01",
+          "score": 0.5260437667421337
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C06",
+          "score": 1
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C06",
+          "score": 1
+        },
+        {
+          "id": "C08",
+          "score": 0.6462576694959988
+        },
+        {
+          "id": "C04",
+          "score": 0.5846853805792468
+        },
+        {
+          "id": "C07",
+          "score": 0.5093965499447197
+        },
+        {
+          "id": "C05",
+          "score": 0.4008690182877807
+        },
+        {
+          "id": "C10",
+          "score": 0.3047247530543478
+        },
+        {
+          "id": "C16",
+          "score": 0.30097808219609695
+        },
+        {
+          "id": "C13",
+          "score": 0.19720893746320525
+        },
+        {
+          "id": "C15",
+          "score": 0.15581173952943148
+        },
+        {
+          "id": "C12",
+          "score": 0.13702014799453424
+        },
+        {
+          "id": "C09",
+          "score": 0.10989689752351589
+        },
+        {
+          "id": "C02",
+          "score": 0.08756634427650882
+        },
+        {
+          "id": "C03",
+          "score": 0.07104931616591688
+        },
+        {
+          "id": "C11",
+          "score": 0.007518816504843783
+        },
+        {
+          "id": "C01",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": null,
+      "vectorEntropy": 0.8504039732129222,
+      "bm25Concentration": 0,
+      "vectorConcentration": 0.14959602678707784,
+      "weightBM25": 0.5,
+      "weightVector": 0.5,
+      "entropyFallbackReason": "single_candidate",
+      "rankings": {
+        "bm25": [
+          "C06"
+        ],
+        "vector": [
+          "C06",
+          "C08",
+          "C04",
+          "C07",
+          "C05",
+          "C10",
+          "C16",
+          "C13",
+          "C15",
+          "C12",
+          "C09",
+          "C02",
+          "C03",
+          "C11",
+          "C01"
+        ],
+        "rrf": [
+          "C06",
+          "C08",
+          "C04",
+          "C07",
+          "C05",
+          "C10",
+          "C16",
+          "C13",
+          "C15",
+          "C12",
+          "C09",
+          "C02",
+          "C03",
+          "C11",
+          "C01"
+        ],
+        "minMax": [
+          "C06",
+          "C08",
+          "C04",
+          "C07",
+          "C05",
+          "C10",
+          "C16",
+          "C13",
+          "C15",
+          "C12",
+          "C09",
+          "C02",
+          "C03",
+          "C11",
+          "C01"
+        ],
+        "entropy": [
+          "C06",
+          "C08",
+          "C04",
+          "C07",
+          "C05",
+          "C10",
+          "C16",
+          "C13",
+          "C15",
+          "C12",
+          "C09",
+          "C02",
+          "C03",
+          "C11",
+          "C01"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C06": 1
+        },
+        "vector": {
+          "C06": 1
+        },
+        "rrf": {
+          "C06": 1
+        },
+        "minMax": {
+          "C06": 1
+        },
+        "entropy": {
+          "C06": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q13",
+      "category": "multi",
+      "query": "Production availability was 99.80%. What rupee credit can we claim and how do we file?",
+      "relevantIds": [
+        "C02",
+        "C06",
+        "C07"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C06",
+          "score": 8.474447195855893
+        },
+        {
+          "id": "C07",
+          "score": 4.305665417690892
+        },
+        {
+          "id": "C08",
+          "score": 2.5850613372640243
+        },
+        {
+          "id": "C02",
+          "score": 1.158348947010948
+        },
+        {
+          "id": "C12",
+          "score": 1.0922362841613338
+        },
+        {
+          "id": "C04",
+          "score": 1.0768707092376106
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C06",
+          "score": 0.7220132047621783
+        },
+        {
+          "id": "C07",
+          "score": 0.6845187531767399
+        },
+        {
+          "id": "C04",
+          "score": 0.5970026623211879
+        },
+        {
+          "id": "C02",
+          "score": 0.5846706086355338
+        },
+        {
+          "id": "C08",
+          "score": 0.5783620816026595
+        },
+        {
+          "id": "C12",
+          "score": 0.572642044717148
+        },
+        {
+          "id": "C03",
+          "score": 0.5525799237326854
+        },
+        {
+          "id": "C05",
+          "score": 0.5490318968963982
+        },
+        {
+          "id": "C13",
+          "score": 0.5469223911336228
+        },
+        {
+          "id": "C16",
+          "score": 0.5264154171543148
+        },
+        {
+          "id": "C14",
+          "score": 0.5212060915318013
+        },
+        {
+          "id": "C09",
+          "score": 0.519067417023101
+        },
+        {
+          "id": "C15",
+          "score": 0.515982764896252
+        },
+        {
+          "id": "C01",
+          "score": 0.510841878060052
+        },
+        {
+          "id": "C10",
+          "score": 0.5056305892726073
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C06",
+          "score": 1
+        },
+        {
+          "id": "C07",
+          "score": 0.4364665528357772
+        },
+        {
+          "id": "C08",
+          "score": 0.20387631418946853
+        },
+        {
+          "id": "C02",
+          "score": 0.011014179835886258
+        },
+        {
+          "id": "C12",
+          "score": 0.002077109300798503
+        },
+        {
+          "id": "C04",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C06",
+          "score": 1
+        },
+        {
+          "id": "C07",
+          "score": 0.8267215159563245
+        },
+        {
+          "id": "C04",
+          "score": 0.4222708596152655
+        },
+        {
+          "id": "C02",
+          "score": 0.3652789720842244
+        },
+        {
+          "id": "C08",
+          "score": 0.3361244717626476
+        },
+        {
+          "id": "C12",
+          "score": 0.3096896453207463
+        },
+        {
+          "id": "C03",
+          "score": 0.21697368965549316
+        },
+        {
+          "id": "C05",
+          "score": 0.2005766846176361
+        },
+        {
+          "id": "C13",
+          "score": 0.19082772323271824
+        },
+        {
+          "id": "C16",
+          "score": 0.09605590465149594
+        },
+        {
+          "id": "C14",
+          "score": 0.07198130138113941
+        },
+        {
+          "id": "C09",
+          "score": 0.062097538289259284
+        },
+        {
+          "id": "C15",
+          "score": 0.04784199322215748
+        },
+        {
+          "id": "C01",
+          "score": 0.024083675925878012
+        },
+        {
+          "id": "C10",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.533318862888969,
+      "vectorEntropy": 0.8293297665603727,
+      "bm25Concentration": 0.466681137111031,
+      "vectorConcentration": 0.17067023343962728,
+      "weightBM25": 0.7322195552946379,
+      "weightVector": 0.2677804447053621,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C06",
+          "C07",
+          "C08",
+          "C02",
+          "C12",
+          "C04"
+        ],
+        "vector": [
+          "C06",
+          "C07",
+          "C04",
+          "C02",
+          "C08",
+          "C12",
+          "C03",
+          "C05",
+          "C13",
+          "C16",
+          "C14",
+          "C09",
+          "C15",
+          "C01",
+          "C10"
+        ],
+        "rrf": [
+          "C06",
+          "C07",
+          "C08",
+          "C02",
+          "C04",
+          "C12",
+          "C03",
+          "C05",
+          "C13",
+          "C16",
+          "C14",
+          "C09",
+          "C15",
+          "C01",
+          "C10"
+        ],
+        "minMax": [
+          "C06",
+          "C07",
+          "C08",
+          "C04",
+          "C02",
+          "C12",
+          "C03",
+          "C05",
+          "C13",
+          "C16",
+          "C14",
+          "C09",
+          "C15",
+          "C01",
+          "C10"
+        ],
+        "entropy": [
+          "C06",
+          "C07",
+          "C08",
+          "C04",
+          "C02",
+          "C12",
+          "C03",
+          "C05",
+          "C13",
+          "C16",
+          "C14",
+          "C09",
+          "C15",
+          "C01",
+          "C10"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C02": 4,
+          "C06": 1,
+          "C07": 2
+        },
+        "vector": {
+          "C02": 4,
+          "C06": 1,
+          "C07": 2
+        },
+        "rrf": {
+          "C02": 4,
+          "C06": 1,
+          "C07": 2
+        },
+        "minMax": {
+          "C02": 5,
+          "C06": 1,
+          "C07": 2
+        },
+        "entropy": {
+          "C02": 5,
+          "C06": 1,
+          "C07": 2
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0.6666666666666666,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.6,
+          "ndcgAt3": 0.7653606369886217,
+          "ndcgAt5": 0.9674679834891693,
+          "ndcgAt10": 0.9674679834891693,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 0.6666666666666666,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.6,
+          "ndcgAt3": 0.7653606369886217,
+          "ndcgAt5": 0.9674679834891693,
+          "ndcgAt10": 0.9674679834891693,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 0.6666666666666666,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.6,
+          "ndcgAt3": 0.7653606369886217,
+          "ndcgAt5": 0.9674679834891693,
+          "ndcgAt10": 0.9674679834891693,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 0.6666666666666666,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.6,
+          "ndcgAt3": 0.7653606369886217,
+          "ndcgAt5": 0.9469024295259745,
+          "ndcgAt10": 0.9469024295259745,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 0.6666666666666666,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.6,
+          "ndcgAt3": 0.7653606369886217,
+          "ndcgAt5": 0.9469024295259745,
+          "ndcgAt10": 0.9469024295259745,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q14",
+      "category": "multi",
+      "query": "If we walk away early for convenience, how much is the exit charge in rupees and how much warning is needed?",
+      "relevantIds": [
+        "C02",
+        "C12"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C12",
+          "score": 5.7222317124962085
+        },
+        {
+          "id": "C13",
+          "score": 2.9902843441446074
+        },
+        {
+          "id": "C14",
+          "score": 1.2134355547948241
+        },
+        {
+          "id": "C02",
+          "score": 1.158348947010948
+        },
+        {
+          "id": "C03",
+          "score": 1.158348947010948
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C12",
+          "score": 0.7307289313098321
+        },
+        {
+          "id": "C13",
+          "score": 0.6544220410648187
+        },
+        {
+          "id": "C02",
+          "score": 0.5899224813275121
+        },
+        {
+          "id": "C06",
+          "score": 0.5575464860734238
+        },
+        {
+          "id": "C03",
+          "score": 0.5566650766662199
+        },
+        {
+          "id": "C14",
+          "score": 0.5539306354235176
+        },
+        {
+          "id": "C08",
+          "score": 0.5537207008468912
+        },
+        {
+          "id": "C01",
+          "score": 0.5476163702853932
+        },
+        {
+          "id": "C07",
+          "score": 0.5395112534050096
+        },
+        {
+          "id": "C16",
+          "score": 0.5270812153022245
+        },
+        {
+          "id": "C15",
+          "score": 0.5166945547837117
+        },
+        {
+          "id": "C05",
+          "score": 0.50080439490624
+        },
+        {
+          "id": "C10",
+          "score": 0.5007351444992161
+        },
+        {
+          "id": "C09",
+          "score": 0.49989147250122157
+        },
+        {
+          "id": "C04",
+          "score": 0.49982746717329324
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C12",
+          "score": 1
+        },
+        {
+          "id": "C13",
+          "score": 0.4013984344619502
+        },
+        {
+          "id": "C14",
+          "score": 0.012070118934796726
+        },
+        {
+          "id": "C02",
+          "score": 0
+        },
+        {
+          "id": "C03",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C12",
+          "score": 1
+        },
+        {
+          "id": "C13",
+          "score": 0.6695261741610662
+        },
+        {
+          "id": "C02",
+          "score": 0.39018814580120226
+        },
+        {
+          "id": "C06",
+          "score": 0.2499725115038666
+        },
+        {
+          "id": "C03",
+          "score": 0.24615525806851057
+        },
+        {
+          "id": "C14",
+          "score": 0.23431279854610007
+        },
+        {
+          "id": "C08",
+          "score": 0.2334036030266542
+        },
+        {
+          "id": "C01",
+          "score": 0.20696665259706193
+        },
+        {
+          "id": "C07",
+          "score": 0.17186459332388718
+        },
+        {
+          "id": "C16",
+          "score": 0.11803194159399237
+        },
+        {
+          "id": "C15",
+          "score": 0.0730488551620638
+        },
+        {
+          "id": "C05",
+          "score": 0.004230929139405688
+        },
+        {
+          "id": "C10",
+          "score": 0.0039310158959672235
+        },
+        {
+          "id": "C09",
+          "score": 0.00027719758368652443
+        },
+        {
+          "id": "C04",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.39950805626455493,
+      "vectorEntropy": 0.7937096386814221,
+      "bm25Concentration": 0.600491943735445,
+      "vectorConcentration": 0.20629036131857792,
+      "weightBM25": 0.7443048018947757,
+      "weightVector": 0.25569519810522434,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C12",
+          "C13",
+          "C14",
+          "C02",
+          "C03"
+        ],
+        "vector": [
+          "C12",
+          "C13",
+          "C02",
+          "C06",
+          "C03",
+          "C14",
+          "C08",
+          "C01",
+          "C07",
+          "C16",
+          "C15",
+          "C05",
+          "C10",
+          "C09",
+          "C04"
+        ],
+        "rrf": [
+          "C12",
+          "C13",
+          "C02",
+          "C14",
+          "C03",
+          "C06",
+          "C08",
+          "C01",
+          "C07",
+          "C16",
+          "C15",
+          "C05",
+          "C10",
+          "C09",
+          "C04"
+        ],
+        "minMax": [
+          "C12",
+          "C13",
+          "C02",
+          "C06",
+          "C14",
+          "C03",
+          "C08",
+          "C01",
+          "C07",
+          "C16",
+          "C15",
+          "C05",
+          "C10",
+          "C09",
+          "C04"
+        ],
+        "entropy": [
+          "C12",
+          "C13",
+          "C02",
+          "C14",
+          "C06",
+          "C03",
+          "C08",
+          "C01",
+          "C07",
+          "C16",
+          "C15",
+          "C05",
+          "C10",
+          "C09",
+          "C04"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C02": 4,
+          "C12": 1
+        },
+        "vector": {
+          "C02": 3,
+          "C12": 1
+        },
+        "rrf": {
+          "C02": 3,
+          "C12": 1
+        },
+        "minMax": {
+          "C02": 3,
+          "C12": 1
+        },
+        "entropy": {
+          "C02": 3,
+          "C12": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0.5,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 0.6131471927654584,
+          "ndcgAt5": 0.8772153153380493,
+          "ndcgAt10": 0.8772153153380493,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 0.9197207891481876,
+          "ndcgAt5": 0.9197207891481876,
+          "ndcgAt10": 0.9197207891481876,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 0.9197207891481876,
+          "ndcgAt5": 0.9197207891481876,
+          "ndcgAt10": 0.9197207891481876,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 0.9197207891481876,
+          "ndcgAt5": 0.9197207891481876,
+          "ndcgAt10": 0.9197207891481876,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 0.9197207891481876,
+          "ndcgAt5": 0.9197207891481876,
+          "ndcgAt10": 0.9197207891481876,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q15",
+      "category": "multi",
+      "query": "After cancellation, when must primary and recovery copies each disappear?",
+      "relevantIds": [
+        "C15",
+        "C16"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C15",
+          "score": 5.720307948363708
+        },
+        {
+          "id": "C16",
+          "score": 5.633745911314067
+        },
+        {
+          "id": "C04",
+          "score": 2.978205004733306
+        },
+        {
+          "id": "C07",
+          "score": 1.6983738903400505
+        },
+        {
+          "id": "C14",
+          "score": 1.3887998049048171
+        },
+        {
+          "id": "C02",
+          "score": 0.9868709836870927
+        },
+        {
+          "id": "C09",
+          "score": 0.9804027888371772
+        },
+        {
+          "id": "C13",
+          "score": 0.9440153076765554
+        },
+        {
+          "id": "C10",
+          "score": 0.7453392403907471
+        },
+        {
+          "id": "C05",
+          "score": 0.6906019644746582
+        },
+        {
+          "id": "C12",
+          "score": 0.6708939417072479
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C16",
+          "score": 0.7030373237662926
+        },
+        {
+          "id": "C15",
+          "score": 0.7010328114212739
+        },
+        {
+          "id": "C04",
+          "score": 0.5884694207556022
+        },
+        {
+          "id": "C14",
+          "score": 0.5871438052169069
+        },
+        {
+          "id": "C12",
+          "score": 0.58506884778734
+        },
+        {
+          "id": "C05",
+          "score": 0.5788505651451861
+        },
+        {
+          "id": "C07",
+          "score": 0.5731789542971345
+        },
+        {
+          "id": "C08",
+          "score": 0.567736927582578
+        },
+        {
+          "id": "C13",
+          "score": 0.566108628629347
+        },
+        {
+          "id": "C09",
+          "score": 0.5598268631742246
+        },
+        {
+          "id": "C06",
+          "score": 0.55645072316736
+        },
+        {
+          "id": "C01",
+          "score": 0.5516811538351301
+        },
+        {
+          "id": "C11",
+          "score": 0.5475564069219855
+        },
+        {
+          "id": "C10",
+          "score": 0.54621167329395
+        },
+        {
+          "id": "C03",
+          "score": 0.5377816385972902
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C15",
+          "score": 1
+        },
+        {
+          "id": "C16",
+          "score": 0.9828570133216391
+        },
+        {
+          "id": "C04",
+          "score": 0.45694630307287415
+        },
+        {
+          "id": "C07",
+          "score": 0.2034849880160971
+        },
+        {
+          "id": "C14",
+          "score": 0.14217607473880728
+        },
+        {
+          "id": "C02",
+          "score": 0.06257697260777263
+        },
+        {
+          "id": "C09",
+          "score": 0.06129599330178017
+        },
+        {
+          "id": "C13",
+          "score": 0.05408971528364706
+        },
+        {
+          "id": "C10",
+          "score": 0.014743354097200307
+        },
+        {
+          "id": "C05",
+          "score": 0.003903031666928056
+        },
+        {
+          "id": "C12",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C16",
+          "score": 1
+        },
+        {
+          "id": "C15",
+          "score": 0.9878702367003672
+        },
+        {
+          "id": "C04",
+          "score": 0.30672337902611313
+        },
+        {
+          "id": "C14",
+          "score": 0.29870177579146745
+        },
+        {
+          "id": "C12",
+          "score": 0.2861457331509685
+        },
+        {
+          "id": "C05",
+          "score": 0.24851748068997329
+        },
+        {
+          "id": "C07",
+          "score": 0.21419726446109516
+        },
+        {
+          "id": "C08",
+          "score": 0.1812663144063899
+        },
+        {
+          "id": "C13",
+          "score": 0.17141310450583
+        },
+        {
+          "id": "C09",
+          "score": 0.1334007030038896
+        },
+        {
+          "id": "C06",
+          "score": 0.11297090657412133
+        },
+        {
+          "id": "C01",
+          "score": 0.08410915015495647
+        },
+        {
+          "id": "C11",
+          "score": 0.05914936187943476
+        },
+        {
+          "id": "C10",
+          "score": 0.05101207070751397
+        },
+        {
+          "id": "C03",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.6741481627478983,
+      "vectorEntropy": 0.8299356833964312,
+      "bm25Concentration": 0.32585183725210165,
+      "vectorConcentration": 0.1700643166035688,
+      "weightBM25": 0.6570704235356212,
+      "weightVector": 0.3429295764643788,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C15",
+          "C16",
+          "C04",
+          "C07",
+          "C14",
+          "C02",
+          "C09",
+          "C13",
+          "C10",
+          "C05",
+          "C12"
+        ],
+        "vector": [
+          "C16",
+          "C15",
+          "C04",
+          "C14",
+          "C12",
+          "C05",
+          "C07",
+          "C08",
+          "C13",
+          "C09",
+          "C06",
+          "C01",
+          "C11",
+          "C10",
+          "C03"
+        ],
+        "rrf": [
+          "C15",
+          "C16",
+          "C04",
+          "C14",
+          "C07",
+          "C12",
+          "C05",
+          "C09",
+          "C13",
+          "C10",
+          "C02",
+          "C08",
+          "C06",
+          "C01",
+          "C11",
+          "C03"
+        ],
+        "minMax": [
+          "C15",
+          "C16",
+          "C04",
+          "C14",
+          "C07",
+          "C12",
+          "C05",
+          "C13",
+          "C09",
+          "C08",
+          "C06",
+          "C01",
+          "C10",
+          "C02",
+          "C11",
+          "C03"
+        ],
+        "entropy": [
+          "C15",
+          "C16",
+          "C04",
+          "C07",
+          "C14",
+          "C12",
+          "C13",
+          "C05",
+          "C09",
+          "C08",
+          "C02",
+          "C06",
+          "C01",
+          "C10",
+          "C11",
+          "C03"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C15": 1,
+          "C16": 2
+        },
+        "vector": {
+          "C15": 2,
+          "C16": 1
+        },
+        "rrf": {
+          "C15": 1,
+          "C16": 2
+        },
+        "minMax": {
+          "C15": 1,
+          "C16": 2
+        },
+        "entropy": {
+          "C15": 1,
+          "C16": 2
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q16",
+      "category": "multi",
+      "query": "How do the duties change from a suspicious event to a verified leak?",
+      "relevantIds": [
+        "C09",
+        "C10"
+      ],
+      "candidateUnionRecall": 1,
+      "rawBm25Scores": [
+        {
+          "id": "C10",
+          "score": 2.610550943278354
+        },
+        {
+          "id": "C15",
+          "score": 1.1761468821762893
+        },
+        {
+          "id": "C16",
+          "score": 1.158348947010948
+        },
+        {
+          "id": "C05",
+          "score": 1.1243215605626464
+        },
+        {
+          "id": "C08",
+          "score": 1.0768707092376106
+        },
+        {
+          "id": "C01",
+          "score": 0.9679354214749017
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C10",
+          "score": 0.685503002981199
+        },
+        {
+          "id": "C09",
+          "score": 0.6596572903159356
+        },
+        {
+          "id": "C04",
+          "score": 0.5944456625515963
+        },
+        {
+          "id": "C16",
+          "score": 0.5606911949177873
+        },
+        {
+          "id": "C05",
+          "score": 0.5591882545541922
+        },
+        {
+          "id": "C07",
+          "score": 0.5573560410389009
+        },
+        {
+          "id": "C15",
+          "score": 0.5567646752014779
+        },
+        {
+          "id": "C08",
+          "score": 0.5548319936758788
+        },
+        {
+          "id": "C13",
+          "score": 0.5462996126699465
+        },
+        {
+          "id": "C14",
+          "score": 0.5315466689722856
+        },
+        {
+          "id": "C11",
+          "score": 0.5235366118029292
+        },
+        {
+          "id": "C03",
+          "score": 0.5130014918431635
+        },
+        {
+          "id": "C12",
+          "score": 0.5113797636269606
+        },
+        {
+          "id": "C06",
+          "score": 0.5106154237974619
+        },
+        {
+          "id": "C01",
+          "score": 0.501336858722371
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C10",
+          "score": 1
+        },
+        {
+          "id": "C15",
+          "score": 0.1267560533415568
+        },
+        {
+          "id": "C16",
+          "score": 0.11592093402781707
+        },
+        {
+          "id": "C05",
+          "score": 0.09520556515626127
+        },
+        {
+          "id": "C08",
+          "score": 0.06631818969000561
+        },
+        {
+          "id": "C01",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C10",
+          "score": 1
+        },
+        {
+          "id": "C09",
+          "score": 0.8596608906089722
+        },
+        {
+          "id": "C04",
+          "score": 0.5055695996891245
+        },
+        {
+          "id": "C16",
+          "score": 0.32228690259160453
+        },
+        {
+          "id": "C05",
+          "score": 0.3141261172874236
+        },
+        {
+          "id": "C07",
+          "score": 0.30417741839564316
+        },
+        {
+          "id": "C15",
+          "score": 0.30096637306587876
+        },
+        {
+          "id": "C08",
+          "score": 0.2904721449688681
+        },
+        {
+          "id": "C13",
+          "score": 0.24414234292913606
+        },
+        {
+          "id": "C14",
+          "score": 0.16403563408189523
+        },
+        {
+          "id": "C11",
+          "score": 0.12054198761613083
+        },
+        {
+          "id": "C03",
+          "score": 0.0633375540750798
+        },
+        {
+          "id": "C12",
+          "score": 0.05453176502666657
+        },
+        {
+          "id": "C06",
+          "score": 0.05038149173634654
+        },
+        {
+          "id": "C01",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.5533106419318616,
+      "vectorEntropy": 0.8577033618273874,
+      "bm25Concentration": 0.44668935806813836,
+      "vectorConcentration": 0.14229663817261262,
+      "weightBM25": 0.7584040383288703,
+      "weightVector": 0.24159596167112973,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C10",
+          "C15",
+          "C16",
+          "C05",
+          "C08",
+          "C01"
+        ],
+        "vector": [
+          "C10",
+          "C09",
+          "C04",
+          "C16",
+          "C05",
+          "C07",
+          "C15",
+          "C08",
+          "C13",
+          "C14",
+          "C11",
+          "C03",
+          "C12",
+          "C06",
+          "C01"
+        ],
+        "rrf": [
+          "C10",
+          "C16",
+          "C15",
+          "C05",
+          "C08",
+          "C01",
+          "C09",
+          "C04",
+          "C07",
+          "C13",
+          "C14",
+          "C11",
+          "C03",
+          "C12",
+          "C06"
+        ],
+        "minMax": [
+          "C10",
+          "C09",
+          "C04",
+          "C16",
+          "C15",
+          "C05",
+          "C08",
+          "C07",
+          "C13",
+          "C14",
+          "C11",
+          "C03",
+          "C12",
+          "C06",
+          "C01"
+        ],
+        "entropy": [
+          "C10",
+          "C09",
+          "C15",
+          "C16",
+          "C05",
+          "C04",
+          "C08",
+          "C07",
+          "C13",
+          "C14",
+          "C11",
+          "C03",
+          "C12",
+          "C06",
+          "C01"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {
+          "C09": null,
+          "C10": 1
+        },
+        "vector": {
+          "C09": 2,
+          "C10": 1
+        },
+        "rrf": {
+          "C09": 7,
+          "C10": 1
+        },
+        "minMax": {
+          "C09": 2,
+          "C10": 1
+        },
+        "entropy": {
+          "C09": 2,
+          "C10": 1
+        }
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0.5,
+          "recallAt5": 0.5,
+          "recallAt10": 0.5,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.6131471927654584,
+          "ndcgAt5": 0.6131471927654584,
+          "ndcgAt10": 0.6131471927654584,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "vector": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "rrf": {
+          "recallAt3": 0.5,
+          "recallAt5": 0.5,
+          "recallAt10": 1,
+          "precisionAt3": 0.3333333333333333,
+          "precisionAt5": 0.2,
+          "ndcgAt3": 0.6131471927654584,
+          "ndcgAt5": 0.6131471927654584,
+          "ndcgAt10": 0.8175295903539445,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "minMax": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        },
+        "entropy": {
+          "recallAt3": 1,
+          "recallAt5": 1,
+          "recallAt10": 1,
+          "precisionAt3": 0.6666666666666666,
+          "precisionAt5": 0.4,
+          "ndcgAt3": 1,
+          "ndcgAt5": 1,
+          "ndcgAt10": 1,
+          "mrr": 1,
+          "hitRateAt5": 1
+        }
+      }
+    },
+    {
+      "id": "Q17",
+      "category": "absent",
+      "query": "Which country's courts have exclusive jurisdiction?",
+      "relevantIds": [],
+      "candidateUnionRecall": null,
+      "rawBm25Scores": [
+        {
+          "id": "C11",
+          "score": 2.5303291473261385
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C13",
+          "score": 0.5396141967106326
+        },
+        {
+          "id": "C14",
+          "score": 0.5189703513705868
+        },
+        {
+          "id": "C01",
+          "score": 0.5097684813831949
+        },
+        {
+          "id": "C12",
+          "score": 0.5096279437868576
+        },
+        {
+          "id": "C03",
+          "score": 0.5056727170908368
+        },
+        {
+          "id": "C09",
+          "score": 0.5041746041211879
+        },
+        {
+          "id": "C15",
+          "score": 0.5013517973630172
+        },
+        {
+          "id": "C06",
+          "score": 0.4999690286938334
+        },
+        {
+          "id": "C07",
+          "score": 0.4911627901755823
+        },
+        {
+          "id": "C10",
+          "score": 0.48968541752702005
+        },
+        {
+          "id": "C04",
+          "score": 0.48805075947496557
+        },
+        {
+          "id": "C16",
+          "score": 0.4870240353544932
+        },
+        {
+          "id": "C08",
+          "score": 0.4868577069585962
+        },
+        {
+          "id": "C11",
+          "score": 0.4852880910631375
+        },
+        {
+          "id": "C02",
+          "score": 0.48375212519931937
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C11",
+          "score": 1
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C13",
+          "score": 1
+        },
+        {
+          "id": "C14",
+          "score": 0.6304496990258406
+        },
+        {
+          "id": "C01",
+          "score": 0.46572487342519403
+        },
+        {
+          "id": "C12",
+          "score": 0.46320907706220393
+        },
+        {
+          "id": "C03",
+          "score": 0.3924056394342284
+        },
+        {
+          "id": "C09",
+          "score": 0.3655875689775041
+        },
+        {
+          "id": "C15",
+          "score": 0.31505584536251025
+        },
+        {
+          "id": "C06",
+          "score": 0.2903025801903853
+        },
+        {
+          "id": "C07",
+          "score": 0.13266004599851083
+        },
+        {
+          "id": "C10",
+          "score": 0.10621325287765357
+        },
+        {
+          "id": "C04",
+          "score": 0.07695085698308975
+        },
+        {
+          "id": "C16",
+          "score": 0.05857122850360423
+        },
+        {
+          "id": "C08",
+          "score": 0.05559374500904227
+        },
+        {
+          "id": "C11",
+          "score": 0.027495683963440046
+        },
+        {
+          "id": "C02",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": null,
+      "vectorEntropy": 0.8481182157117793,
+      "bm25Concentration": 0,
+      "vectorConcentration": 0.15188178428822074,
+      "weightBM25": 0.5,
+      "weightVector": 0.5,
+      "entropyFallbackReason": "single_candidate",
+      "rankings": {
+        "bm25": [
+          "C11"
+        ],
+        "vector": [
+          "C13",
+          "C14",
+          "C01",
+          "C12",
+          "C03",
+          "C09",
+          "C15",
+          "C06",
+          "C07",
+          "C10",
+          "C04",
+          "C16",
+          "C08",
+          "C11",
+          "C02"
+        ],
+        "rrf": [
+          "C11",
+          "C13",
+          "C14",
+          "C01",
+          "C12",
+          "C03",
+          "C09",
+          "C15",
+          "C06",
+          "C07",
+          "C10",
+          "C04",
+          "C16",
+          "C08",
+          "C02"
+        ],
+        "minMax": [
+          "C11",
+          "C13",
+          "C14",
+          "C01",
+          "C12",
+          "C03",
+          "C09",
+          "C15",
+          "C06",
+          "C07",
+          "C10",
+          "C04",
+          "C16",
+          "C08",
+          "C02"
+        ],
+        "entropy": [
+          "C11",
+          "C13",
+          "C14",
+          "C01",
+          "C12",
+          "C03",
+          "C09",
+          "C15",
+          "C06",
+          "C07",
+          "C10",
+          "C04",
+          "C16",
+          "C08",
+          "C02"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {},
+        "vector": {},
+        "rrf": {},
+        "minMax": {},
+        "entropy": {}
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "vector": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "rrf": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "minMax": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "entropy": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        }
+      }
+    },
+    {
+      "id": "Q18",
+      "category": "absent",
+      "query": "What interest rate applies to late invoices?",
+      "relevantIds": [],
+      "candidateUnionRecall": null,
+      "rawBm25Scores": [
+        {
+          "id": "C02",
+          "score": 2.492039172839488
+        },
+        {
+          "id": "C07",
+          "score": 1.6223034119880586
+        },
+        {
+          "id": "C13",
+          "score": 1.5518535653878534
+        },
+        {
+          "id": "C06",
+          "score": 1.5081906280264135
+        }
+      ],
+      "rawVectorScores": [
+        {
+          "id": "C03",
+          "score": 0.6503822116356834
+        },
+        {
+          "id": "C02",
+          "score": 0.6111743789428133
+        },
+        {
+          "id": "C07",
+          "score": 0.5955659557227777
+        },
+        {
+          "id": "C06",
+          "score": 0.5595672584219911
+        },
+        {
+          "id": "C13",
+          "score": 0.5472585434013963
+        },
+        {
+          "id": "C05",
+          "score": 0.5316106390781944
+        },
+        {
+          "id": "C12",
+          "score": 0.5292060275880816
+        },
+        {
+          "id": "C14",
+          "score": 0.5272188517227802
+        },
+        {
+          "id": "C15",
+          "score": 0.523398578254637
+        },
+        {
+          "id": "C01",
+          "score": 0.5186622022885148
+        },
+        {
+          "id": "C04",
+          "score": 0.5144611171781637
+        },
+        {
+          "id": "C08",
+          "score": 0.5088777994311791
+        },
+        {
+          "id": "C16",
+          "score": 0.5053891351692025
+        },
+        {
+          "id": "C09",
+          "score": 0.4998405548152174
+        },
+        {
+          "id": "C10",
+          "score": 0.49945478034923485
+        }
+      ],
+      "normalizedBm25Scores": [
+        {
+          "id": "C02",
+          "score": 1
+        },
+        {
+          "id": "C07",
+          "score": 0.11598612872200353
+        },
+        {
+          "id": "C13",
+          "score": 0.04437973465695941
+        },
+        {
+          "id": "C06",
+          "score": 0
+        }
+      ],
+      "normalizedVectorScores": [
+        {
+          "id": "C03",
+          "score": 1
+        },
+        {
+          "id": "C02",
+          "score": 0.740220632136403
+        },
+        {
+          "id": "C07",
+          "score": 0.6368038901499045
+        },
+        {
+          "id": "C06",
+          "score": 0.3982872931738127
+        },
+        {
+          "id": "C13",
+          "score": 0.3167334303956559
+        },
+        {
+          "id": "C05",
+          "score": 0.2130550984329032
+        },
+        {
+          "id": "C12",
+          "score": 0.19712286219448827
+        },
+        {
+          "id": "C14",
+          "score": 0.1839564295032044
+        },
+        {
+          "id": "C15",
+          "score": 0.15864444058521512
+        },
+        {
+          "id": "C01",
+          "score": 0.1272626306269384
+        },
+        {
+          "id": "C04",
+          "score": 0.09942749771211541
+        },
+        {
+          "id": "C08",
+          "score": 0.06243410493126359
+        },
+        {
+          "id": "C16",
+          "score": 0.039319259390989555
+        },
+        {
+          "id": "C09",
+          "score": 0.002556026182214455
+        },
+        {
+          "id": "C10",
+          "score": 0
+        }
+      ],
+      "bm25Entropy": 0.3485597400411135,
+      "vectorEntropy": 0.8197491454989985,
+      "bm25Concentration": 0.6514402599588864,
+      "vectorConcentration": 0.18025085450100153,
+      "weightBM25": 0.7832718765811764,
+      "weightVector": 0.21672812341882364,
+      "entropyFallbackReason": "none",
+      "rankings": {
+        "bm25": [
+          "C02",
+          "C07",
+          "C13",
+          "C06"
+        ],
+        "vector": [
+          "C03",
+          "C02",
+          "C07",
+          "C06",
+          "C13",
+          "C05",
+          "C12",
+          "C14",
+          "C15",
+          "C01",
+          "C04",
+          "C08",
+          "C16",
+          "C09",
+          "C10"
+        ],
+        "rrf": [
+          "C02",
+          "C07",
+          "C13",
+          "C06",
+          "C03",
+          "C05",
+          "C12",
+          "C14",
+          "C15",
+          "C01",
+          "C04",
+          "C08",
+          "C16",
+          "C09",
+          "C10"
+        ],
+        "minMax": [
+          "C02",
+          "C03",
+          "C07",
+          "C06",
+          "C13",
+          "C05",
+          "C12",
+          "C14",
+          "C15",
+          "C01",
+          "C04",
+          "C08",
+          "C16",
+          "C09",
+          "C10"
+        ],
+        "entropy": [
+          "C02",
+          "C07",
+          "C03",
+          "C13",
+          "C06",
+          "C05",
+          "C12",
+          "C14",
+          "C15",
+          "C01",
+          "C04",
+          "C08",
+          "C16",
+          "C09",
+          "C10"
+        ]
+      },
+      "relevantPositions": {
+        "bm25": {},
+        "vector": {},
+        "rrf": {},
+        "minMax": {},
+        "entropy": {}
+      },
+      "metrics": {
+        "bm25": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "vector": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "rrf": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "minMax": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        },
+        "entropy": {
+          "recallAt3": 0,
+          "recallAt5": 0,
+          "recallAt10": 0,
+          "precisionAt3": 0,
+          "precisionAt5": 0,
+          "ndcgAt3": 0,
+          "ndcgAt5": 0,
+          "ndcgAt10": 0,
+          "mrr": 0,
+          "hitRateAt5": 0
+        }
+      }
+    }
+  ]
+}

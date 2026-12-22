@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "benchmark-retrieval": "node --experimental-strip-types scripts/benchmark-retrieval.ts"
+    "benchmark:fusion": "node --experimental-strip-types scripts/benchmark-fusion.ts"
   },
   "dependencies": {
     "@langchain/community": "^1.1.29",
