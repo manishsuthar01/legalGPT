@@ -17,10 +17,12 @@ interface ChatPanelProps {
 
 export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, onClose }) => {
   const { sendMessage, error, loading, messages, guestLimit } = useContractChat(contractId);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, onClose }) => 
   };
 
   return (
-    <div className="flex flex-col h-full bg-surface-base lg:border-l border-border-default min-h-0">
+    <div className="flex flex-col flex-1 h-full bg-surface-base lg:border-l border-border-default min-h-0 overflow-hidden">
       <div className="hidden lg:flex px-5 py-3 items-center gap-2.5 shrink-0">
         <LogoIcon size={22} className="text-brand-accent" />
         <h2 className="text-fg-primary font-semibold text-[15px]">Contract assistant</h2>
@@ -50,7 +52,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, onClose }) => 
         )}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div ref={scrollContainerRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-[680px] min-h-full flex flex-col gap-5 px-5 py-4 sm:px-6">
           {messages.map((msg) => (
             <ChatMessage
@@ -93,8 +95,6 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ contractId, onClose }) => 
               {error}
             </div>
           )}
-
-          <div ref={messagesEndRef} />
         </div>
       </div>
 
