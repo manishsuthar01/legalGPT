@@ -50,15 +50,20 @@ export const retrieveContextNode = async (state: ChatState): Promise<Partial<Cha
     let retrievedClauses: string[] = [];
 
     if (query) {
-        const hits = await hybridRetriever(query, state.contractId, 6);
+        const hits = await hybridRetriever(query, state.contractId, {
+            topK: 5,
+            candidateLimit: 15,
+            bm25Weight: 0.5,
+            vectorWeight: 0.5,
+        });
         retrievedClauses = hits.map((h) => h.content);
         console.log(
-            `[retrieveContextNode] Hybrid retrieval returned ${hits.length} clauses:`,
+            `[retrieveContextNode] Hybrid Min-Max returned ${hits.length} clauses:`,
             hits.map((h) => ({
                 id: h.id,
-                rrf: Number(h.rrfScore.toFixed(4)),
-                bm25: Number(h.bm25Score.toFixed(3)),
-                vec: Number(h.vectorScore.toFixed(3)),
+                score: Number(h.finalScore.toFixed(4)),
+                bm25: Number(h.bm25Raw.toFixed(3)),
+                vec: Number(h.vectorRaw.toFixed(3)),
                 terms: h.matchedTerms,
             }))
         );
